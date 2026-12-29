@@ -1,4 +1,9 @@
-<p align="center"><img src="assets/nuclear.webp" width="245" alt="NUXEL NUCLEAR penguin badge"></p>
+<p align="center"><img src="nuclear-logo.png" width="245" alt="NUCLEAR logo"></p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=illdynamics-nuclear&label=Repo+Views&color=blue" alt="Repo Views">
+  <a href="https://github.com/illdynamics/nuclear/actions/workflows/check.yml"><img src="https://github.com/illdynamics/nuclear/actions/workflows/check.yml/badge.svg" alt="CI status"></a>
+</p>
 
 # NUCLEAR v0.1
 
