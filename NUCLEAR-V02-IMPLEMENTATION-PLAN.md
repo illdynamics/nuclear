@@ -1,0 +1,5 @@
+- Baseline complete
+- Profile and import foundation
+- Runtime policy and recovery contracts
+- Regression and packaging automation
+- Release validation

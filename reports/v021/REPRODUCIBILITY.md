@@ -1,0 +1,5 @@
+# Reproducibility boundary
+
+make reproducible regenerates reports, packages the explicit source list and checks a repeat in memory. tools/reproduce.py also copies only reviewed inputs into two independent directories with different path lengths, insertion order, source permissions, timestamps and Python hash seeds. It normalizes locale, time zone and source epoch. Each copy builds the native static lab payload and its own archive. ZIP entries use sorted names, fixed timestamps, Unix mode 0644 and deflate level 9 without host UID or GID. Each member is compared with the reviewed input. The separate checksum covers the final ZIP. The internal SHA256SUMS covers every payload file except itself.
+
+Both native lab archives matched SHA-256 26ec8ef0aa3c53155142b90e4246ce0aa54eda1ad75c0343052e1c3423bce38c on this host. The source archive was reproduced from independent copies using the same compiler, interpreter, libc and zlib. Historical logs are fixed source inputs. Regenerating logs, changing the toolchain or cross-compiling can change bytes. No cross-toolchain reproducibility guarantee is made.

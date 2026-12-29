@@ -1,0 +1,53 @@
+make -C doctor all
+make[1]: Entering directory 'NUCLEAR/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c
+ar rcs libnuclear-recovery.a doctor.o nuclear.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic agent.c  -o doctor-agent
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -DNUCLEAR_LINKED rescue.c agent.c libnuclear-recovery.a  -o nuclear-rescue
+make[1]: Leaving directory 'NUCLEAR/doctor'
+make -C doctor test
+make[1]: Entering directory 'NUCLEAR/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/policy.c doctor.c  -o test-policy
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -o test-bridge
+./test-bridge
+./test-policy
+294912 selector combinations plus gesture and trial tests passed
+python3 tests/protocol.py
+protocol tests passed
+make[1]: Leaving directory 'NUCLEAR/doctor'
+python3 -m unittest discover -s tests -v
+test_all_profiles (test_integration.Integration.test_all_profiles) ... ok
+test_composition (test_integration.Integration.test_composition) ... ok
+test_doctor_routes (test_integration.Integration.test_doctor_routes) ... ok
+test_evidence (test_integration.Integration.test_evidence) ... ok
+test_iio_and_inventory (test_integration.Integration.test_iio_and_inventory) ... ok
+test_lock_flat_wake (test_integration.Integration.test_lock_flat_wake) ... ok
+test_replay (test_integration.Integration.test_replay) ... ok
+test_closed (test_policy.Policy.test_closed) ... ok
+test_eight_location_cases (test_policy.Policy.test_eight_location_cases) ... ok
+test_exclusive_and_ownership (test_policy.Policy.test_exclusive_and_ownership) ... ok
+test_expire_without_resurrection (test_policy.Policy.test_expire_without_resurrection) ... ok
+test_lean_and_adaptive (test_policy.Policy.test_lean_and_adaptive) ... ok
+test_other_classes (test_policy.Policy.test_other_classes) ... ok
+test_quality_and_stale (test_policy.Policy.test_quality_and_stale) ... ok
+test_raw_dependencies_and_aux (test_policy.Policy.test_raw_dependencies_and_aux) ... ok
+test_removed_usb (test_policy.Policy.test_removed_usb) ... ok
+test_restart (test_policy.Policy.test_restart) ... ok
+test_revoke_hub (test_policy.Policy.test_revoke_hub) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.140s
+
+OK
+make lab
+make[1]: Entering directory 'NUCLEAR'
+make -C doctor lab
+make[2]: Entering directory 'NUCLEAR/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[2]: Leaving directory 'NUCLEAR/doctor'
+make[1]: Leaving directory 'NUCLEAR'
+python3 tests/ramdisk.py
+Lab archive verified

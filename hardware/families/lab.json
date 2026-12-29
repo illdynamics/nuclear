@@ -1,8 +1,16 @@
 {
-  "schema": "nuclear.family/v1",
+  "schema": "nuclear.family/v2",
   "id": "lab",
   "revision": 1,
   "leads": [
     "synthetic replay only"
-  ]
+  ],
+  "defaults": [
+    "iio"
+  ],
+  "architectures": [
+    "aarch64",
+    "x86_64"
+  ],
+  "provenance": "Synthetic fixtures"
 }

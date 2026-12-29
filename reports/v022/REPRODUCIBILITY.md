@@ -1,0 +1,5 @@
+# Same-toolchain reproduction
+
+The v0.2.1 baseline passed 149 payload checksums and reproduced digest 8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1. The new make reproducible target creates two separate source trees, including one with spaces, varies file modes, times, copy order and Python hash seed, normalizes locale, time zone and source epoch and compares both builds against the release ZIP. Each member is checked against the reviewed source list and original bytes. Internal SHA256SUMS and the ZIP companion are recomputed. The native lab archive digest matched in both trees at 26ec8ef0aa3c53155142b90e4246ce0aa54eda1ad75c0343052e1c3423bce38c.
+
+The final source package includes fixed text logs and documentation. No Git data, private key, native binary output, target object, lab image or tool cache is required. Instrumented and cross builds use temporary directories. The test only establishes reproducibility with the same compiler, libraries, compression tools and reviewed inputs. Regenerated reports or an alternate toolchain may change bytes.

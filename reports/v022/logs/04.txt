@@ -1,0 +1,35 @@
+make -C doctor all
+make[1]: Entering directory 'WORK/certify 022/doctor'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory 'WORK/certify 022/doctor'
+python3 -m nuclear demo
+{
+  "board": "lab/alpha",
+  "first": "gnss",
+  "mode": "selective",
+  "next_request": "network",
+  "poses": [
+    "top",
+    "bottom",
+    "right",
+    "left",
+    "front",
+    "back"
+  ],
+  "revoked": true,
+  "shared_hub": "accel",
+  "simulated": true
+}
+python3 -m nuclear doctor report
+{
+  "context": "host diagnostics via simulated menu",
+  "nuclear": "0.2.2",
+  "protocol": "DOCTOR/0.2 READ_ONLY",
+  "responses": [
+    "version=0.2 mode=read-only trust=unknown",
+    "udc_entries=unknown",
+    "battery_pct=unknown",
+    "block_entries=unknown"
+  ],
+  "usb_data_link": "unknown"
+}

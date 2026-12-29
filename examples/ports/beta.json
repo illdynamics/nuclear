@@ -1,0 +1,7 @@
+{
+  "schema":"nuclear.import/v1", "board":"lab/beta",
+  "identity":{"compatible":["lab,beta"],"sku":"virtual","revision":"1"},
+  "sources":{"dt":["lab,accelerometer"],"iio":["accel"],"acpi":[],"sysfs":[],"config":[],"modules":[],"usb":[],"pci":[],"i2c":[],"spi":[],"alsa":[],"v4l2":[],"drm":[],"manifest":[],"firmware":[],"kernel":[]},
+  "parts":[{"slot":"motion","compatible":"lab,accelerometer","revision":"1","transport":"iio","firmware":"sim1","electrical":"sim","source":"dt"}],
+  "kernel":{"schema":"nuclear.kernel/v1","series":"6.x","architecture":"aarch64","build":"mainline-sim","abi":"sim6","dtb":"fixture-b","firmware":"sim1","modules":{"motion":"sim6"},"interfaces":["iio"]}
+}

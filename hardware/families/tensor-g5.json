@@ -1,8 +1,11 @@
 {
-  "schema": "nuclear.family/v1",
+  "schema": "nuclear.family/v2",
   "id": "tensor-g5",
   "revision": 1,
   "leads": [
     "boot acceptance audit"
-  ]
+  ],
+  "defaults": [],
+  "architectures": [],
+  "provenance": "Roster research leads only"
 }

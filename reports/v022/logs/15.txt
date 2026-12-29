@@ -1,0 +1,87 @@
+PYTHONPATH=. python3 tools/reports.py
+python3 tools/package.py
+66ae7430863f85b06127132bba48590c007f63f0987fea2f2985b8f30f1d65eb  NUCLEAR-v0.2.2.zip
+python3 tools/package.py --compare
+66ae7430863f85b06127132bba48590c007f63f0987fea2f2985b8f30f1d65eb  NUCLEAR-v0.2.2.zip
+python3 tools/reproduce.py
+make -C doctor lab
+make[1]: Entering directory 'TMP/first/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[1]: Leaving directory 'TMP/first/doctor'
+PYTHONPATH=. python3 tools/reports.py
+python3 tools/package.py
+66ae7430863f85b06127132bba48590c007f63f0987fea2f2985b8f30f1d65eb  NUCLEAR-v0.2.2.zip
+first {'NUCLEAR-v0.2.2.zip': '66ae7430863f85b06127132bba48590c007f63f0987fea2f2985b8f30f1d65eb', 'lab.cpio.gz': '26ec8ef0aa3c53155142b90e4246ce0aa54eda1ad75c0343052e1c3423bce38c'}
+make -C doctor lab
+make[1]: Entering directory 'TMP/independent checkout with spaces/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[1]: Leaving directory 'TMP/independent checkout with spaces/doctor'
+PYTHONPATH=. python3 tools/reports.py
+python3 tools/package.py
+66ae7430863f85b06127132bba48590c007f63f0987fea2f2985b8f30f1d65eb  NUCLEAR-v0.2.2.zip
+make -C doctor all
+make[1]: Entering directory 'TMP/independent checkout with spaces/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c
+ar rcs libnuclear-recovery.a doctor.o nuclear.o verified.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -DNUCLEAR_LINKED rescue.c agent.c libnuclear-recovery.a  -o nuclear-rescue
+make[1]: Leaving directory 'TMP/independent checkout with spaces/doctor'
+python3 tools/cli_check.py
+--version exit 0
+--help exit 0
+boards exit 0
+resolve lab/alpha exit 0
+port samsung/beyond2lte exit 0
+diff samsung/beyond2lte samsung/beyond1lte exit 0
+diff motorola/ocean fairphone/fp3 exit 0
+diff oneplus/enchilada xiaomi/beryllium exit 0
+plan motorola/ocean existing-recovery exit 0
+draft vendor/model sdm845 'local schematic revision 4' exit 0
+demo exit 0
+demo --board lab/beta exit 0
+demo --mode lean exit 0
+demo --mode adaptive exit 0
+port lab/alpha --inventory examples/ports/alpha.json exit 0
+port lab/beta --inventory examples/ports/beta.json exit 0
+doctor report exit 0
+doctor shortcut exit 0
+doctor once exit 0
+doctor failures exit 0
+doctor menu exit 0
+doctor bad-a exit 0
+doctor vendor exit 0
+doctor bad-both exit 3
+preview exit 0
+preview --html exit 0
+gate google/mustang --level phone exit 4
+gate samsung/beyond2lte --level phone exit 4
+resolve missing/board exit 1
+gate lab/alpha --evidence examples/evidence.json exit 1
+decode lab/alpha usb examples/raw/kernel.config exit 1
+inventory --recorded 'TMP/independent checkout with spaces/tmpck1jod61' exit 0
+iio 'TMP/independent checkout with spaces/tmpck1jod61' exit 0
+decode lab/alpha dt examples/raw/compatible exit 0
+port lab/alpha --inventory 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+decode lab/alpha usb examples/raw/usb.txt exit 0
+port lab/alpha --inventory 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+decode lab/alpha sysfs examples/raw/sysfs.json exit 0
+port lab/alpha --inventory 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+decode lab/alpha config examples/raw/kernel.config exit 0
+port lab/alpha --inventory 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+decode lab/alpha modules examples/raw/module.txt exit 0
+port lab/alpha --inventory 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+decode lab/alpha manifest devices/lab/alpha.json exit 0
+port lab/alpha --inventory 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+resolve lab/alpha exit 0
+gate lab/alpha --evidence 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 4
+migrate 'TMP/independent checkout with spaces/tmpck1jod61/test.json' exit 0
+port lab/intake --inventory examples/ports/intake.json exit 0
+gate lab/intake --level phone exit 4
+diff lab/alpha lab/intake exit 0
+51 CLI checks passed
+independent checkout with spaces {'NUCLEAR-v0.2.2.zip': '66ae7430863f85b06127132bba48590c007f63f0987fea2f2985b8f30f1d65eb', 'lab.cpio.gz': '26ec8ef0aa3c53155142b90e4246ce0aa54eda1ad75c0343052e1c3423bce38c'}

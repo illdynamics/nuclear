@@ -15,8 +15,35 @@ demo: doctor
 	$(PYTHON) -m nuclear doctor report
 lab:
 	$(MAKE) -C doctor lab
-bus-test:
-	PYTHONPATH=. /usr/bin/python3 tests/bus_local.py
-	dbus-run-session -- sh tools/bus-test.sh
+BUS_PYTHON ?= /usr/bin/python3
+BUS_RUNS ?= 10
+.PHONY: bus-local arm64 arm64-linux
+bus-local:
+	PYTHONPATH=. $(BUS_PYTHON) tests/bus_local.py
+	PYTHONPATH=. $(BUS_PYTHON) tests/bus_boundary.py
+bus-test: bus-local
+	BUS_PYTHON="$(BUS_PYTHON)" BUS_RUNS="$(BUS_RUNS)" sh tools/bus-test.sh
+arm64:
+	sh tools/arm64.sh core
+arm64-linux:
+	sh tools/arm64.sh linux
 clean:
 	$(MAKE) -C doctor clean
+
+.PHONY: sanitize analyze reports package reproducible
+sanitize:
+	PYTHON="$(PYTHON)" sh tools/sanitize.sh
+analyze:
+	for f in doctor/*.c; do $(CC) -std=c11 -Wall -Wextra -fanalyzer -Werror -Wno-error=analyzer-fd-leak -c "$$f" -o /dev/null || exit 1; done
+	$(PYTHON) -c 'import pathlib; [compile(p.read_bytes(), str(p), "exec") for d in ("nuclear","tools","tests") for p in pathlib.Path(d).glob("*.py")]'
+reports:
+	PYTHONPATH=. $(PYTHON) tools/reports.py
+package: reports
+	$(PYTHON) tools/package.py
+reproducible: package
+	$(PYTHON) tools/package.py --compare
+	$(PYTHON) tools/reproduce.py
+
+.PHONY: cli-test
+cli-test: doctor
+	$(PYTHON) tools/cli_check.py

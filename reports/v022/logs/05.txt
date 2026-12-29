@@ -1,0 +1,29 @@
+for f in doctor/*.c; do cc -std=c11 -Wall -Wextra -fanalyzer -Werror -Wno-error=analyzer-fd-leak -c "$f" -o /dev/null || exit 1; done
+doctor/lab-init.c: In function ‘main’:
+doctor/lab-init.c:15:30: warning: leak of file descriptor ‘dup2(fd,  i)’ [CWE-775] [-Wanalyzer-fd-leak]
+   15 |     for (int i=0;i<3;i++) if (dup2(fd,i)<0) for (;;) pause();
+      |                              ^
+  ‘main’: events 1-8
+    |
+    |   12 |     if (getpid()!=1) return 1;
+    |      |        ^
+    |      |        |
+    |      |        (1) following ‘false’ branch...
+    |   13 |     int fd=open("/dev/console",O_RDWR|O_NOCTTY);
+    |      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |            |
+    |      |            (2) ...to here
+    |   14 |     if (fd<0) for (;;) pause();
+    |      |        ~
+    |      |        |
+    |      |        (3) following ‘false’ branch (when ‘fd >= 0’)...
+    |   15 |     for (int i=0;i<3;i++) if (dup2(fd,i)<0) for (;;) pause();
+    |      |              ~   ~~~         ~~~~~~~~~~~
+    |      |              |    |          ||
+    |      |              |    |          |(6) ...to here
+    |      |              |    |          |(7) opened here
+    |      |              |    |          (8) ‘dup2(fd,  i)’ leaks here; was opened at (7)
+    |      |              |    (5) following ‘true’ branch (when ‘i <= 2’)...
+    |      |              (4) ...to here
+    |
+python3 -c 'import pathlib; [compile(p.read_bytes(), str(p), "exec") for d in ("nuclear","tools","tests") for p in pathlib.Path(d).glob("*.py")]'

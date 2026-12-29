@@ -1,0 +1,11 @@
+[
+  {
+    "schema":"nuclear.evidence/v2","board":"lab/alpha","board_revision":"1",
+    "firmware":"sim1","kernel":"legacy-sim","provider_version":"1",
+    "build":"0000000000000000000000000000000000000000000000000000000000000000",
+    "dependencies":"0000000000000000000000000000000000000000000000000000000000000000",
+    "capability":"orientation","test":"orientation.offline_validated","environment":"synthetic",
+    "timestamp":"2026-12-29T00:00:00Z","result":"blocked","limitations":"Schema illustration with placeholder digests. No measurement.",
+    "artifact":"examples/ports/alpha.json"
+  }
+]

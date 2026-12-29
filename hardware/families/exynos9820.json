@@ -1,10 +1,15 @@
 {
-  "schema": "nuclear.family/v1",
+  "schema": "nuclear.family/v2",
   "id": "exynos9820",
   "revision": 1,
   "leads": [
     "SSP/BBD",
     "downstream 4.14",
     "mainline audit"
-  ]
+  ],
+  "defaults": [
+    "ssp"
+  ],
+  "architectures": [],
+  "provenance": "Roster research leads only"
 }

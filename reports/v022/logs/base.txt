@@ -1,0 +1,370 @@
+.github/workflows/check.yml: OK
+.gitignore: OK
+CHANGELOG.md: OK
+LICENSE: OK
+Makefile: OK
+NUCLEAR-V02-CURRENT-STATE.md: OK
+NUCLEAR-V02-IMPLEMENTATION-PLAN.md: OK
+NUCLEAR-V02-RUN-LEDGER.md: OK
+NUCLEAR-V021-CURRENT-STATE.md: OK
+NUCLEAR-V021-IMPLEMENTATION-PLAN.md: OK
+NUCLEAR-V021-RUN-LEDGER.md: OK
+README.md: OK
+SAMSUNG-SCAVENGAGEDDON-READINESS.md: OK
+SOURCES: OK
+VERSION: OK
+assets/nuclear.webp: OK
+devices/apple/iphone-x.json: OK
+devices/fairphone/fp3.json: OK
+devices/google/mustang.json: OK
+devices/lab/alpha.json: OK
+devices/lab/beta.json: OK
+devices/motorola/ocean.json: OK
+devices/oneplus/enchilada.json: OK
+devices/oneplus/fajita.json: OK
+devices/samsung/beyond1lte.json: OK
+devices/samsung/beyond2lte.json: OK
+devices/xiaomi/beryllium.json: OK
+docs/ARCHITECTURE.md: OK
+docs/FOUNDATION.md: OK
+docs/PATCH-021.md: OK
+docs/RECOVERY.md: OK
+docs/ROADMAP.md: OK
+docs/SECURITY.md: OK
+docs/VALIDATION.md: OK
+docs/architecture-plan.pdf: OK
+docs/nuclear-v0.2.md: OK
+docs/technical-design.pdf: OK
+doctor/Makefile: OK
+doctor/README.md: OK
+doctor/VERSION: OK
+doctor/agent.c: OK
+doctor/concept.png: OK
+doctor/doctor.c: OK
+doctor/doctor.h: OK
+doctor/lab-init.c: OK
+doctor/nuclear.c: OK
+doctor/nuclear.h: OK
+doctor/nuxel-doctor-logo.jpg: OK
+doctor/ramdisk.py: OK
+doctor/rescue.c: OK
+doctor/tests/bridge.c: OK
+doctor/tests/policy.c: OK
+doctor/tests/protocol.py: OK
+doctor/tests/verified.c: OK
+doctor/verified.c: OK
+doctor/verified.h: OK
+examples/evidence.json: OK
+examples/live.json: OK
+examples/ports/alpha.json: OK
+examples/ports/beta.json: OK
+examples/raw/compatible: OK
+examples/raw/kernel.config: OK
+examples/raw/module.txt: OK
+examples/raw/sysfs.json: OK
+examples/raw/usb.txt: OK
+hardware/components/accel.json: OK
+hardware/components/hx83112b.json: OK
+hardware/components/ili2117.json: OK
+hardware/families/a11.json: OK
+hardware/families/exynos9820.json: OK
+hardware/families/lab.json: OK
+hardware/families/sdm632.json: OK
+hardware/families/sdm845.json: OK
+hardware/families/tensor-g5.json: OK
+hardware/providers/aux.json: OK
+hardware/providers/capture.json: OK
+hardware/providers/codec.json: OK
+hardware/providers/dsp.json: OK
+hardware/providers/ffmpeg.json: OK
+hardware/providers/iio.json: OK
+hardware/providers/inference.json: OK
+hardware/providers/motion.json: OK
+hardware/providers/network.json: OK
+hardware/providers/onboard.json: OK
+hardware/providers/softisp.json: OK
+hardware/providers/software-audio.json: OK
+hardware/providers/ssp.json: OK
+hardware/providers/usb.json: OK
+hardware/providers/uvc.json: OK
+nuclear-logo.png: OK
+nuclear/__init__.py: OK
+nuclear/__main__.py: OK
+nuclear/broker.py: OK
+nuclear/bus.py: OK
+nuclear/contracts.py: OK
+nuclear/decode.py: OK
+nuclear/doctor.py: OK
+nuclear/hardware1.xml: OK
+nuclear/inventory.py: OK
+nuclear/media.py: OK
+nuclear/orientation.py: OK
+nuclear/port.py: OK
+nuclear/profiles.py: OK
+nuclear/qualification.py: OK
+nuclear/recovery.py: OK
+nuclear/safe.py: OK
+nuclear/ui.py: OK
+reports/DEPENDENCIES.md: OK
+reports/STATUS.md: OK
+reports/changes.txt: OK
+reports/doctor.html: OK
+reports/logs/baseline-bus.txt: OK
+reports/logs/baseline.txt: OK
+reports/logs/final-bus.txt: OK
+reports/logs/sanitizer-initial.txt: OK
+reports/logs/verification.txt: OK
+reports/ports.json: OK
+reports/reuse.json: OK
+reports/v021/ARM64.md: OK
+reports/v021/DBUS.md: OK
+reports/v021/REPRODUCIBILITY.md: OK
+reports/v021/RESULTS.md: OK
+reports/v021/SECURITY.md: OK
+reports/v021/baseline-bus.txt: OK
+reports/v021/baseline-lsan.txt: OK
+reports/v021/baseline.txt: OK
+reports/v021/cli.txt: OK
+reports/v021/cross.txt: OK
+reports/v021/default-sanitizer.txt: OK
+reports/v021/live.txt: OK
+reports/v021/native.txt: OK
+reports/v021/verification.txt: OK
+reports/v021/wrong-architecture.txt: OK
+tests/bus_boundary.py: OK
+tests/bus_live.py: OK
+tests/bus_local.py: OK
+tests/ramdisk.py: OK
+tests/test_foundation.py: OK
+tests/test_integration.py: OK
+tests/test_patch.py: OK
+tests/test_policy.py: OK
+tools/arm64.sh: OK
+tools/bus-test.sh: OK
+tools/cli_check.py: OK
+tools/package.py: OK
+tools/reports.py: OK
+tools/reproduce.py: OK
+tools/review-test.sh: OK
+tools/verify-review.sh: OK
+make -C doctor clean
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+rm -f verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy lab-init lab.cpio.gz
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+make -C doctor all
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c
+ar rcs libnuclear-recovery.a doctor.o nuclear.o verified.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic agent.c  -o doctor-agent
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -DNUCLEAR_LINKED rescue.c agent.c libnuclear-recovery.a  -o nuclear-rescue
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+make -C doctor test
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/policy.c doctor.c  -o test-policy
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -o test-bridge
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -o test-verified
+./test-verified
+./test-bridge
+./test-policy
+294912 selector combinations plus gesture and trial tests passed
+python3 tests/protocol.py
+protocol tests passed
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+python3 -m unittest discover -s tests -v
+test_buffer (test_foundation.Boundaries.test_buffer) ... ok
+test_compound (test_foundation.Boundaries.test_compound) ... ok
+test_evidence (test_foundation.Boundaries.test_evidence) ... ok
+test_legacy_forgery (test_foundation.Boundaries.test_legacy_forgery) ... ok
+test_stride_property (test_foundation.Boundaries.test_stride_property) ... ok
+test_ambiguity_and_cycles (test_foundation.Foundation.test_ambiguity_and_cycles) ... ok
+test_conflict (test_foundation.Foundation.test_conflict) ... ok
+test_family_policy (test_foundation.Foundation.test_family_policy) ... ok
+test_identity_conflict (test_foundation.Foundation.test_identity_conflict) ... ok
+test_kernel_matrix (test_foundation.Foundation.test_kernel_matrix) ... ok
+test_matrix (test_foundation.Foundation.test_matrix) ... ok
+test_migration (test_foundation.Foundation.test_migration) ... ok
+test_mismatch (test_foundation.Foundation.test_mismatch) ... ok
+test_missing_features (test_foundation.Foundation.test_missing_features) ... ok
+test_protocol_mutations (test_foundation.Foundation.test_protocol_mutations) ... ok
+test_protocol_rejects_malformed (test_foundation.Foundation.test_protocol_rejects_malformed) ... ok
+test_recovery (test_foundation.Foundation.test_recovery) ... ok
+test_ui (test_foundation.Foundation.test_ui) ... ok
+test_untrusted_files (test_foundation.Foundation.test_untrusted_files) ... ok
+test_isolation (test_foundation.PortalBoundary.test_isolation) ... ok
+test_draft (test_foundation.Porting.test_draft) ... ok
+test_no_lab_on_phone (test_foundation.Porting.test_no_lab_on_phone) ... ok
+test_unknown_pci (test_foundation.Porting.test_unknown_pci) ... ok
+test_board_isolation (test_foundation.Review.test_board_isolation) ... ok
+test_false_location (test_foundation.Review.test_false_location) ... ok
+test_non_production (test_foundation.Review.test_non_production) ... ok
+test_parser_mutations (test_foundation.Review.test_parser_mutations) ... ok
+test_atomic_race (test_foundation.Runtime.test_atomic_race) ... ok
+test_contract (test_foundation.Runtime.test_contract) ... ok
+test_generation (test_foundation.Runtime.test_generation) ... ok
+test_hysteresis (test_foundation.Runtime.test_hysteresis) ... ok
+test_permutation (test_foundation.Runtime.test_permutation) ... ok
+test_quarantine (test_foundation.Runtime.test_quarantine) ... ok
+test_replug (test_foundation.Runtime.test_replug) ... ok
+test_all_profiles (test_integration.Integration.test_all_profiles) ... ok
+test_composition (test_integration.Integration.test_composition) ... ok
+test_doctor_routes (test_integration.Integration.test_doctor_routes) ... ok
+test_evidence (test_integration.Integration.test_evidence) ... ok
+test_iio_and_inventory (test_integration.Integration.test_iio_and_inventory) ... ok
+test_lock_flat_wake (test_integration.Integration.test_lock_flat_wake) ... ok
+test_replay (test_integration.Integration.test_replay) ... ok
+test_ancestor_symlink (test_patch.Patch.test_ancestor_symlink) ... ok
+test_diagnostics (test_patch.Patch.test_diagnostics) ... ok
+test_import_shape (test_patch.Patch.test_import_shape) ... ok
+test_json_limits (test_patch.Patch.test_json_limits) ... ok
+test_layout (test_patch.Patch.test_layout) ... ok
+test_limits_and_cleanup (test_patch.Patch.test_limits_and_cleanup) ... ok
+test_malformed (test_patch.Patch.test_malformed) ... ok
+test_normalized_limit (test_patch.Patch.test_normalized_limit) ... ok
+test_roster (test_patch.Patch.test_roster) ... ok
+test_six_formats (test_patch.Patch.test_six_formats) ... ok
+test_stale_owner (test_patch.Patch.test_stale_owner) ... ok
+test_closed (test_policy.Policy.test_closed) ... ok
+test_eight_location_cases (test_policy.Policy.test_eight_location_cases) ... ok
+test_exclusive_and_ownership (test_policy.Policy.test_exclusive_and_ownership) ... ok
+test_expire_without_resurrection (test_policy.Policy.test_expire_without_resurrection) ... ok
+test_lean_and_adaptive (test_policy.Policy.test_lean_and_adaptive) ... ok
+test_other_classes (test_policy.Policy.test_other_classes) ... ok
+test_quality_and_stale (test_policy.Policy.test_quality_and_stale) ... ok
+test_raw_dependencies_and_aux (test_policy.Policy.test_raw_dependencies_and_aux) ... ok
+test_removed_usb (test_policy.Policy.test_removed_usb) ... ok
+test_restart (test_policy.Policy.test_restart) ... ok
+test_revoke_hub (test_policy.Policy.test_revoke_hub) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 0.711s
+
+OK
+make lab
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1'
+make -C doctor lab
+make[2]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[2]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1'
+python3 tests/ramdisk.py
+Lab archive verified
+make -C doctor all
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+python3 tools/cli_check.py
+--version exit 0
+--help exit 0
+boards exit 0
+resolve lab/alpha exit 0
+port samsung/beyond2lte exit 0
+diff samsung/beyond2lte samsung/beyond1lte exit 0
+diff motorola/ocean fairphone/fp3 exit 0
+diff oneplus/enchilada xiaomi/beryllium exit 0
+plan motorola/ocean existing-recovery exit 0
+draft vendor/model sdm845 'local schematic revision 4' exit 0
+demo exit 0
+demo --board lab/beta exit 0
+demo --mode lean exit 0
+demo --mode adaptive exit 0
+port lab/alpha --inventory examples/ports/alpha.json exit 0
+port lab/beta --inventory examples/ports/beta.json exit 0
+doctor report exit 0
+doctor shortcut exit 0
+doctor once exit 0
+doctor failures exit 0
+doctor menu exit 0
+doctor bad-a exit 0
+doctor vendor exit 0
+doctor bad-both exit 3
+preview exit 0
+preview --html exit 0
+gate google/mustang --level phone exit 4
+gate samsung/beyond2lte --level phone exit 4
+resolve missing/board exit 1
+gate lab/alpha --evidence examples/evidence.json exit 1
+decode lab/alpha usb examples/raw/kernel.config exit 1
+inventory --recorded WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m exit 0
+iio WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m exit 0
+decode lab/alpha dt examples/raw/compatible exit 0
+port lab/alpha --inventory WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+decode lab/alpha usb examples/raw/usb.txt exit 0
+port lab/alpha --inventory WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+decode lab/alpha sysfs examples/raw/sysfs.json exit 0
+port lab/alpha --inventory WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+decode lab/alpha config examples/raw/kernel.config exit 0
+port lab/alpha --inventory WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+decode lab/alpha modules examples/raw/module.txt exit 0
+port lab/alpha --inventory WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+decode lab/alpha manifest devices/lab/alpha.json exit 0
+port lab/alpha --inventory WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+resolve lab/alpha exit 0
+gate lab/alpha --evidence WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 4
+migrate WORK/original22/NUCLEAR-v0.2.1/tmp7wk6c65m/test.json exit 0
+48 CLI checks passed
+PYTHONPATH=. /usr/bin/python3 tests/bus_local.py
+Gio in-process dispatch passed
+PYTHONPATH=. /usr/bin/python3 tests/bus_boundary.py
+Gio boundary checks passed, no transport claim
+PYTHONPATH=. python3 tools/reports.py
+python3 tools/package.py
+8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1  NUCLEAR-v0.2.1.zip
+python3 tools/package.py --compare
+8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1  NUCLEAR-v0.2.1.zip
+python3 tools/reproduce.py
+make -C doctor lab
+make[1]: Entering directory 'TMP/first/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[1]: Leaving directory 'TMP/first/doctor'
+PYTHONPATH=. python3 tools/reports.py
+python3 tools/package.py
+8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1  NUCLEAR-v0.2.1.zip
+first {'NUCLEAR-v0.2.1.zip': '8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1', 'lab.cpio.gz': '26ec8ef0aa3c53155142b90e4246ce0aa54eda1ad75c0343052e1c3423bce38c'}
+make -C doctor lab
+make[1]: Entering directory 'TMP/longer-independent-path/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[1]: Leaving directory 'TMP/longer-independent-path/doctor'
+PYTHONPATH=. python3 tools/reports.py
+python3 tools/package.py
+8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1  NUCLEAR-v0.2.1.zip
+longer-independent-path {'NUCLEAR-v0.2.1.zip': '8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1', 'lab.cpio.gz': '26ec8ef0aa3c53155142b90e4246ce0aa54eda1ad75c0343052e1c3423bce38c'}
+make -C doctor clean
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+rm -f verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy lab-init lab.cpio.gz
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+make -C doctor test CFLAGS="-std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie" LDFLAGS="-no-pie"
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -ffreestanding -c doctor.c
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -ffreestanding -c nuclear.c
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -ffreestanding -c verified.c
+ar rcs libnuclear-recovery.a doctor.o nuclear.o verified.o
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie agent.c -no-pie -o doctor-agent
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -DNUCLEAR_LINKED rescue.c agent.c libnuclear-recovery.a -no-pie -o nuclear-rescue
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -I. tests/policy.c doctor.c -no-pie -o test-policy
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -I. tests/bridge.c libnuclear-recovery.a -no-pie -o test-bridge
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -I. tests/verified.c libnuclear-recovery.a -no-pie -o test-verified
+./test-verified
+./test-bridge
+./test-policy
+294912 selector combinations plus gesture and trial tests passed
+python3 tests/protocol.py
+protocol tests passed
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+python3 -m unittest discover -s tests -p "test_*.py"
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 0.793s
+
+OK
+make -C doctor clean
+make[1]: Entering directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'
+rm -f verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy lab-init lab.cpio.gz
+make[1]: Leaving directory 'WORK/original22/NUCLEAR-v0.2.1/doctor'

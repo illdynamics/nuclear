@@ -1,0 +1,559 @@
+[
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "notes",
+      "providers"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "samsung/beyond2lte",
+      "samsung/beyond1lte"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": "exynos9820",
+    "shared_providers": [
+      "iio",
+      "ssp"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "iio"
+      ],
+      "disabled": [],
+      "inherited": [
+        "ssp"
+      ]
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [
+      "hx83112b"
+    ],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "components",
+      "manufacturer",
+      "match",
+      "notes",
+      "providers",
+      "usb"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "motorola/ocean",
+      "fairphone/fp3"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": "sdm632",
+    "shared_providers": [
+      "iio"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "iio",
+        "usb"
+      ],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "oneplus/enchilada",
+      "oneplus/fajita"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": "sdm845",
+    "shared_providers": [
+      "iio"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "iio"
+      ],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "manufacturer"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "oneplus/enchilada",
+      "xiaomi/beryllium"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": "sdm845",
+    "shared_providers": [
+      "iio"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "iio"
+      ],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [
+      "ili2117"
+    ],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "components",
+      "family",
+      "manufacturer",
+      "match",
+      "notes",
+      "providers",
+      "usb"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "samsung/beyond2lte",
+      "motorola/ocean"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [
+      "iio"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "iio"
+      ],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "family",
+      "manufacturer",
+      "notes",
+      "providers"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "samsung/beyond2lte",
+      "oneplus/enchilada"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [
+      "iio"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "iio"
+      ],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "family",
+      "manufacturer",
+      "notes",
+      "provenance",
+      "providers",
+      "track"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "samsung/beyond2lte",
+      "apple/iphone-x"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [],
+    "target_overrides": {
+      "board_additions": [],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "components",
+      "family",
+      "manufacturer",
+      "match",
+      "notes",
+      "provenance",
+      "providers",
+      "track",
+      "usb"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "motorola/ocean",
+      "apple/iphone-x"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [],
+    "target_overrides": {
+      "board_additions": [],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "family",
+      "manufacturer",
+      "notes",
+      "provenance",
+      "providers",
+      "track"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "oneplus/enchilada",
+      "apple/iphone-x"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [],
+    "target_overrides": {
+      "board_additions": [],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "family",
+      "manufacturer",
+      "notes",
+      "providers",
+      "track"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "samsung/beyond2lte",
+      "google/mustang"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [],
+    "target_overrides": {
+      "board_additions": [],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "components",
+      "family",
+      "manufacturer",
+      "match",
+      "notes",
+      "providers",
+      "track",
+      "usb"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "motorola/ocean",
+      "google/mustang"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [],
+    "target_overrides": {
+      "board_additions": [],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  },
+  {
+    "additional_leads": [],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "family",
+      "manufacturer",
+      "notes",
+      "providers",
+      "track"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "oneplus/enchilada",
+      "google/mustang"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [],
+    "shared_family": null,
+    "shared_providers": [],
+    "target_overrides": {
+      "board_additions": [],
+      "disabled": [],
+      "inherited": []
+    },
+    "unresolved": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  }
+]

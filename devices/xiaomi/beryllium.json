@@ -1,5 +1,5 @@
 {
-  "schema": "nuclear.board/v1",
+  "schema": "nuclear.board/v2",
   "board": "xiaomi/beryllium",
   "family": "sdm845",
   "kind": "source",
@@ -21,5 +21,13 @@
   "recovery": null,
   "notes": [
     "Confirm panel variant, dependencies and independent restore."
-  ]
+  ],
+  "architecture": null,
+  "manufacturer": "xiaomi",
+  "soc_revision": null,
+  "region": null,
+  "calibration": null,
+  "fitted": [],
+  "track": "research",
+  "provenance": "2027 roster and v0.1 source leads, unverified"
 }

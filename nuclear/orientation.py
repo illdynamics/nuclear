@@ -4,6 +4,7 @@ from math import isfinite, hypot
 from pathlib import Path
 import time
 from .profiles import require
+from .safe import blob
 
 
 def validate_mount(m):
@@ -31,17 +32,17 @@ def legacy_export(row):
 def iio_sample(directory):
     """Read an explicitly selected Linux IIO directory with a common scale."""
     d = Path(directory)
-    scale = float((d / 'in_accel_scale').read_text())
+    scale = float(blob(d / 'in_accel_scale',128))
     require(isfinite(scale) and scale > 0, 'bad scale')
     values = []
     for axis in 'xyz':
         base = 'in_accel_' + axis
         require(not (d / (base + '_scale')).exists(), 'per-axis scale unsupported')
-        raw = int((d / (base + '_raw')).read_text())
+        raw = int(blob(d / (base + '_raw'),128))
         offset = d / (base + '_offset')
         if not offset.exists():
             offset = d / 'in_accel_offset'
-        values.append((raw + (float(offset.read_text()) if offset.exists() else 0)) * scale)
+        values.append((raw + (float(blob(offset,128)) if offset.exists() else 0)) * scale)
     return Sample(time.monotonic_ns(), tuple(values))
 
 

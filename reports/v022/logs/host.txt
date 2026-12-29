@@ -1,0 +1,57 @@
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+6.18.64 x86_64
+Python 3.12.16
+gcc (Debian 14.2.0-19) 14.2.0
+GNU Make 4.4.1
++ /usr/bin/python3 -c import gi; from gi.repository import Gio; print(gi.__version__)
+3.50.0
+status 0
++ python3 -c import socket; socket.socket(socket.AF_UNIX).close()
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+status 1
++ dbus-run-session -- true
+dbus-daemon[19]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+status 127
++ which dbus-daemon dbus-run-session gdbus aarch64-linux-gnu-gcc clang
+/usr/bin/dbus-daemon
+/usr/bin/dbus-run-session
+/usr/bin/gdbus
+status 1
++ ls /usr/aarch64-linux-gnu/lib/libc.a
+ls: cannot access '/usr/aarch64-linux-gnu/lib/libc.a': No such file or directory
+status 2
+/usr/lib/gcc/x86_64-linux-gnu/14/libasan.so
+/usr/lib/gcc/x86_64-linux-gnu/14/libubsan.so
+/usr/lib/gcc/x86_64-linux-gnu/14/liblsan.so
++ make arm64
+sh tools/arm64.sh core
+Missing AArch64 GCC or applicable Clang driver
+make: *** [Makefile:27: arm64] Error 2
+status 2
++ make arm64-linux
+sh tools/arm64.sh linux
+Missing AArch64 GCC or applicable Clang driver
+make: *** [Makefile:29: arm64-linux] Error 2
+status 2
++ gcc -fsanitize=leak -no-pie ../probe.c -o ../lsan
+status 0
++ ../lsan
+==40==LeakSanitizer has encountered a fatal error.
+==40==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==40==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+status 23
++ sha256sum dist/NUCLEAR-v0.2.1.zip
+8ce41c0d5d51a6b46fd97dd160e7d197596f99af117fa6cb0513ac12b733a6b1  dist/NUCLEAR-v0.2.1.zip
+status 0
++ python3 -
+'1234:abcd\x0b1234:bcde' ['1234:abcd', '1234:bcde']
+'1234:abcd\u20281234:bcde' ['1234:abcd', '1234:bcde']
+'CONFIG_A=y\x1cCONFIG_B=m' ['CONFIG_A=y', 'CONFIG_B=m']
+status 0

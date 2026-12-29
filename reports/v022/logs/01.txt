@@ -1,0 +1,4 @@
+make -C doctor clean
+make[1]: Entering directory 'WORK/certify 022/doctor'
+rm -f verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy lab-init lab.cpio.gz
+make[1]: Leaving directory 'WORK/certify 022/doctor'

@@ -1,0 +1,37 @@
+PYTHONPATH=. /usr/bin/python3 tests/bus_local.py
+Gio in-process dispatch passed
+PYTHONPATH=. /usr/bin/python3 tests/bus_boundary.py
+Gio boundary checks passed, no transport claim
+BUS_PYTHON="/usr/bin/python3" BUS_RUNS="10" sh tools/bus-test.sh
+Private session 1/10
+dbus-daemon[367]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 2/10
+dbus-daemon[370]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 3/10
+dbus-daemon[373]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 4/10
+dbus-daemon[376]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 5/10
+dbus-daemon[379]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 6/10
+dbus-daemon[382]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 7/10
+dbus-daemon[385]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 8/10
+dbus-daemon[388]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 9/10
+dbus-daemon[391]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+Private session 10/10
+dbus-daemon[394]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+10 of 10 unsuccessful
+make: *** [Makefile:25: bus-test] Error 1

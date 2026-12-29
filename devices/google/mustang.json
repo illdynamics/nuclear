@@ -1,5 +1,5 @@
 {
-  "schema": "nuclear.board/v1",
+  "schema": "nuclear.board/v2",
   "board": "google/mustang",
   "family": "tensor-g5",
   "kind": "source",
@@ -19,5 +19,13 @@
   "recovery": null,
   "notes": [
     "Pixel 10 Pro XL. Audit boot and recovery before porting."
-  ]
+  ],
+  "architecture": null,
+  "manufacturer": "google",
+  "soc_revision": null,
+  "region": null,
+  "calibration": null,
+  "fitted": [],
+  "track": "experimental",
+  "provenance": "2027 roster and v0.1 source leads, unverified"
 }

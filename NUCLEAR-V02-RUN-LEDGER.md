@@ -1,0 +1,5 @@
+- Baseline complete · 6c0711a plus supplied artwork and brief. make check passed 18 Python tests, bridge, 294912 selector cases, protocol and ramdisk. Gio dispatch passed. Session socket forbidden.
+- Profile and import foundation · All 11 declarations resolve. Added v1 migration, bounded JSON, registry and kernel fixtures. Exact physical identifiers remain unverified.
+- Runtime policy and recovery contracts · 18 original Python tests and Doctor suite pass, including new verified adapter tests. Synthetic legacy import matches iio. No production verifier.
+- Regression and packaging automation · 48 Python tests passed. ASan/UBSan ran with leak detection disabled due to sandbox. GCC flagged intentional lifetime of PID 1 console streams.
+- Release validation · Clean make check passed all 52 Python tests, C selector, bridge, verified adapter, protocol and ramdisk inspection. Review signature, demo and ASan/UBSan passed. See reports/STATUS.md for limitations. Source release only.

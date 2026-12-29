@@ -37,3 +37,11 @@ These recipes need separately provided kernels and QEMU. The VM boots straight i
 ## Deployment plans
 
 Choose one method per qualified board. The plan command prints a rehearsal only. Existing recovery needs a rehearsed operator restore. A/B needs authoritative slot status, bounded attempts and rollback compatibility. RAUC requires a bootloader integration and explicit good-boot marking. systemd-sysupdate requires reviewed transfer sets and a separate boot decision. Test power loss, stale state, interrupted staging and a late service failure. Never treat a transfer success as boot success.
+
+## v0.2 trusted adapter and preview
+
+For new integrations include verified.h and call nc_verified with an authenticated platform adapter. An OEM request or absent event passes through before any platform call. An authenticated one-shot offers a keyless route. Require board-bound metadata, independent rollback checks for both slots, atomic attempt reservation, and watchdog arming before handoff. The reference requests a 30-second watchdog. A rejected arm falls back and may already have consumed the trial. A real port must define watchdog servicing, success and expiry behavior. nc_exit requests a verified menu through the adapter. A missing callback cannot confirm exit. These functions are contracts tested with host callbacks. The original host simulator still uses nc_recovery.
+
+Each port report models a proposed local image. Hardware, vendor firmware and storage remain dependencies. Normal userspace, kernel, ordinary recovery, shared boot components and partition metadata stay unknown until isolated failure tests demonstrate survival. A device without a compatible selector must keep the original entry mechanism. A/B applies only to a compatible Doctor deployment. The Apple track has no inferred slot or partition layout.
+
+Open ../reports/doctor.html for the simulated preview or use python3 -m nuclear preview for text. ui.Screen supplies focus, unavailable states and optional shortcut visibility. Buttons only inspect simulated data. The agent reports UDC counts, which cannot verify USB cable, enumeration, host role or data transfer. The browser preview is separate from the C process. No framebuffer, native key driver or DRM integration is claimed.

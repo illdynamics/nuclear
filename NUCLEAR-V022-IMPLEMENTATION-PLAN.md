@@ -1,0 +1,4 @@
+- Baseline and host
+- Parser, bus and build hardening
+- Intake and trial verification
+- Final acceptance

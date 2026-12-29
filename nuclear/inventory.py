@@ -3,6 +3,7 @@ from pathlib import Path
 import platform
 from . import ROOT
 from .profiles import read
+from .safe import blob
 
 CLASSES = ('drm', 'video4linux', 'sound', 'power_supply', 'thermal',
            'typec', 'udc', 'input', 'block', 'wwan', 'net')
@@ -15,7 +16,7 @@ def count(path):
             if i > 512:
                 return 'limit'
         return i
-    except OSError:
+    except (OSError,ValueError):
         return None
 
 
@@ -31,10 +32,9 @@ def collect(root=Path('/sys')):
                 if i >= 4096:
                     status = 'truncated'
                     break
-                with p.open('rb') as f:
-                    values = f.read(4096).decode('ascii', 'ignore').split('\0')
+                values = blob(p,4096).decode('ascii').split('\0')
                 matched.update(known.intersection(values))
-    except OSError:
+    except (OSError,ValueError):
         status = 'incomplete'
     classes = {name: count(root / 'class' / name) for name in CLASSES}
     classes['iio'] = count(root / 'bus/iio/devices')

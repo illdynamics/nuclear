@@ -1,0 +1,108 @@
+make -C doctor all
+make[1]: Entering directory 'WORK/certify 022/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c
+ar rcs libnuclear-recovery.a doctor.o nuclear.o verified.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic agent.c  -o doctor-agent
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -DNUCLEAR_LINKED rescue.c agent.c libnuclear-recovery.a  -o nuclear-rescue
+make[1]: Leaving directory 'WORK/certify 022/doctor'
+make -C doctor test
+make[1]: Entering directory 'WORK/certify 022/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/policy.c doctor.c  -o test-policy
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -o test-bridge
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -o test-verified
+./test-verified
+./test-bridge
+./test-policy
+294912 selector combinations plus gesture and trial tests passed
+python3 tests/protocol.py
+protocol tests passed
+make[1]: Leaving directory 'WORK/certify 022/doctor'
+python3 -m unittest discover -s tests -v
+test_buffer (test_foundation.Boundaries.test_buffer) ... ok
+test_compound (test_foundation.Boundaries.test_compound) ... ok
+test_evidence (test_foundation.Boundaries.test_evidence) ... ok
+test_legacy_forgery (test_foundation.Boundaries.test_legacy_forgery) ... ok
+test_stride_property (test_foundation.Boundaries.test_stride_property) ... ok
+test_ambiguity_and_cycles (test_foundation.Foundation.test_ambiguity_and_cycles) ... ok
+test_conflict (test_foundation.Foundation.test_conflict) ... ok
+test_family_policy (test_foundation.Foundation.test_family_policy) ... ok
+test_identity_conflict (test_foundation.Foundation.test_identity_conflict) ... ok
+test_kernel_matrix (test_foundation.Foundation.test_kernel_matrix) ... ok
+test_matrix (test_foundation.Foundation.test_matrix) ... ok
+test_migration (test_foundation.Foundation.test_migration) ... ok
+test_mismatch (test_foundation.Foundation.test_mismatch) ... ok
+test_missing_features (test_foundation.Foundation.test_missing_features) ... ok
+test_protocol_mutations (test_foundation.Foundation.test_protocol_mutations) ... ok
+test_protocol_rejects_malformed (test_foundation.Foundation.test_protocol_rejects_malformed) ... ok
+test_recovery (test_foundation.Foundation.test_recovery) ... ok
+test_ui (test_foundation.Foundation.test_ui) ... ok
+test_untrusted_files (test_foundation.Foundation.test_untrusted_files) ... ok
+test_isolation (test_foundation.PortalBoundary.test_isolation) ... ok
+test_draft (test_foundation.Porting.test_draft) ... ok
+test_no_lab_on_phone (test_foundation.Porting.test_no_lab_on_phone) ... ok
+test_unknown_pci (test_foundation.Porting.test_unknown_pci) ... ok
+test_board_isolation (test_foundation.Review.test_board_isolation) ... ok
+test_false_location (test_foundation.Review.test_false_location) ... ok
+test_non_production (test_foundation.Review.test_non_production) ... ok
+test_parser_mutations (test_foundation.Review.test_parser_mutations) ... ok
+test_atomic_race (test_foundation.Runtime.test_atomic_race) ... ok
+test_contract (test_foundation.Runtime.test_contract) ... ok
+test_generation (test_foundation.Runtime.test_generation) ... ok
+test_hysteresis (test_foundation.Runtime.test_hysteresis) ... ok
+test_permutation (test_foundation.Runtime.test_permutation) ... ok
+test_quarantine (test_foundation.Runtime.test_quarantine) ... ok
+test_replug (test_foundation.Runtime.test_replug) ... ok
+test_all_profiles (test_integration.Integration.test_all_profiles) ... ok
+test_composition (test_integration.Integration.test_composition) ... ok
+test_doctor_routes (test_integration.Integration.test_doctor_routes) ... ok
+test_evidence (test_integration.Integration.test_evidence) ... ok
+test_iio_and_inventory (test_integration.Integration.test_iio_and_inventory) ... ok
+test_lock_flat_wake (test_integration.Integration.test_lock_flat_wake) ... ok
+test_replay (test_integration.Integration.test_replay) ... ok
+test_ancestor_symlink (test_patch.Patch.test_ancestor_symlink) ... ok
+test_diagnostics (test_patch.Patch.test_diagnostics) ... ok
+test_import_shape (test_patch.Patch.test_import_shape) ... ok
+test_json_limits (test_patch.Patch.test_json_limits) ... ok
+test_layout (test_patch.Patch.test_layout) ... ok
+test_limits_and_cleanup (test_patch.Patch.test_limits_and_cleanup) ... ok
+test_malformed (test_patch.Patch.test_malformed) ... ok
+test_normalized_limit (test_patch.Patch.test_normalized_limit) ... ok
+test_roster (test_patch.Patch.test_roster) ... ok
+test_six_formats (test_patch.Patch.test_six_formats) ... ok
+test_stale_owner (test_patch.Patch.test_stale_owner) ... ok
+test_closed (test_policy.Policy.test_closed) ... ok
+test_eight_location_cases (test_policy.Policy.test_eight_location_cases) ... ok
+test_exclusive_and_ownership (test_policy.Policy.test_exclusive_and_ownership) ... ok
+test_expire_without_resurrection (test_policy.Policy.test_expire_without_resurrection) ... ok
+test_lean_and_adaptive (test_policy.Policy.test_lean_and_adaptive) ... ok
+test_other_classes (test_policy.Policy.test_other_classes) ... ok
+test_quality_and_stale (test_policy.Policy.test_quality_and_stale) ... ok
+test_raw_dependencies_and_aux (test_policy.Policy.test_raw_dependencies_and_aux) ... ok
+test_removed_usb (test_policy.Policy.test_removed_usb) ... ok
+test_restart (test_policy.Policy.test_restart) ... ok
+test_revoke_hub (test_policy.Policy.test_revoke_hub) ... ok
+test_intake_fail_closed (test_v022.Intake.test_intake_fail_closed) ... ok
+test_lab_fixture_subset (test_v022.Intake.test_lab_fixture_subset) ... ok
+test_rehearsal (test_v022.Intake.test_rehearsal) ... ok
+test_dt_and_module_ambiguity (test_v022.RecordedInput.test_dt_and_module_ambiguity) ... ok
+test_escaped_fields (test_v022.RecordedInput.test_escaped_fields) ... ok
+test_numeric_and_size_limits (test_v022.RecordedInput.test_numeric_and_size_limits) ... ok
+test_strict_separators (test_v022.RecordedInput.test_strict_separators) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 1.092s
+
+OK
+make lab
+make[1]: Entering directory 'WORK/certify 022'
+make -C doctor lab
+make[2]: Entering directory 'WORK/certify 022/doctor'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent
+python3 ramdisk.py
+make[2]: Leaving directory 'WORK/certify 022/doctor'
+make[1]: Leaving directory 'WORK/certify 022'
+python3 tests/ramdisk.py
+Lab archive verified

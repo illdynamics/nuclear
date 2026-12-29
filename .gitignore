@@ -35,3 +35,5 @@ __pycache__/
 .idea/
 /doctor/test-bridge
 /.review.*/
+/doctor/test-verified
+/SHA256SUMS

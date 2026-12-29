@@ -1,0 +1,6 @@
+PYTHONPATH=. /usr/bin/python3 tests/bus_local.py
+Gio in-process dispatch passed
+dbus-run-session -- sh tools/bus-test.sh
+dbus-daemon[273]: Failed to start message bus: Failed to open socket: Operation not permitted
+dbus-run-session: EOF reading address from bus daemon
+make: *** [Makefile:20: bus-test] Error 127

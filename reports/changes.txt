@@ -1,0 +1,7 @@
+devices 131 20
+doctor 72 3
+hardware 103 16
+nuclear 783 66
+tests 326 0
+tools 64 0
+Columns are layer, added lines and removed lines from Git numstat against 6c0711a. Binary assets, docs, reports, root build and CI files excluded.

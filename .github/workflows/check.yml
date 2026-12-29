@@ -4,12 +4,36 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [native, bus, arm64, sanitizer, reproducible]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: make check
-      - run: make demo
-      - run: sh tools/review-test.sh
-      - run: make bus-test
+      - if: matrix.suite == 'native'
+        run: |
+          make check
+          make demo
+          make cli-test
+          sh tools/review-test.sh
+          make analyze
+      - if: matrix.suite == 'bus'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
+          BUS_RUNS=1 make bus-test
+          BUS_RUNS=10 make bus-test
+          BUS_RUNS=50 make bus-test
+      - if: matrix.suite == 'arm64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          make arm64
+          make arm64-linux
+      - if: matrix.suite == 'sanitizer'
+        run: make sanitize
+      - if: matrix.suite == 'reproducible'
+        run: make reproducible

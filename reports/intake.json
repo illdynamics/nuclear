@@ -1,0 +1,316 @@
+{
+  "rehearsal": {
+    "blockers": [
+      "lab only",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "lab/intake",
+    "candidate": {
+      "architecture": "x86_64",
+      "board": "lab/intake",
+      "boot": null,
+      "calibration": null,
+      "components": [
+        "lab-motion",
+        "accel"
+      ],
+      "family": "lab",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": "fixture",
+      "kind": "lab",
+      "manufacturer": "lab",
+      "match": {
+        "compatible": [
+          "lab,intake"
+        ],
+        "revision": "1",
+        "sku": "virtual"
+      },
+      "mount": [
+        1,
+        2,
+        3
+      ],
+      "notes": [
+        "Synthetic values only"
+      ],
+      "provenance": "draft with untrusted inventory",
+      "providers": [
+        "iio",
+        "motion"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "synthetic",
+      "usb": "dual"
+    },
+    "draft": true,
+    "evidence": [
+      "untrusted offline acpi",
+      "untrusted offline alsa",
+      "untrusted offline config",
+      "untrusted offline drm",
+      "untrusted offline dt",
+      "untrusted offline firmware",
+      "untrusted offline i2c",
+      "untrusted offline iio",
+      "untrusted offline kernel",
+      "untrusted offline manifest",
+      "untrusted offline modules",
+      "untrusted offline pci",
+      "untrusted offline spi",
+      "untrusted offline sysfs",
+      "untrusted offline usb",
+      "untrusted offline v4l2"
+    ],
+    "family": {
+      "architectures": [
+        "aarch64",
+        "x86_64"
+      ],
+      "defaults": [
+        "iio"
+      ],
+      "id": "lab",
+      "leads": [
+        "synthetic replay only"
+      ],
+      "provenance": "Synthetic fixtures",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "exact declaration only",
+    "kernel_candidate": {
+      "abi": "sim14",
+      "architecture": "x86_64",
+      "build": "legacy-sim",
+      "dtb": "fixture-a",
+      "firmware": "sim1",
+      "interfaces": [
+        "iio",
+        "accel"
+      ],
+      "modules": {
+        "motion": "sim14"
+      },
+      "schema": "nuclear.kernel/v1",
+      "series": "4.14"
+    },
+    "observations": [
+      {
+        "compatible": "lab,accelerometer",
+        "electrical": "sim",
+        "firmware": "sim1",
+        "revision": "1",
+        "slot": "motion",
+        "source": "dt",
+        "transport": "iio"
+      },
+      {
+        "compatible": "lab,motion-hub",
+        "electrical": "sim",
+        "firmware": "sim1",
+        "revision": "1",
+        "slot": "hub",
+        "source": "dt",
+        "transport": "iio"
+      }
+    ],
+    "provider_leads": [
+      "iio",
+      "motion"
+    ],
+    "providers": [
+      "iio",
+      "motion"
+    ],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "lab/intake",
+      "boot": null,
+      "entries": [
+        "menu",
+        "volume-up-twice",
+        "authenticated-once"
+      ],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": {
+      "assembly": [
+        "accel",
+        "lab-motion"
+      ],
+      "dependencies": [],
+      "firmware": {
+        "accel": [
+          "sim1"
+        ],
+        "lab-motion": [
+          "sim1"
+        ]
+      },
+      "interfaces": [],
+      "matched": [
+        "accel",
+        "lab-motion"
+      ],
+      "unresolved": {}
+    },
+    "source_records": {
+      "acpi": [],
+      "alsa": [],
+      "config": [],
+      "drm": [],
+      "dt": [
+        "lab,accelerometer",
+        "lab,motion-hub"
+      ],
+      "firmware": [],
+      "i2c": [],
+      "iio": [
+        "accel"
+      ],
+      "kernel": [],
+      "manifest": [],
+      "modules": [],
+      "pci": [],
+      "spi": [],
+      "sysfs": [],
+      "usb": [],
+      "v4l2": []
+    },
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    },
+    "unclassified_identifiers": {}
+  },
+  "reuse": {
+    "additional_leads": [
+      "lab-motion"
+    ],
+    "basis": "declared leads only",
+    "demonstrated_reuse": null,
+    "different_fields": [
+      "board",
+      "components",
+      "match",
+      "provenance",
+      "providers"
+    ],
+    "engineering_hours": null,
+    "pair": [
+      "lab/alpha",
+      "lab/intake"
+    ],
+    "physical_passes": 0,
+    "required_new_components": null,
+    "shared_components": [
+      "accel"
+    ],
+    "shared_family": "lab",
+    "shared_providers": [
+      "iio",
+      "motion"
+    ],
+    "target_overrides": {
+      "board_additions": [
+        "motion"
+      ],
+      "disabled": [],
+      "inherited": [
+        "iio"
+      ]
+    },
+    "unresolved": [
+      "lab only",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ]
+  }
+}

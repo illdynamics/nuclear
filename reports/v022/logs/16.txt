@@ -1,0 +1,3 @@
+Verified OK
+Local review snapshot matched. Deployment remains blocked.
+Wrong board refused.

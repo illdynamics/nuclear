@@ -1,21 +1,33 @@
 <p align="center"><img src="nuclear-logo.png" width="245" alt="NUCLEAR logo"></p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=illdynamics-nuclear&label=Repo+Views&color=blue" alt="Repo Views">
-  <a href="https://github.com/illdynamics/nuclear/actions/workflows/check.yml"><img src="https://github.com/illdynamics/nuclear/actions/workflows/check.yml/badge.svg" alt="CI status"></a>
-</p>
-
-# NUCLEAR v0.1
+# NUCLEAR v0.2.2
 
 **Nuxel Unified Compatibility Layer for Extensible Adaptive Reuse**
 
 One native Linux service layer, reusable hardware profiles, and an integrated **Nuxel Doctor v0.2** recovery component. No Android userspace, submodules, downloaded firmware or third-party Python packages are needed for the core demo.
 
-**Status · Engineering base.** Two synthetic boards run today. Eight real phone profiles are research drafts. There are zero qualified handsets. This repository does not flash, unlock, repartition or install a phone OS. Never flash the lab archive.
+**Status · Unqualified source prerelease.** Three lab boards exercise the synthetic policy. Nine real phone profiles are research drafts. There are zero qualified handsets. This repository does not flash, unlock, repartition or install a phone OS. Never flash the lab archive.
+
+## Start here
+
+- [v0.2.2 quick start and verification commands](docs/PATCH-022.md)
+- [Current verification report and blockers](reports/v022/RESULTS.md)
+- [Samsung integration checklist](SAMSUNG-SCAVENGAGEDDON-READINESS.md)
+
+- Read the [v0.2 engineering guide](docs/FOUNDATION.md) and [migration notes](CHANGELOG.md).
+- Open [Nuxel Doctor](reports/doctor.html) in a browser for a simulated keyboard preview.
+- Inspect [2027 targets](docs/ROADMAP.md), [port reports](reports/ports.json) and [reuse comparisons](reports/reuse.json).
+- Review [test results and gaps](reports/v022/RESULTS.md) and [security findings](docs/SECURITY.md) before extending the system.
+
+```sh
+python3 -m nuclear port samsung/beyond2lte
+python3 -m nuclear port lab/alpha --inventory examples/ports/alpha.json
+python3 -m nuclear preview
+```
 
 ## First run
 
-From the extracted `NUCLEAR/` directory on Linux, use Python 3.10+, GNU Make, a C11 compiler, libc development files and binutils. The lab archive also needs static libc. No root privileges are needed.
+From the extracted `NUCLEAR-v0.2.2/` directory on Linux, use Python 3.10+, GNU Make, a C11 compiler, libc development files and binutils. The lab archive also needs static libc. No root privileges are needed.
 
 ```sh
 make test
@@ -30,13 +42,13 @@ The demo starts with a synthetic GNSS fix, revokes it, and requests a new fix fr
 
 ## Start a separate Git repository
 
-The archive has one project root and no Git history. From that root, after reviewing the files:
+The source ZIP has one project root and no Git history. Remove the generated SHA256SUMS after checking it if you intend to change the tree. From that root, after reviewing the files:
 
 ```sh
 git init -b main
 git add .
 git status --short
-git commit -m "NUCLEAR v0.1 with integrated Nuxel Doctor v0.2"
+git commit -m "NUCLEAR v0.2.2 with integrated Nuxel Doctor v0.2"
 ```
 
 Keep device dumps, enrollment data, keys and calibration outside the repository. Review the staged paths before publishing. The badge and Doctor concept are included locally. No remote is configured.
@@ -66,7 +78,7 @@ For the optional session bus, install the distribution's Python 3 GI bindings, G
 
 ## Architecture
 
-| Approach from the plan | Included in v0.1 | Work for a device port |
+| Approach from the plan | Included in v0.2.2 | Work for a device port |
 |---|---|---|
 | Mainline Linux | Standard IIO sample reader, inventory, device-independent contracts | Pin kernel, DT, ABI, modules and firmware together |
 | Component and SoC reuse | R1 component records, R2 family leads and R3 board profiles | Confirm each revision, panel, bus and mount |

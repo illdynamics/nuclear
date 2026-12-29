@@ -1,0 +1,35 @@
+{
+  "schema": "nuclear.component/v2",
+  "id": "lab-motion",
+  "revision": 1,
+  "compatible": "lab,motion-hub",
+  "candidate": "replay",
+  "revisions": [
+    "1"
+  ],
+  "transports": [
+    "iio"
+  ],
+  "firmware": [
+    "sim1"
+  ],
+  "electrical": [
+    "sim"
+  ],
+  "interfaces": [
+    "accel"
+  ],
+  "depends": [
+    "accel"
+  ],
+  "optional": [],
+  "conflicts": [],
+  "provides": [
+    "motion"
+  ],
+  "evidence": [],
+  "maintainer": "Nuxel contributors",
+  "provenance": "Synthetic intake fixture only",
+  "license": "MIT metadata only",
+  "redistribution": "no external payload"
+}

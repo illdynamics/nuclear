@@ -16,7 +16,7 @@ The release gate always exits 4 in this version. It screens evidence against the
 ]
 ```
 
-Use pass, partial, fail, blocked, untested or not_applicable. Name the subset for a partial. Only a physical record with matching build, board, required mode, suite, evidence reference and timestamp can count toward the preliminary checklist. A human must verify provenance and measurements. Add signed firmware and per-mode evidence before implementing a production decision.
+Use pass, partial, fail, blocked, untested or not_applicable. Name the subset for a partial. All legacy rows remain untrusted. See the v0.2 evidence rules in FOUNDATION.md. The gate can also screen structured v2 rows and has no production verifier.
 
 | Target | Minimum physical work still required |
 |---|---|

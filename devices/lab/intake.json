@@ -1,0 +1,43 @@
+{
+  "schema": "nuclear.board/v2",
+  "board": "lab/intake",
+  "family": "lab",
+  "kind": "lab",
+  "match": {
+    "compatible": [
+      "lab,intake"
+    ],
+    "sku": "virtual",
+    "revision": "1"
+  },
+  "kernel": "fixture",
+  "components": [
+    "lab-motion",
+    "accel"
+  ],
+  "usb": "dual",
+  "host_verified": false,
+  "providers": [
+    "iio",
+    "motion"
+  ],
+  "mount": [
+    1,
+    2,
+    3
+  ],
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "Synthetic values only"
+  ],
+  "architecture": "x86_64",
+  "manufacturer": "lab",
+  "soc_revision": null,
+  "region": null,
+  "calibration": null,
+  "fitted": [],
+  "track": "synthetic",
+  "provenance": "Synthetic intake exercise, no physical hardware"
+}

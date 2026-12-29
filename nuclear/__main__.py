@@ -40,7 +40,21 @@ def main():
     parser.add_argument('--version', action='version', version=VERSION)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('boards')
-    sub.add_parser('inventory')
+    sub.add_parser('preview').add_argument('--html', action='store_true')
+    new = sub.add_parser('draft')
+    new.add_argument('board')
+    new.add_argument('family')
+    new.add_argument('origin')
+    imp = sub.add_parser('port')
+    imp.add_argument('board')
+    imp.add_argument('--inventory', type=Path)
+    sub.add_parser('migrate').add_argument('manifest', type=Path)
+    from .decode import FORMATS
+    decoder = sub.add_parser('decode', help='convert a recorded file into an untrusted import')
+    decoder.add_argument('board')
+    decoder.add_argument('format',choices=FORMATS)
+    decoder.add_argument('file',type=Path)
+    sub.add_parser('inventory').add_argument('--recorded',type=Path)
     sub.add_parser('iio').add_argument('directory', type=Path)
     d = sub.add_parser('demo')
     d.add_argument('--board', default='lab/alpha', choices=['lab/alpha','lab/beta'])
@@ -58,10 +72,29 @@ def main():
             p.add_argument('--evidence', type=Path)
     a = parser.parse_args()
     rc = 0
-    if a.command == 'boards':
+    if a.command == 'preview':
+        from .ui import DEMO, html, text
+        print(html(DEMO) if a.html else text(DEMO))
+        return 0
+    if a.command == 'draft':
+        from .port import draft
+        result = draft(a.board,a.family,a.origin)
+    elif a.command == 'port':
+        from .port import port
+        result = port(a.board, read(a.inventory) if a.inventory else None)
+    elif a.command == 'migrate':
+        from .profiles import migrate, validate_board
+        result = migrate(read(a.manifest))
+        validate_board(result)
+    elif a.command == 'boards':
         result = {n: blockers(resolve(n)) for n in catalog()}
+    elif a.command == 'decode':
+        from .decode import decode
+        from .port import port
+        result = decode(a.format,a.file,a.board)
+        port(a.board,result)
     elif a.command == 'inventory':
-        result = inventory.collect()
+        result = inventory.collect(a.recorded) if a.recorded else inventory.collect()
     elif a.command == 'iio':
         result = vars(iio_sample(a.directory))
     elif a.command == 'doctor':
@@ -86,5 +119,9 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, Refused) as exc:
-        sys.exit(f'nuclear: {exc}')
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError, Refused) as exc:
+        if isinstance(exc,KeyError):
+            sys.exit(f'nuclear: missing field or unknown reference {exc!s:.100}')
+        if isinstance(exc,(TypeError,AttributeError)):
+            sys.exit('nuclear: unexpected field type. Check the input schema.')
+        sys.exit('nuclear: '+ascii(str(exc))[1:-1][:300])

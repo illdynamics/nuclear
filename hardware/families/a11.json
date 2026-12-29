@@ -1,0 +1,11 @@
+{
+  "schema": "nuclear.family/v2",
+  "id": "a11",
+  "revision": 1,
+  "leads": [
+    "Independent Apple boot chain and restore feasibility review"
+  ],
+  "defaults": [],
+  "architectures": [],
+  "provenance": "Roster research leads only"
+}

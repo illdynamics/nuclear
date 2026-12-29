@@ -1,7 +1,21 @@
 {
-  "schema": "nuclear.component/v1",
+  "schema": "nuclear.component/v2",
   "id": "ili2117",
   "revision": 1,
   "compatible": "ilitek,ili2117",
-  "candidate": "ili210x"
+  "candidate": "ili210x",
+  "revisions": [],
+  "transports": [],
+  "firmware": [],
+  "electrical": [],
+  "interfaces": [],
+  "depends": [],
+  "optional": [],
+  "conflicts": [],
+  "provides": [],
+  "evidence": [],
+  "maintainer": "Nuxel contributors",
+  "provenance": "v0.1 ili2117 lead",
+  "license": "MIT metadata only",
+  "redistribution": "no external payload"
 }

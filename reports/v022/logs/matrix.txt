@@ -1,0 +1,20 @@
+01 make clean exit 0 elapsed 0.005s
+02 make check exit 0 elapsed 2.429s
+03 make cli-test exit 0 elapsed 4.242s
+04 make demo exit 0 elapsed 0.163s
+05 make analyze exit 0 elapsed 0.287s
+06 make bus-local exit 0 elapsed 0.304s
+07 BUS_RUNS=1 make bus-test exit 2 elapsed 0.382s
+08 BUS_RUNS=10 make bus-test exit 2 elapsed 0.427s
+09 BUS_RUNS=50 make bus-test exit 2 elapsed 0.429s
+10 make arm64 exit 2 elapsed 0.008s
+11 make arm64-linux exit 2 elapsed 0.009s
+12 make sanitize exit 2 elapsed 0.797s
+native contamination check
+no native sanitizer dependency
+13 make clean exit 0 elapsed 0.005s
+14 make check exit 0 elapsed 2.311s
+15 make reproducible exit 0 elapsed 9.040s
+16 sh tools/review-test.sh exit 0 elapsed 0.244s
+17 ASAN_OPTIONS=detect_leaks=0 make sanitize exit 0 elapsed 2.037s
+18 ARM_CC=cc make arm64 exit 2 elapsed 0.048s

@@ -1,0 +1,2211 @@
+{
+  "apple/iphone-x": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "apple/iphone-x",
+    "candidate": {
+      "architecture": null,
+      "board": "apple/iphone-x",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "a11",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "apple",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "Research alias only. Identify exact board, boot authorization and Apple restore path independently."
+      ],
+      "provenance": "2027 roster, unverified",
+      "providers": [],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "experimental",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "a11",
+      "leads": [
+        "Independent Apple boot chain and restore feasibility review"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "apple/iphone-x",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "fairphone/fp3": {
+    "blockers": [
+      "source only",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "fairphone/fp3",
+    "candidate": {
+      "architecture": null,
+      "board": "fairphone/fp3",
+      "boot": null,
+      "calibration": null,
+      "components": [
+        "hx83112b"
+      ],
+      "family": "sdm632",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "fairphone",
+      "match": {
+        "compatible": [
+          "fairphone,fp3",
+          "qcom,sdm632"
+        ],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "Confirm host negotiation, peripheral power and hot unplug."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "iio",
+        "usb"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "dual"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "sdm632",
+      "leads": [
+        "sdm632.dtsi",
+        "pm8953.dtsi"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "iio",
+      "usb"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "fairphone/fp3",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "google/mustang": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "google/mustang",
+    "candidate": {
+      "architecture": null,
+      "board": "google/mustang",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "tensor-g5",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "google",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "Pixel 10 Pro XL. Audit boot and recovery before porting."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "experimental",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "tensor-g5",
+      "leads": [
+        "boot acceptance audit"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "google/mustang",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "lab/alpha": {
+    "blockers": [
+      "lab only",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "lab/alpha",
+    "candidate": {
+      "architecture": "x86_64",
+      "board": "lab/alpha",
+      "boot": null,
+      "calibration": null,
+      "components": [
+        "accel"
+      ],
+      "family": "lab",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": "fixture",
+      "kind": "lab",
+      "manufacturer": "lab",
+      "match": {
+        "compatible": [
+          "lab,alpha"
+        ],
+        "revision": "1",
+        "sku": "virtual"
+      },
+      "mount": [
+        1,
+        2,
+        3
+      ],
+      "notes": [
+        "Synthetic values only"
+      ],
+      "provenance": "draft with untrusted inventory",
+      "providers": [
+        "iio",
+        "ssp",
+        "onboard",
+        "usb",
+        "network",
+        "capture",
+        "softisp",
+        "aux",
+        "uvc",
+        "codec",
+        "ffmpeg",
+        "dsp",
+        "software-audio",
+        "motion",
+        "inference"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "synthetic",
+      "usb": "dual"
+    },
+    "draft": true,
+    "evidence": [
+      "untrusted offline acpi",
+      "untrusted offline alsa",
+      "untrusted offline config",
+      "untrusted offline drm",
+      "untrusted offline dt",
+      "untrusted offline firmware",
+      "untrusted offline i2c",
+      "untrusted offline iio",
+      "untrusted offline kernel",
+      "untrusted offline manifest",
+      "untrusted offline modules",
+      "untrusted offline pci",
+      "untrusted offline spi",
+      "untrusted offline sysfs",
+      "untrusted offline usb",
+      "untrusted offline v4l2"
+    ],
+    "family": {
+      "architectures": [
+        "aarch64",
+        "x86_64"
+      ],
+      "defaults": [
+        "iio"
+      ],
+      "id": "lab",
+      "leads": [
+        "synthetic replay only"
+      ],
+      "provenance": "Synthetic fixtures",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "exact declaration only",
+    "kernel_candidate": {
+      "abi": "sim14",
+      "architecture": "x86_64",
+      "build": "legacy-sim",
+      "dtb": "fixture-a",
+      "firmware": "sim1",
+      "interfaces": [
+        "iio"
+      ],
+      "modules": {
+        "motion": "sim14"
+      },
+      "schema": "nuclear.kernel/v1",
+      "series": "4.14"
+    },
+    "observations": [
+      {
+        "compatible": "lab,accelerometer",
+        "electrical": "sim",
+        "firmware": "sim1",
+        "revision": "1",
+        "slot": "motion",
+        "source": "dt",
+        "transport": "iio"
+      }
+    ],
+    "provider_leads": [
+      "aux",
+      "capture",
+      "codec",
+      "dsp",
+      "ffmpeg",
+      "iio",
+      "inference",
+      "motion",
+      "network",
+      "onboard",
+      "softisp",
+      "software-audio",
+      "ssp",
+      "usb",
+      "uvc"
+    ],
+    "providers": [
+      "iio"
+    ],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "lab/alpha",
+      "boot": null,
+      "entries": [
+        "menu",
+        "volume-up-twice",
+        "authenticated-once"
+      ],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": {
+      "assembly": [
+        "accel"
+      ],
+      "dependencies": [],
+      "firmware": {
+        "accel": [
+          "sim1"
+        ]
+      },
+      "interfaces": [],
+      "matched": [
+        "accel"
+      ],
+      "unresolved": {}
+    },
+    "source_records": {
+      "acpi": [],
+      "alsa": [],
+      "config": [],
+      "drm": [],
+      "dt": [
+        "lab,accelerometer"
+      ],
+      "firmware": [],
+      "i2c": [],
+      "iio": [
+        "accel"
+      ],
+      "kernel": [],
+      "manifest": [],
+      "modules": [],
+      "pci": [],
+      "spi": [],
+      "sysfs": [],
+      "usb": [],
+      "v4l2": []
+    },
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    },
+    "unclassified_identifiers": {}
+  },
+  "lab/beta": {
+    "blockers": [
+      "lab only",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "lab/beta",
+    "candidate": {
+      "architecture": "aarch64",
+      "board": "lab/beta",
+      "boot": null,
+      "calibration": null,
+      "components": [
+        "accel"
+      ],
+      "family": "lab",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": "fixture",
+      "kind": "lab",
+      "manufacturer": "lab",
+      "match": {
+        "compatible": [
+          "lab,beta"
+        ],
+        "revision": "1",
+        "sku": "virtual"
+      },
+      "mount": [
+        2,
+        -1,
+        3
+      ],
+      "notes": [
+        "Synthetic values only"
+      ],
+      "provenance": "draft with untrusted inventory",
+      "providers": [
+        "iio",
+        "ssp",
+        "onboard",
+        "usb",
+        "network",
+        "capture",
+        "softisp",
+        "aux",
+        "uvc",
+        "codec",
+        "ffmpeg",
+        "dsp",
+        "software-audio",
+        "motion",
+        "inference"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "synthetic",
+      "usb": "dual"
+    },
+    "draft": true,
+    "evidence": [
+      "untrusted offline acpi",
+      "untrusted offline alsa",
+      "untrusted offline config",
+      "untrusted offline drm",
+      "untrusted offline dt",
+      "untrusted offline firmware",
+      "untrusted offline i2c",
+      "untrusted offline iio",
+      "untrusted offline kernel",
+      "untrusted offline manifest",
+      "untrusted offline modules",
+      "untrusted offline pci",
+      "untrusted offline spi",
+      "untrusted offline sysfs",
+      "untrusted offline usb",
+      "untrusted offline v4l2"
+    ],
+    "family": {
+      "architectures": [
+        "aarch64",
+        "x86_64"
+      ],
+      "defaults": [
+        "iio"
+      ],
+      "id": "lab",
+      "leads": [
+        "synthetic replay only"
+      ],
+      "provenance": "Synthetic fixtures",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "exact declaration only",
+    "kernel_candidate": {
+      "abi": "sim6",
+      "architecture": "aarch64",
+      "build": "mainline-sim",
+      "dtb": "fixture-b",
+      "firmware": "sim1",
+      "interfaces": [
+        "iio"
+      ],
+      "modules": {
+        "motion": "sim6"
+      },
+      "schema": "nuclear.kernel/v1",
+      "series": "6.x"
+    },
+    "observations": [
+      {
+        "compatible": "lab,accelerometer",
+        "electrical": "sim",
+        "firmware": "sim1",
+        "revision": "1",
+        "slot": "motion",
+        "source": "dt",
+        "transport": "iio"
+      }
+    ],
+    "provider_leads": [
+      "aux",
+      "capture",
+      "codec",
+      "dsp",
+      "ffmpeg",
+      "iio",
+      "inference",
+      "motion",
+      "network",
+      "onboard",
+      "softisp",
+      "software-audio",
+      "ssp",
+      "usb",
+      "uvc"
+    ],
+    "providers": [
+      "iio"
+    ],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "lab/beta",
+      "boot": null,
+      "entries": [
+        "menu",
+        "volume-up-twice",
+        "authenticated-once"
+      ],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": {
+      "assembly": [
+        "accel"
+      ],
+      "dependencies": [],
+      "firmware": {
+        "accel": [
+          "sim1"
+        ]
+      },
+      "interfaces": [],
+      "matched": [
+        "accel"
+      ],
+      "unresolved": {}
+    },
+    "source_records": {
+      "acpi": [],
+      "alsa": [],
+      "config": [],
+      "drm": [],
+      "dt": [
+        "lab,accelerometer"
+      ],
+      "firmware": [],
+      "i2c": [],
+      "iio": [
+        "accel"
+      ],
+      "kernel": [],
+      "manifest": [],
+      "modules": [],
+      "pci": [],
+      "spi": [],
+      "sysfs": [],
+      "usb": [],
+      "v4l2": []
+    },
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    },
+    "unclassified_identifiers": {}
+  },
+  "lab/intake": {
+    "blockers": [
+      "lab only",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "lab/intake",
+    "candidate": {
+      "architecture": "x86_64",
+      "board": "lab/intake",
+      "boot": null,
+      "calibration": null,
+      "components": [
+        "lab-motion",
+        "accel"
+      ],
+      "family": "lab",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": "fixture",
+      "kind": "lab",
+      "manufacturer": "lab",
+      "match": {
+        "compatible": [
+          "lab,intake"
+        ],
+        "revision": "1",
+        "sku": "virtual"
+      },
+      "mount": [
+        1,
+        2,
+        3
+      ],
+      "notes": [
+        "Synthetic values only"
+      ],
+      "provenance": "draft with untrusted inventory",
+      "providers": [
+        "iio",
+        "motion"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "synthetic",
+      "usb": "dual"
+    },
+    "draft": true,
+    "evidence": [
+      "untrusted offline acpi",
+      "untrusted offline alsa",
+      "untrusted offline config",
+      "untrusted offline drm",
+      "untrusted offline dt",
+      "untrusted offline firmware",
+      "untrusted offline i2c",
+      "untrusted offline iio",
+      "untrusted offline kernel",
+      "untrusted offline manifest",
+      "untrusted offline modules",
+      "untrusted offline pci",
+      "untrusted offline spi",
+      "untrusted offline sysfs",
+      "untrusted offline usb",
+      "untrusted offline v4l2"
+    ],
+    "family": {
+      "architectures": [
+        "aarch64",
+        "x86_64"
+      ],
+      "defaults": [
+        "iio"
+      ],
+      "id": "lab",
+      "leads": [
+        "synthetic replay only"
+      ],
+      "provenance": "Synthetic fixtures",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "exact declaration only",
+    "kernel_candidate": {
+      "abi": "sim14",
+      "architecture": "x86_64",
+      "build": "legacy-sim",
+      "dtb": "fixture-a",
+      "firmware": "sim1",
+      "interfaces": [
+        "iio",
+        "accel"
+      ],
+      "modules": {
+        "motion": "sim14"
+      },
+      "schema": "nuclear.kernel/v1",
+      "series": "4.14"
+    },
+    "observations": [
+      {
+        "compatible": "lab,accelerometer",
+        "electrical": "sim",
+        "firmware": "sim1",
+        "revision": "1",
+        "slot": "motion",
+        "source": "dt",
+        "transport": "iio"
+      },
+      {
+        "compatible": "lab,motion-hub",
+        "electrical": "sim",
+        "firmware": "sim1",
+        "revision": "1",
+        "slot": "hub",
+        "source": "dt",
+        "transport": "iio"
+      }
+    ],
+    "provider_leads": [
+      "iio",
+      "motion"
+    ],
+    "providers": [
+      "iio",
+      "motion"
+    ],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "lab/intake",
+      "boot": null,
+      "entries": [
+        "menu",
+        "volume-up-twice",
+        "authenticated-once"
+      ],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": {
+      "assembly": [
+        "accel",
+        "lab-motion"
+      ],
+      "dependencies": [],
+      "firmware": {
+        "accel": [
+          "sim1"
+        ],
+        "lab-motion": [
+          "sim1"
+        ]
+      },
+      "interfaces": [],
+      "matched": [
+        "accel",
+        "lab-motion"
+      ],
+      "unresolved": {}
+    },
+    "source_records": {
+      "acpi": [],
+      "alsa": [],
+      "config": [],
+      "drm": [],
+      "dt": [
+        "lab,accelerometer",
+        "lab,motion-hub"
+      ],
+      "firmware": [],
+      "i2c": [],
+      "iio": [
+        "accel"
+      ],
+      "kernel": [],
+      "manifest": [],
+      "modules": [],
+      "pci": [],
+      "spi": [],
+      "sysfs": [],
+      "usb": [],
+      "v4l2": []
+    },
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    },
+    "unclassified_identifiers": {}
+  },
+  "motorola/ocean": {
+    "blockers": [
+      "source only",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "motorola/ocean",
+    "candidate": {
+      "architecture": null,
+      "board": "motorola/ocean",
+      "boot": null,
+      "calibration": null,
+      "components": [
+        "ili2117"
+      ],
+      "family": "sdm632",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "motorola",
+      "match": {
+        "compatible": [
+          "motorola,ocean",
+          "qcom,sdm632"
+        ],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "X inversion lead. Check touch corners and independent restore."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "iio"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "peripheral"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "sdm632",
+      "leads": [
+        "sdm632.dtsi",
+        "pm8953.dtsi"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "iio"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "motorola/ocean",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "oneplus/enchilada": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "oneplus/enchilada",
+    "candidate": {
+      "architecture": null,
+      "board": "oneplus/enchilada",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "sdm845",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "oneplus",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "Confirm panel variant, dependencies and independent restore."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "iio"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "sdm845",
+      "leads": [
+        "alsa-ucm-conf-sdm845",
+        "soc-qcom-modem",
+        "panel-specific kernel dependency"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "iio"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "oneplus/enchilada",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "oneplus/fajita": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "oneplus/fajita",
+    "candidate": {
+      "architecture": null,
+      "board": "oneplus/fajita",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "sdm845",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "oneplus",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "Confirm panel variant, dependencies and independent restore."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "iio"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "sdm845",
+      "leads": [
+        "alsa-ucm-conf-sdm845",
+        "soc-qcom-modem",
+        "panel-specific kernel dependency"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "iio"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "oneplus/fajita",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "samsung/beyond1lte": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "samsung/beyond1lte",
+    "candidate": {
+      "architecture": null,
+      "board": "samsung/beyond1lte",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "exynos9820",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "samsung",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "S10 sibling. Verify Exynos variant and measure its own mounting."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "ssp",
+        "iio"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [
+        "ssp"
+      ],
+      "id": "exynos9820",
+      "leads": [
+        "SSP/BBD",
+        "downstream 4.14",
+        "mainline audit"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "iio",
+      "ssp"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "samsung/beyond1lte",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "samsung/beyond2lte": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "samsung/beyond2lte",
+    "candidate": {
+      "architecture": null,
+      "board": "samsung/beyond2lte",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "exynos9820",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "samsung",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "S10+ reference. Verify variant, SSP orientation, GNSS and camera modules."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "ssp",
+        "iio",
+        "onboard",
+        "capture",
+        "softisp",
+        "aux"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [
+        "ssp"
+      ],
+      "id": "exynos9820",
+      "leads": [
+        "SSP/BBD",
+        "downstream 4.14",
+        "mainline audit"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "aux",
+      "capture",
+      "iio",
+      "onboard",
+      "softisp",
+      "ssp"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "samsung/beyond2lte",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  },
+  "xiaomi/beryllium": {
+    "blockers": [
+      "source only",
+      "unresolved compatible",
+      "unresolved sku",
+      "unresolved revision",
+      "unresolved kernel",
+      "unresolved firmware",
+      "unresolved boot",
+      "unresolved recovery",
+      "unresolved architecture",
+      "unresolved soc_revision",
+      "unresolved region",
+      "unresolved calibration",
+      "no physical qualification",
+      "no deployment backend"
+    ],
+    "board": "xiaomi/beryllium",
+    "candidate": {
+      "architecture": null,
+      "board": "xiaomi/beryllium",
+      "boot": null,
+      "calibration": null,
+      "components": [],
+      "family": "sdm845",
+      "firmware": null,
+      "fitted": [],
+      "host_verified": false,
+      "kernel": null,
+      "kind": "source",
+      "manufacturer": "xiaomi",
+      "match": {
+        "compatible": [],
+        "revision": null,
+        "sku": null
+      },
+      "mount": null,
+      "notes": [
+        "Confirm panel variant, dependencies and independent restore."
+      ],
+      "provenance": "2027 roster and v0.1 source leads, unverified",
+      "providers": [
+        "iio"
+      ],
+      "recovery": null,
+      "region": null,
+      "schema": "nuclear.board/v2",
+      "soc_revision": null,
+      "track": "research",
+      "usb": "unknown"
+    },
+    "draft": true,
+    "evidence": [
+      "board and family declarations only"
+    ],
+    "family": {
+      "architectures": [],
+      "defaults": [],
+      "id": "sdm845",
+      "leads": [
+        "alsa-ucm-conf-sdm845",
+        "soc-qcom-modem",
+        "panel-specific kernel dependency"
+      ],
+      "provenance": "Roster research leads only",
+      "revision": 1,
+      "schema": "nuclear.family/v2"
+    },
+    "identity": "unresolved",
+    "provider_leads": [
+      "iio"
+    ],
+    "providers": [],
+    "recovery": {
+      "architecture": null,
+      "available": false,
+      "basis": "proposed local image only",
+      "board": "xiaomi/beryllium",
+      "boot": null,
+      "entries": [],
+      "failures": {
+        "hardware": "dependent",
+        "ordinary_recovery": "unknown",
+        "os_kernel": "unknown",
+        "partition_metadata": "unknown",
+        "shared_boot": "unknown",
+        "storage": "dependent",
+        "userspace": "unknown",
+        "vendor_firmware": "dependent"
+      },
+      "graph": {
+        "doctor": [
+          "selector",
+          "storage"
+        ],
+        "hardware": [],
+        "selector": [
+          "vendor_firmware"
+        ],
+        "storage": [
+          "hardware"
+        ],
+        "vendor_firmware": [
+          "hardware"
+        ]
+      },
+      "prerequisites": [
+        "verify OEM priority and authorized selector",
+        "authenticate image and rollback floor",
+        "bound attempts and prove exit to verified menu"
+      ],
+      "repair": false
+    },
+    "release": "blocked",
+    "reusable": null,
+    "tasks": [
+      "verify SKU, board revision, region and boot authority",
+      "pin kernel, DT, module ABI, firmware and calibration",
+      "prove OEM restore independently",
+      "qualify each fitted component and run physical checklist"
+    ],
+    "tests": {
+      "bring-up": [
+        "cold-boot",
+        "failed-trial",
+        "restore",
+        "storage",
+        "recovery"
+      ],
+      "handheld": [
+        "input",
+        "display",
+        "power",
+        "thermal",
+        "wake",
+        "connectivity",
+        "privacy",
+        "update",
+        "charging",
+        "thermal-safety"
+      ],
+      "phone": [
+        "call-in",
+        "call-out",
+        "call-audio",
+        "sms",
+        "data",
+        "bearer",
+        "ring-wake",
+        "emergency-calling",
+        "call-reliability"
+      ]
+    }
+  }
+}

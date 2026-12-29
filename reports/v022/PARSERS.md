@@ -1,0 +1,5 @@
+# Recorded input defects and regression tests
+
+The original decoder split lines at vertical tab, U+2028 and ASCII file separator. logs/host.txt records two accepted identifiers or options for each malformed input. USB, config and module readers now normalize only CRLF and split only at LF. Each record must pass strict UTF-8 and printable text checks. A bare CR, NUL, malformed encoding, C0 control or Unicode line separator fails. Device Tree compatible properties retain intentional NUL delimiters. JSON is validated after decoding escapes. Keys, paths and identifiers reject controls and format characters. Board notes and evidence limitations can contain tabs and newlines.
+
+tests/test_v022.py checks 37 rejected delimiters or byte sequences per line format, valid LF and CRLF, duplicate module metadata, equivalent JSON escapes, size and integer limits. Earlier tests continue to exercise cycles, invalid evidence, generation mismatch, media layout, malformed protocol input and deterministic mutations. Intake tests reject invalid firmware metadata and suppress candidates with unmet dependencies. No received declaration authenticates a device.

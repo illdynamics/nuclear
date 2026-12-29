@@ -1,0 +1,7 @@
+# D-Bus reliability · live qualification blocked
+
+The direct socket probe returned EPERM. A separate dbus-run-session probe exited 127 before service startup. System Python successfully loaded Gio and PyGObject 3.50.0. The suite now checks socket availability once before each batch and stops on failure. Requests for 1, 10 and 50 trials ran zero live trials. Wall times were 0.382, 0.427 and 0.429 seconds respectively, including local checks. There is no live latency or reliability measurement.
+
+Local dispatch and fixed-clock tests validated request-driven and timer-driven removal, no duplicate notifications in the exercised cases, immediate capacity recovery with no elapsed time, grant cleanup and provider loss. The real harness pins subscriptions to the unique owner returned by GetNameOwner. A separate observer must witness the peer lookalike. The harness checks signature and error names, owner changes, competing name requests, concurrent release, abrupt peer exit, service shutdown, maximum capacity recovery before five seconds, near-expiry requests and process group cleanup. These live paths remain unexecuted. The public XML is unchanged. No production authorization or physical teardown follows from these checks.
+
+Use make bus-local and then BUS_RUNS=1, 10 and 50 with make bus-test in order. The workflow contains those steps for a separately authorized run. No remote run was triggered.

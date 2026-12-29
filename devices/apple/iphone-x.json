@@ -1,0 +1,31 @@
+{
+  "schema": "nuclear.board/v2",
+  "board": "apple/iphone-x",
+  "family": "a11",
+  "kind": "source",
+  "match": {
+    "compatible": [],
+    "sku": null,
+    "revision": null
+  },
+  "kernel": null,
+  "components": [],
+  "usb": "unknown",
+  "host_verified": false,
+  "providers": [],
+  "mount": null,
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "Research alias only. Identify exact board, boot authorization and Apple restore path independently."
+  ],
+  "architecture": null,
+  "manufacturer": "apple",
+  "soc_revision": null,
+  "region": null,
+  "calibration": null,
+  "fitted": [],
+  "track": "experimental",
+  "provenance": "2027 roster, unverified"
+}

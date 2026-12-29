@@ -1,0 +1,9 @@
+init 75afdd8df0e4eab6243c1077ac75e3cea5e746fd6d3d3044db6ede294a5f6e66
+doctor-agent 2f5fe4db8639ee5d6a19b5bc2bcef236a959b6b85d1744a4470725b85905814e
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+ValueError: embedded executable mismatch

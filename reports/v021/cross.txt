@@ -1,0 +1,6 @@
+sh tools/arm64.sh core
+Missing AArch64 GCC or applicable Clang driver
+make: *** [Makefile:27: arm64] Error 2
+sh tools/arm64.sh linux
+Missing AArch64 GCC or applicable Clang driver
+make: *** [Makefile:29: arm64-linux] Error 2

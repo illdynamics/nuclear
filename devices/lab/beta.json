@@ -1,5 +1,5 @@
 {
-  "schema": "nuclear.board/v1",
+  "schema": "nuclear.board/v2",
   "board": "lab/beta",
   "family": "lab",
   "kind": "lab",
@@ -43,5 +43,13 @@
   "recovery": null,
   "notes": [
     "Synthetic values only"
-  ]
+  ],
+  "architecture": "aarch64",
+  "manufacturer": "lab",
+  "soc_revision": null,
+  "region": null,
+  "calibration": null,
+  "fitted": [],
+  "track": "synthetic",
+  "provenance": "examples/live.json (synthetic)"
 }

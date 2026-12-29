@@ -1,0 +1,1 @@
+{"schema":"nuclear.inventory/v1","source":"sysfs","machine":"synthetic","kernel":"fixture","interfaces":{"iio":1,"drm":null},"dt_status":"scanned","component_leads":["lab,accelerometer"],"release":"blocked"}

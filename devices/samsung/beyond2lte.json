@@ -1,5 +1,5 @@
 {
-  "schema": "nuclear.board/v1",
+  "schema": "nuclear.board/v2",
   "board": "samsung/beyond2lte",
   "family": "exynos9820",
   "kind": "source",
@@ -26,5 +26,13 @@
   "recovery": null,
   "notes": [
     "S10+ reference. Verify variant, SSP orientation, GNSS and camera modules."
-  ]
+  ],
+  "architecture": null,
+  "manufacturer": "samsung",
+  "soc_revision": null,
+  "region": null,
+  "calibration": null,
+  "fitted": [],
+  "track": "research",
+  "provenance": "2027 roster and v0.1 source leads, unverified"
 }

@@ -1,0 +1,5 @@
+PYTHONPATH=. /usr/bin/python3 tests/bus_local.py
+Gio in-process dispatch passed
+PYTHONPATH=. /usr/bin/python3 tests/bus_boundary.py
+Gio boundary checks passed, no transport claim
+Fixed-clock saturation, disconnect and timer expiry passed

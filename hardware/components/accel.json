@@ -1,7 +1,33 @@
 {
-  "schema": "nuclear.component/v1",
+  "schema": "nuclear.component/v2",
   "id": "accel",
   "revision": 1,
   "compatible": "lab,accelerometer",
-  "candidate": "replay"
+  "candidate": "replay",
+  "revisions": [
+    "1"
+  ],
+  "transports": [
+    "iio"
+  ],
+  "firmware": [
+    "sim1"
+  ],
+  "electrical": [
+    "sim"
+  ],
+  "interfaces": [
+    "iio"
+  ],
+  "depends": [],
+  "optional": [],
+  "conflicts": [],
+  "provides": [
+    "iio"
+  ],
+  "evidence": [],
+  "maintainer": "Nuxel contributors",
+  "provenance": "v0.1 accel lead",
+  "license": "MIT metadata only",
+  "redistribution": "no external payload"
 }

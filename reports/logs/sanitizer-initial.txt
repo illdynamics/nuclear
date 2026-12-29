@@ -1,0 +1,22 @@
+make -C doctor clean
+make[1]: Entering directory 'NUCLEAR/doctor'
+rm -f verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy lab-init lab.cpio.gz
+make[1]: Leaving directory 'NUCLEAR/doctor'
+make -C doctor test CFLAGS="-std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie" LDFLAGS="-no-pie"
+make[1]: Entering directory 'NUCLEAR/doctor'
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -ffreestanding -c doctor.c
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -ffreestanding -c nuclear.c
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -ffreestanding -c verified.c
+ar rcs libnuclear-recovery.a doctor.o nuclear.o verified.o
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie agent.c -no-pie -o doctor-agent
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -DNUCLEAR_LINKED rescue.c agent.c libnuclear-recovery.a -no-pie -o nuclear-rescue
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -I. tests/policy.c doctor.c -no-pie -o test-policy
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -I. tests/bridge.c libnuclear-recovery.a -no-pie -o test-bridge
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -I. tests/verified.c libnuclear-recovery.a -no-pie -o test-verified
+./test-verified
+==50==LeakSanitizer has encountered a fatal error.
+==50==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==50==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+make[1]: *** [Makefile:10: test] Error 1
+make[1]: Leaving directory 'NUCLEAR/doctor'
+make: *** [Makefile:27: sanitize] Error 2

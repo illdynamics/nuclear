@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from math import isfinite
 import time
+from threading import RLock
+from functools import wraps
 from uuid import uuid4
 
 from . import ROOT
@@ -33,6 +35,9 @@ class Request:
     minimum: int = 0
     seconds: int = 30
     prefer: str = ''
+    capability: str = ''
+    output: str = ''
+    max_energy: int | None = None
 
 
 @dataclass(frozen=True)
@@ -53,6 +58,14 @@ class Observation:
     time: float
 
 
+def serialized(method):
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        with self.lock:
+            return method(self, *args, **kwargs)
+    return locked
+
+
 class Broker:
     """Use one event loop. Portal identity, grants and monitor data are trusted inputs."""
     def __init__(self, board='lab/alpha', mode='selective', clock=time.monotonic):
@@ -66,8 +79,11 @@ class Broker:
         self.offline = True
         self.gnss = self.location = self.thermal = False
         self.generation, self.events = 0, []
-        self.cooldown = {}
+        self.lock = RLock()
+        self.cooldown, self.failures, self.switch_after = {}, {}, {}
+        self.chains = {n: tuple(self._chain(n)) for n in self.ps}
 
+    @serialized
     def grant(self, caller, grant):
         if grant is None:
             self.grants.pop(caller, None)
@@ -77,29 +93,48 @@ class Broker:
             self.grants[caller] = grant
         self.tick()
 
+    @serialized
     def update(self, *, ready=None, offline=None, gnss=None, location=None, thermal=None):
         changes = dict(offline=offline, gnss=gnss, location=location, thermal=thermal)
         require(all(v is None or type(v) is bool for v in changes.values()), 'invalid toggle')
         if ready is not None:
-            self.ready = frozenset(ready)
+            new = frozenset(ready)
+            removed = self.ready - new
+            for name,p in self.ps.items():
+                if (removed.intersection(p['requires']) or
+                        (p['any_of'] and new.isdisjoint(p['any_of'])) or
+                        ('usb_host' in removed and p['axes'][1] == 'C4')):
+                    self.observations.pop(name, None)
+            self.ready = new
         for k, v in changes.items():
             if v is not None:
                 setattr(self, k, v)
         self.tick()
 
+    @serialized
     def observe(self, name, valid, quality, energy):
         require(name in self.ps, 'unknown provider')
         self.tick()  # A late heartbeat cannot revive an expired session.
         ok = (valid is True and type(quality) is int and 0 <= quality <= 100 and
               type(energy) in (float, int) and isfinite(energy) and energy >= 0)
+        if not ok:
+            self.failure(name)
+        elif self.clock() >= self.cooldown.get(name, 0):
+            self.failures.pop(name, None)
+        else:
+            return
         self.observations[name] = Observation(ok, quality if ok else 0,
                                               energy if ok else 0, self.clock())
         self.tick()
 
-    def _chain(self, name):
-        yield name
-        for link in self.ps[name]['inputs']:
-            yield from self._chain(link['provider'])
+    def _chain(self, name, seen=None):
+        if seen is None:
+            seen = set()
+        if name not in seen:
+            seen.add(name)
+            yield name
+            for link in self.ps[name]['inputs']:
+                yield from self._chain(link['provider'], seen)
 
     def _check(self, caller, req, name, ignore=None):
         p = self.ps[name]
@@ -107,8 +142,11 @@ class Broker:
         if (not g or req.operation not in OPERATIONS or OPERATIONS[req.operation] not in g.permissions
                 or p['source'] not in req.sources or p['source'] not in g.sources):
             return 'denied'
+        if (req.capability and p['axes'][1] != req.capability) or (req.output and p['output'] != req.output):
+            return 'unavailable'
         now = self.clock()
-        for stage in self._chain(name):
+        energy = 0
+        for stage in self.chains[name]:
             s = self.ps[stage]
             if not g.permissions.issuperset(s['permissions']) or s['source'] not in g.sources:
                 return 'denied'
@@ -128,6 +166,9 @@ class Broker:
             o = self.observations.get(stage)
             if not o or not o.valid or not 0 <= now - o.time < 10:
                 return 'unavailable'
+            energy += o.energy
+            if req.max_energy is not None and energy > req.max_energy:
+                return 'unavailable'
             if o.quality < req.minimum:
                 return 'insufficient_quality'
             if now < self.cooldown.get(stage, 0):
@@ -135,7 +176,7 @@ class Broker:
             for lease in self.leases.values():
                 if lease.handle == ignore:
                     continue
-                for other in self._chain(lease.provider):
+                for other in self.chains[lease.provider]:
                     if s['resource'] != self.ps[other]['resource']:
                         continue
                     # Only the single hub owner may multiplex logical subscribers.
@@ -145,7 +186,12 @@ class Broker:
         return None
 
     def _choices(self, caller, req):
-        if (req.operation not in OPERATIONS or not req.purpose.strip() or
+        if (type(req) is not Request or type(req.operation) is not str or
+                type(req.purpose) is not str or len(req.purpose) > 256 or
+                type(req.sources) is not tuple or len(req.sources) > 32 or
+                any(type(x) is not str or len(x) > 128 for x in (*req.sources,req.output,req.capability,req.prefer)) or
+                (req.max_energy is not None and (type(req.max_energy) is not int or req.max_energy < 0)) or
+                req.operation not in OPERATIONS or not req.purpose.strip() or
                 type(req.sources) is not tuple or not req.sources or
                 type(req.minimum) is not int or not 0 <= req.minimum <= 100 or
                 type(req.seconds) is not int or not 1 <= req.seconds <= 300):
@@ -166,6 +212,7 @@ class Broker:
             sum(self.observations[i].energy for i in self._chain(n)),
             self.ps[n]['priority'], n))
 
+    @serialized
     def describe(self, caller):
         self.tick()
         result = {}
@@ -182,8 +229,11 @@ class Broker:
                 continue
         return result
 
+    @serialized
     def acquire(self, caller, req):
         self.tick()
+        if len(self.leases) >= 64:
+            raise Refused('busy')
         name = self._choices(caller, req)[0]
         self.generation += 1
         lease = Lease(uuid4().hex, caller, req, name, self.clock()+req.seconds, self.generation)
@@ -196,9 +246,11 @@ class Broker:
 
     def _drop(self, lease, reason):
         self.leases.pop(lease.handle)
+        self.switch_after.pop(lease.handle, None)
         self.events.append((lease.generation, reason))
         del self.events[:-128]
 
+    @serialized
     def tick(self):
         for lease in list(self.leases.values()):
             reason = 'expired' if self.clock() >= lease.expires else self._check(
@@ -206,35 +258,60 @@ class Broker:
             if reason:
                 self._drop(lease, reason)
 
-    def access(self, caller, handle):
+    @serialized
+    def access(self, caller, handle, generation=None):
         self.tick()
         l = self.leases.get(handle)
-        if not l or l.caller != caller:
+        if not l or l.caller != caller or (generation is not None and (type(generation) is not int or generation != l.generation)):
             raise Refused('revoked')
         return self.ps[l.provider]['source']
 
+    @serialized
     def release(self, caller, handle):
         l = self.leases.get(handle)
         if l and l.caller == caller:
             self._drop(l, 'released')
 
-    def restart(self, name):
+    @serialized
+    def cancel(self, caller, handle, generation):
+        require(type(generation) is int, 'generation required')
+        self.access(caller, handle, generation)
+        self.release(caller, handle)
+
+    @serialized
+    def failure(self, name):
+        require(name in self.ps, 'unknown provider')
+        count = self.failures[name] = min(3, self.failures.get(name, 0)+1)
         self.observations.pop(name, None)
-        self.cooldown[name] = self.clock() + 2
+        self.cooldown[name] = self.clock() + (2, 4, 30)[count-1]
         self.tick()
 
+    @serialized
+    def restart(self, name):
+        require(name in self.ps, 'unknown provider')
+        self.observations.pop(name, None)
+        self.cooldown[name] = max(self.cooldown.get(name, 0), self.clock() + 2)
+        self.tick()
+
+    @serialized
     def reconsider(self, caller, handle):
         """Explicit adaptive refresh. Old handle dies before any replacement is returned."""
         self.access(caller, handle)
         l = self.leases[handle]
         if self.mode != 'adaptive' or l.request.operation not in ('location','video.decode'):
             raise Refused('denied')
+        if self.clock() < self.switch_after.get(handle, 0):
+            raise Refused('cooldown')
         from dataclasses import replace
         left = int(l.expires - self.clock())
         if left < 1:
             raise Refused('expired')
         self.release(caller, handle)
-        return self.acquire(caller, replace(l.request, seconds=left))
+        new = self.acquire(caller, replace(l.request, seconds=left))
+        new = replace(new, expires=min(l.expires, new.expires))
+        self.leases[new.handle] = new
+        self.switch_after[new.handle] = self.clock()+2
+        return new
 
 
 def fixture(board='lab/alpha', mode='selective', clock=time.monotonic):
@@ -243,6 +320,8 @@ def fixture(board='lab/alpha', mode='selective', clock=time.monotonic):
     require(live['kind'] == 'synthetic' and live['schema'] == 'nuclear.observations/v1',
             'invalid lab observations')
     broker.update(ready=live['ready'], offline=False, location=True, gnss=True, thermal=True)
-    for name, row in live['observations'].items():
-        broker.observe(name, **row)
+    # A lab board can opt into a subset of the shared replay providers.
+    for name in sorted(broker.ps):
+        if name in live['observations']:
+            broker.observe(name, **live['observations'][name])
     return broker

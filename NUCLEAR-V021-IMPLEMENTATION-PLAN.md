@@ -1,0 +1,5 @@
+- Reproduce v0.2
+- D-Bus and cross-build targets
+- Recorded metadata and regression suite
+- Build verification dry run
+- Final checks and handoff

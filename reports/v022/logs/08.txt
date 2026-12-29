@@ -1,0 +1,8 @@
+PYTHONPATH=. /usr/bin/python3 tests/bus_local.py
+Gio in-process dispatch passed
+PYTHONPATH=. /usr/bin/python3 tests/bus_boundary.py
+Gio boundary checks passed, no transport claim
+Fixed-clock saturation, disconnect and timer expiry passed
+BUS_PYTHON="/usr/bin/python3" BUS_RUNS="10" sh tools/bus-test.sh
+BLOCKED: [Errno 1] Operation not permitted, 0/10 live sessions started, elapsed 0.0000s
+make: *** [Makefile:25: bus-test] Error 1

@@ -1,9 +1,12 @@
 {
-  "schema": "nuclear.family/v1",
+  "schema": "nuclear.family/v2",
   "id": "sdm632",
   "revision": 1,
   "leads": [
     "sdm632.dtsi",
     "pm8953.dtsi"
-  ]
+  ],
+  "defaults": [],
+  "architectures": [],
+  "provenance": "Roster research leads only"
 }
