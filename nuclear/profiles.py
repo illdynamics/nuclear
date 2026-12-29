@@ -147,6 +147,8 @@ def exact_match(ident, boards):
 
 
 def migrate(b):
+    require(type(b) is dict and type(b.get('board')) is str and
+            type(b.get('family')) is str and 'schema' in b, 'invalid manifest')
     if b['schema'] == 'nuclear.board/v2':
         return b
     require(b['schema'] == 'nuclear.board/v1', 'unsupported board')
@@ -160,10 +162,11 @@ def migrate(b):
 
 
 def validate_board(b):
-    board = b['board']
     keys(b, 'schema board family kind match kernel components usb host_verified providers '
             'mount firmware boot recovery notes architecture manufacturer soc_revision region calibration fitted track provenance')
-    require(b['schema'] == 'nuclear.board/v2', 'wrong board')
+    board = b['board']
+    require(type(board) is str and type(b['family']) is str and
+            b['schema'] == 'nuclear.board/v2', 'wrong board')
     keys(b['match'], 'compatible sku revision')
     require(strings(b['match']['compatible']) and strings(b['components']) and
             strings(b['providers']) and strings(b['notes']), 'invalid board lists')

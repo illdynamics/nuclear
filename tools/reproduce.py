@@ -28,10 +28,14 @@ with tempfile.TemporaryDirectory() as tmp:
             env.pop(key,None)
         subprocess.run(['make','lab','package'],cwd=root,env=env,check=True)
         if i:
+            before = (root/'doctor/lab.cpio.gz').read_bytes()
+            subprocess.run(['make','lab','package'],cwd=root,env=env,check=True)
+            require(before==(root/'doctor/lab.cpio.gz').read_bytes(),'incremental ramdisk drift')
             subprocess.run(['make','cli-test'],cwd=root,env=env,check=True)
         files=[root/'dist'/(name+'.zip'),root/'doctor/lab.cpio.gz']
         with zipfile.ZipFile(files[0]) as z:
             require(z.testzip() is None,'damaged ZIP')
+            require(z.getinfo(name+'/scripts/certify-native.sh').external_attr >> 16 == 0o100755,'certifier mode')
             require(z.namelist()==[name+'/'+p for p in paths+['SHA256SUMS']], 'unexpected files')
             records = ''.join(hashlib.sha256(z.read(name+'/'+p)).hexdigest()+'  '+p+'\n' for p in paths)
             require(z.read(name+'/SHA256SUMS') == records.encode(),'internal checksums')

@@ -23,6 +23,7 @@ def acquire(peer):
 
 
 invoke('spoof','Describe',deny=True)
+invoke(a,'Acquire','(ss)',('orientation','motion\u202e'),True)
 invoke(a,'Acquire','(sss)',('orientation','motion',b),True)
 invoke(a,'Other',deny=True)
 key = acquire(a)

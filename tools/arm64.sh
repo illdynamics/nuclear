@@ -42,6 +42,12 @@ inspect() {
     cat header
     grep -Eq 'Class: +ELF64$' header
     grep -Eq 'Machine: +AArch64$' header
+    grep -Eq "Data: +.*little endian" header
+    if [ "$2" = EXEC ]; then
+        grep -Eq "Entry point address: +0x0*[1-9a-fA-F][0-9a-fA-F]*$" header
+    else
+        grep -Eq "Entry point address: +0x0+$" header
+    fi
     grep -Eq "Type: +$2 " header
     "$READELF" -lWd "$1" > linkage
     cat linkage

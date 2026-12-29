@@ -36,7 +36,7 @@ with zipfile.ZipFile(stream, 'w') as archive:
             sums.append(hashlib.sha256(data).hexdigest()+'  '+path+'\n')
         info=zipfile.ZipInfo(name+'/'+path)
         info.create_system=3
-        info.external_attr=0o100644 << 16
+        info.external_attr=(0o100755 if path == 'scripts/certify-native.sh' else 0o100644) << 16
         archive.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
 content=stream.getvalue()
 digest=hashlib.sha256(content).hexdigest()+'  '+output.name+'\n'
