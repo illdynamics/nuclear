@@ -5,9 +5,9 @@ import sys
 import hashlib
 
 version = Path('VERSION').read_text().strip()
-if version != '0.2.4' or Path('doctor/VERSION').read_text().strip() != '0.2':
+if version != '0.2.5' or Path('doctor/VERSION').read_text().strip() != '0.2':
     sys.exit('unexpected release version')
-for path in ('README.md','CHANGELOG.md','docs/PATCH-024.md'):
+for path in ('README.md','CHANGELOG.md','docs/PATCH-025.md'):
     if 'v'+version not in ' '.join(Path(path).read_text().splitlines()[:5]):
         sys.exit('missing release header '+path)
 if subprocess.check_output([sys.executable,'-m','nuclear','--version'],text=True).strip()!=version:

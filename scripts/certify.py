@@ -20,10 +20,13 @@ mode.add_argument('--full', action='store_true', help='all gates (default)')
 parser.add_argument('--check-deps', action='store_true')
 parser.add_argument('--install-deps', action='store_true')
 parser.add_argument('--report-dir', type=Path, default=Path('out/certification'))
-parser.add_argument('--bus-runs', type=int, default=50, help='optional extra stage, 50..500')
+parser.add_argument('--bus-runs', type=int, default=50, help='optional extra stage, 50..1000')
+parser.add_argument('--extended', action='store_true', help='include extended endurance/stress gates')
 args = parser.parse_args()
-if not 50 <= args.bus_runs <= 500:
-    parser.error('expected 50..500')
+if not 50 <= args.bus_runs <= 1000:
+    parser.error('expected 50..1000')
+if args.bus_runs > 500 and not args.extended:
+    parser.error('--bus-runs above 500 requires --extended')
 if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
     parser.error('assertions required')
 host = platform.system()
@@ -137,11 +140,18 @@ with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
     for cls in ('Inputs','Invariants'):
         gate(cls.lower(),'env PYTHONPATH=tests:. python3 -m unittest -v test_diamond.'+cls)
     gate('harness','python3 -m unittest discover -s tests -p test_harness.py')
+    gate('parser-fuzz','python3 tools/fuzz.py 10000',native)
+    gate('mutation','python3 tools/mutate.py',native,timeout=1800)
+    gate('certify-selftest','python3 tools/certify_selftest.py',native,timeout=1200)
     gate('local','make bus-local',local)
     for n in sorted({1,10,50,100,500,args.bus_runs}):
         gate('live-'+str(n),f'env BUS_RUNS={n} make bus-test',live,extended=n>1,timeout=50*n+60)
+    if args.extended:
+        gate('live-1000','env BUS_EXTENDED=1 BUS_RUNS=1000 make bus-test',live,timeout=50*1000+120)
     for target in ('clients','faults','policy'):
         gate(target,'make bus-'+target,live,extended=True)
+    if args.extended:
+        gate('clients-extended','env BUS_EXTENDED=1 make bus-clients',live,timeout=400)
     gate('asan-ubsan','env ASAN_OPTIONS=detect_leaks=0 make sanitize',native,extended=True)
     gate('lsan','env ASAN_OPTIONS=detect_leaks=1 make sanitize',native or linux,extended=True)
     gate('arm64-core','make arm64',core,extended=True)
@@ -157,12 +167,19 @@ if Path('.git').exists() and shutil.which('git'):
     commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     if subprocess.check_output(['git','status','--porcelain','--untracked-files=no']):
         commit += ' (modified)'
-report = dict(commit=commit,version=Path('VERSION').read_text().strip(), host=distro, machine=platform.machine(),
+import hashlib as _h
+_sources = Path('SOURCES').read_text().splitlines()
+_inv = _h.sha256(''.join(_h.sha256(Path(p).read_bytes()).hexdigest()+'  '+p+'\n'
+                          for p in _sources if Path(p).is_file()).encode()).hexdigest()
+report = dict(commit=commit,version=Path('VERSION').read_text().strip(),
+              source_inventory_hash=_inv, host=distro, machine=platform.machine(),
               compiler=cc, bus_python=bus, mode='smoke' if args.smoke else 'full',
               certified=complete, totals={k:counts[k] for k in ('PASS','FAIL','BLOCKED','NOT RUN')},
               seconds=round(time.monotonic()-start,3), gates=rows)
 (out/'certification.json').write_text(json.dumps(report,indent=2)+'\n')
-lines = [f"# NUCLEAR {report['version']} · {report['mode']}",'',distro,'',f'Commit {commit or "archive, see SHA256SUMS"}','',
+lines = [f"# NUCLEAR {report['version']} · {report['mode']}",'',distro,'',
+         f'Commit {commit or "archive, see SHA256SUMS"}',
+         f"Source inventory {report['source_inventory_hash']}",'',
          f"Certified **{complete}** · {dict(counts)}",'','|Gate|Result|Command|','|---|---|---|']
 lines += [f"|[{r['gate']}]({r['log']})|{r['status']}|`{r['command']}`|" for r in rows]
 (out/'certification.md').write_text('\n'.join(lines)+'\n')

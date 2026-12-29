@@ -61,7 +61,7 @@ The optional org.nuxel.Hardware1 interface uses the bus sender, accepts no calle
 
 For the next family, compare the G7 Power peripheral-only source with the Fairphone 3 dual-role declaration. Neither demonstrates USB host power. Compare OnePlus 6, 6T and POCO F1 shared dependencies independently of panel and firmware. Treat Mustang as boot and recovery research first. Device IDs and notes are research labels from the design, not detection rules.
 
-## Hardware1 lifecycle in v0.2.4
+## Hardware1 lifecycle in v0.2.5
 
 The private daemon assigns each sender a unique connection name. Endpoint grants
 only synthetic motion on demand and retains grants only for active callers.

@@ -174,6 +174,82 @@ def phase_capacity(address, holders=64):
     return holders
 
 
+def phase_stress(address, count, seed):
+    """Bounded over-capacity contention: N > 64 peers race for 64 slots.
+
+    The driver never assumes more than 64 leases exist. It verifies that
+    exactly 64 acquire, the remainder are refused, ownership is exclusive and
+    the service recovers full capacity afterwards.
+    """
+    history = []
+    rng = random.Random(seed)
+    try:
+        with ExitStack() as stack:
+            clients = [stack.enter_context(child(
+                [sys.executable, __file__, '--worker-stress', address],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)) for _ in range(count)]
+            deadline = time.monotonic()+45
+            names = [line(p, deadline, 'ready') for p in clients]
+            assert len(set(names)) == count
+            rng.shuffle(clients)
+            start = time.monotonic()
+            for p in clients:
+                send(p, 'acquire')
+            held, refused = [], 0
+            for p in clients:
+                out = line(p, start+8, 'result')
+                if out == 'refused':
+                    refused += 1
+                else:
+                    assert len(out) == 32, out
+                    held.append((p, out))
+            assert len(held) == 64, (len(held), refused)
+            assert refused == count - 64
+            handles = {h for _, h in held}
+            assert len(handles) == 64
+            probe = connect(address)
+            stack.callback(probe.close_sync, None)
+            for _, h in held[:8]:
+                assert denied(probe, 'Release', '(s)', (h,))
+            for p, _ in held:
+                send(p, 'release')
+            for p, _ in held:
+                assert line(p, start+12, 'release') == 'released'
+                assert p.wait(timeout=5) == 0
+            # Capacity is fully recoverable after the contention.
+            got = [acquire(probe) for _ in range(64)]
+            assert len(set(got)) == 64
+            assert denied(probe, 'Acquire', '(ss)', ('orientation', 'rotation'))
+            for h in got:
+                release(probe, h)
+            return count
+    except BaseException:
+        print('stress seed', seed, 'count', count, 'history', history, file=sys.stderr)
+        raise
+
+
+def worker_stress(address):
+    c = connect(address)
+    try:
+        print(c.get_unique_name(), flush=True)
+        if input() != 'acquire':
+            raise ValueError('bad acquire command')
+        try:
+            handle = acquire(c)
+        except GLib.Error as exc:
+            assert Gio.DBusError.get_remote_error(exc) == NAME + '.Error.Refused'
+            print('refused', flush=True)
+            return
+        print(handle, flush=True)
+        if input() != 'release':
+            raise ValueError('bad release command')
+        release(c, handle)
+        assert denied(c, 'Release', '(s)', (handle,))
+        print('released', flush=True)
+    finally:
+        c.close_sync(None)
+
+
 def phase_mixed(address, seed):
     """Mix operations after the simultaneous 64-owner barrier.
 
@@ -239,13 +315,23 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == '--worker':
         worker(sys.argv[2])
         return
+    if len(sys.argv) > 1 and sys.argv[1] == '--worker-stress':
+        worker_stress(sys.argv[2])
+        return
     if not __debug__:
         raise RuntimeError('assertions required')
     levels = [2, 4, 8, 16, 32, 64]
+    # Extended concurrency is opt-in: the 64-client target remains the
+    # mandatory certification; 96/128 are bounded over-capacity stress runs.
+    extended = os.getenv('BUS_EXTENDED', '0') == '1'
     with daemon() as (address, _), service(address):
         for n in levels:
             count, names = phase_concurrent(address, n, int(os.getenv('BUS_SEED','2404'))+n)
             print(f'{count} concurrent independent clients: distinct ownership OK')
+        if extended:
+            for n in (96, 128):
+                phase_stress(address, n, int(os.getenv('BUS_SEED','2404'))+n)
+                print(f'{n} concurrent independent clients: 64-lease capacity enforced OK')
         phase_mixed(address,int(os.getenv('BUS_SEED','2404')))
         print('64-peer mixed expiry and capacity recovery passed')
         phase_capacity(address)
@@ -259,7 +345,8 @@ def main():
             probe.close_sync(None)
         assert view and view['synthetic']
         print('service health after stress OK')
-    print('concurrent-client isolation passed')
+    print('concurrent-client isolation passed'
+          + (' (extended)' if extended else ''))
 
 
 if __name__ == '__main__':

@@ -79,6 +79,7 @@ class Broker:
         self.offline = True
         self.gnss = self.location = self.thermal = False
         self.generation, self.events = 0, []
+        self.reasons = {}
         self.lock = RLock()
         self.cooldown, self.failures, self.switch_after = {}, {}, {}
         self.chains = {n: tuple(self._chain(n)) for n in self.ps}
@@ -191,9 +192,10 @@ class Broker:
                 type(req.purpose) is not str or len(req.purpose) > 256 or not req.purpose.isprintable() or
                 type(req.sources) is not tuple or len(req.sources) > 32 or
                 any(type(x) is not str or len(x) > 128 for x in (*req.sources,req.output,req.capability,req.prefer)) or
-                (req.max_energy is not None and (type(req.max_energy) is not int or req.max_energy < 0)) or
+                (req.max_energy is not None and (type(req.max_energy) is not int or
+                                                 req.max_energy < 0 or req.max_energy.bit_length() > 64)) or
                 req.operation not in OPERATIONS or not req.purpose.strip() or
-                type(req.sources) is not tuple or not req.sources or
+                not req.sources or
                 type(req.minimum) is not int or not 0 <= req.minimum <= 100 or
                 type(req.seconds) is not int or not 1 <= req.seconds <= 300):
             raise Refused('denied')
@@ -250,6 +252,12 @@ class Broker:
         self.switch_after.pop(lease.handle, None)
         self.events.append((lease.generation, reason))
         del self.events[:-128]
+        # Bounded map from generation to revocation reason, used by the D-Bus
+        # endpoint to explain a signal even when the ring buffer has wrapped.
+        self.reasons[lease.generation] = reason
+        if len(self.reasons) > 256:
+            for old in sorted(self.reasons)[:len(self.reasons) - 128]:
+                self.reasons.pop(old, None)
 
     @serialized
     def tick(self):

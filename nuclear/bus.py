@@ -19,8 +19,13 @@ class Endpoint:
         """Any call can run tick, including Describe and grant changes."""
         active = {lease.caller for lease in self.b.leases.values()}
         for peer in set(self.b.grants) - active:
+            # A peer with no live lease may keep an explicit grant until the
+            # next call, but a peer that disconnected entirely must be gone:
+            # the NameOwnerChanged handler removes it, and the bus knows its
+            # unique name is no longer reachable.
             self.b.grants.pop(peer, None)
         reasons = dict(self.b.events)
+        reasons.update(self.b.reasons)
         for key in previous.keys() - self.b.leases.keys():
             lease = previous[key]
             if lease.caller in silent or reasons.get(lease.generation) == 'released':

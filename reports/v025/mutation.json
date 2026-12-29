@@ -1,0 +1,50 @@
+[
+  {
+    "id": "doctor-rollback-protect",
+    "subsystem": "doctor/selector",
+    "intent": "equivalent: redundant guard; later healthy/verified checks catch it",
+    "status": "EQUIVALENT",
+    "exit": 0,
+    "output": "ied\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\n"
+  },
+  {
+    "id": "doctor-trial-verified",
+    "subsystem": "doctor/selector",
+    "intent": "unverified known-good admitted",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "l -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\nAssertion failed: (b.slot[b.preferred].verified && b.slot[b.preferred].healthy && b.slot[i].verified && !b.slot[i].healthy), function main, file selector.c, line 119.\nmake: *** [test] Abort trap: 6\n"
+  },
+  {
+    "id": "doctor-choose-verified",
+    "subsystem": "doctor/selector",
+    "intent": "select unverified slot as recovery",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "tic -I. tests/verified.c libnuclear-recovery.a   -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c   -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\nAssertion failed: (nc_verified(&p,&i,false,e)==routes[i]), function main, file verified.c, line 22.\nmake: *** [test] Abort trap: 6\n"
+  },
+  {
+    "id": "doctor-metadata-ok",
+    "subsystem": "doctor/selector",
+    "intent": "select on invalid metadata",
+    "status": "KILLED",
+    "exit": 2,
+    "output": " -I. tests/verified.c libnuclear-recovery.a   -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c   -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\n./test-bridge\n./test-policy\nAssertion failed: (r==ND_FALLBACK), function main, file policy.c, line 61.\nmake: *** [test] Abort trap: 6\n"
+  },
+  {
+    "id": "doctor-trial-not-preferred",
+    "subsystem": "doctor/selector",
+    "intent": "equivalent: same redundant guard as rollback-protect",
+    "status": "EQUIVALENT",
+    "exit": 0,
+    "output": "ied\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\n"
+  },
+  {
+    "id": "doctor-verified-allowed",
+    "subsystem": "doctor/verified",
+    "intent": "ignore rollback floor on slot",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "tic -I. tests/verified.c libnuclear-recovery.a   -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c   -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\nAssertion failed: (nc_verified(&p,&i,false,e)==routes[i]), function main, file verified.c, line 22.\nmake: *** [test] Abort trap: 6\n"
+  }
+]

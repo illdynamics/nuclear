@@ -1,3 +1,24 @@
+# NUCLEAR v0.2.5 · Absolute Zero
+
+- Add mutation testing (`tools/mutate.py`): 55 killed + 2 equivalent, 0
+  survived of 57 targeted defects, closing 13 test blind spots (permission/generation, parser boundaries,
+  symlink, Doctor selector and protocol).
+- Add a 10,000-operation independent resource reference model and parser
+  boundary regressions (`tests/test_v025.py`).
+- Add 10,000-input reproducible parser fuzzing (`tools/fuzz.py`).
+- Add generic Doctor recovery-state records (`doctor/state.c/.h`) with
+  explicit versioning, bounded validation, checksum integrity, generation
+  selection and redundant two-slot choice, plus power-loss interruption
+  simulation (`doctor/tests/state.c`).
+- Add an independent selector safety-contract checker over 983,040
+  combinations (`doctor/tests/selector.c`) and protocol regressions
+  (`doctor/tests/protocol_v025.py`).
+- Add certifier self-tests (`tools/certify_selftest.py`) and source-inventory
+  hash binding; add `--extended` mode with 1,000-trial endurance and 96/128
+  client stress.
+- Reject oversized/non-finite `max_energy`; keep revocation reasons bounded.
+- Retain Hardware1 XML and Doctor 0.2. See [verification](docs/PATCH-025.md).
+
 # NUCLEAR v0.2.4 · Diamond Foundation
 
 - Bound private bus supervision, enforce the active ownership barrier, stress 64 clients and add isolated policy and fault tests.
