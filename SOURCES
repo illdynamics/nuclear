@@ -219,6 +219,8 @@ tests/test_v022.py
 tests/test_v025.py
 tests/test_v026.py
 tools/arm64.sh
+tools/bench.py
+tools/bench_bus.py
 tools/bus-test.sh
 tools/certify_selftest.py
 tools/cli_check.py
