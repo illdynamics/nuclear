@@ -32,6 +32,7 @@ def restricted(member):
     root.insert(0, defaults)
     root.insert(0, ET.fromstring('<auth>EXTERNAL</auth>'))
     root.insert(0, ET.fromstring('<type>session</type>'))
+    root.insert(0, ET.fromstring('<listen>unix:tmpdir=/tmp</listen>'))  # overridden by --address
     root.find('policy[@user]').set('user', pwd.getpwuid(os.getuid()).pw_name)
     group = root.find('policy[@group]')
     if member:
@@ -111,8 +112,12 @@ def faults():
         acquire(c)
         bus.terminate()
         assert bus.wait(timeout=4)==0
-        assert proc.wait(timeout=5) in (0, -signal.SIGTERM)
-        assert c.is_closed() or not c.flush_sync(None)
+        assert proc.wait(timeout=5) == 0
+        deadline = time.monotonic()+2
+        while not c.is_closed():
+            if time.monotonic() > deadline:
+                raise TimeoutError("client did not observe daemon exit")
+            time.sleep(.01)
 
 
 if __name__ == '__main__':

@@ -33,7 +33,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
           make bus-clients
-          make bus-policy bus-faults
+          make -k bus-policy bus-faults
       - if: matrix.suite == 'arm64'
         run: |
           sudo apt-get update
