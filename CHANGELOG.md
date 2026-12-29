@@ -1,3 +1,14 @@
+# NUCLEAR v0.2.3 · native D-Bus and foundation certification
+
+- Certify real private D-Bus operation: 1/1, 10/10 and 50/50 consecutive live trials passed, plus a 100/100 bonus endurance run, all on an isolated private `dbus-daemon`.
+- Add independent-process concurrent-client certification (`tests/bus_clients.py`): 2, 4, 8, 16 and 32 clients, capacity exhaustion/recovery, cross-client release refusal and disconnect cleanup.
+- Fix `nuclear/safe.py` to resolve the fixed system temp prefix once so safe directory walking works where `/var`/`/tmp` are symlink aliases, while still refusing untrusted symlinks.
+- Fix build portability: `-no-pie` only on Linux ELF (`doctor/Makefile`, `tools/sanitize.sh`); target-prefixed binutils resolution (`tools/arm64.sh`, `doctor/ramdisk.py`); isolated private `dbus-daemon` fallback in `tools/bus-test.sh`.
+- Add standalone `scripts/certify-native.sh` with JSON and Markdown reporting.
+- ARM64 freestanding and static Linux builds, and actual ramdisk inspection, now pass natively.
+- No change to public Hardware1 XML, profile schemas, evidence gates or CLI contracts.
+
+
 # NUCLEAR v0.2.2 · unqualified source prerelease
 
 - Reject unexpected separators in recorded USB, config and module files. Protect escaped JSON identifiers and preserve valid Device Tree delimiters.

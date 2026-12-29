@@ -198,7 +198,7 @@ gate_blocked_if_missing() {
             esac
         done
         if [ -z "$new_missing" ]; then
-            printf 'BLOCKED\t%s\t0s\t%s\n' "runtime prerequisites" "$LOG_DIR/deps.log"
+            printf '%s\tBLOCKED\t0s\t%s\n' "runtime-prerequisites" "$LOG_DIR/deps.log"
             echo "runtime prerequisites missing:$MISSING" > "$LOG_DIR/deps.log"
             return 1
         fi
@@ -229,12 +229,12 @@ if [ "$SAN_OK" -eq 1 ]; then
     if [ "$UNAME_S" = Linux ]; then
         run_gate leak-sanitizer env ASAN_OPTIONS=detect_leaks=1 make sanitize
     else
-        printf 'BLOCKED\tleak-sanitizer\t0s\t%s\n' "platform" >> "$RESULTS"
+        printf '%s\tBLOCKED\t0s\t%s\n' "leak-sanitizer" "$LOG_DIR/leak-sanitizer.log" >> "$RESULTS"
         echo '[BLOCKED] leak-sanitizer: ASan leak detection unsupported on this platform (Darwin)' | tee "$LOG_DIR/leak-sanitizer.log"
     fi
 else
-    printf 'BLOCKED\tsanitizer\t0s\t%s\n' "compiler" >> "$RESULTS"
-    printf 'BLOCKED\tleak-sanitizer\t0s\t%s\n' "compiler" >> "$RESULTS"
+    printf '%s\tBLOCKED\t0s\t%s\n' "sanitizer" "$LOG_DIR/sanitizer.log" >> "$RESULTS"
+    printf '%s\tBLOCKED\t0s\t%s\n' "leak-sanitizer" "$LOG_DIR/leak-sanitizer.log" >> "$RESULTS"
     echo '[BLOCKED] sanitizers: compiler does not support ASan/UBSan' | tee "$LOG_DIR/sanitizer.log"
 fi
 
@@ -246,8 +246,8 @@ if have aarch64-linux-gnu-gcc; then
     run_gate arm64-freestanding env PATH="$CROSS_PATH" make arm64
     run_gate arm64-linux-static env PATH="$CROSS_PATH" make arm64-linux
 else
-    printf 'BLOCKED\tarm64-freestanding\t0s\t%s\n' "toolchain" >> "$RESULTS"
-    printf 'BLOCKED\tarm64-linux-static\t0s\t%s\n' "toolchain" >> "$RESULTS"
+    printf '%s\tBLOCKED\t0s\t%s\n' "arm64-freestanding" "$LOG_DIR/arm64-freestanding.log" >> "$RESULTS"
+    printf '%s\tBLOCKED\t0s\t%s\n' "arm64-linux-static" "$LOG_DIR/arm64-linux-static.log" >> "$RESULTS"
     echo '[BLOCKED] ARM64: aarch64-linux-gnu-gcc not found' | tee "$LOG_DIR/arm64-freestanding.log"
 fi
 

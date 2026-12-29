@@ -36,7 +36,7 @@ clean:
 sanitize:
 	PYTHON="$(PYTHON)" sh tools/sanitize.sh
 analyze:
-	for f in doctor/*.c; do $(CC) -std=c11 -Wall -Wextra -fanalyzer -Werror -Wno-error=analyzer-fd-leak -c "$$f" -o /dev/null || exit 1; done
+	@case "$$($(CC) --version 2>&1 | head -1)" in *clang*) echo "skipping GCC-only -fanalyzer on clang";; *) for f in doctor/*.c; do $(CC) -std=c11 -Wall -Wextra -fanalyzer -Werror -Wno-error=analyzer-fd-leak -c "$$f" -o /dev/null || exit 1; done;; esac
 	$(PYTHON) -c 'import pathlib; [compile(p.read_bytes(), str(p), "exec") for d in ("nuclear","tools","tests") for p in pathlib.Path(d).glob("*.py")]'
 reports:
 	PYTHONPATH=. $(PYTHON) tools/reports.py
