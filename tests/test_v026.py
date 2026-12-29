@@ -53,3 +53,10 @@ class Boundaries(unittest.TestCase):
                 resolve('lab/alpha')
         with self.assertRaisesRegex(ValueError,'wrong profile type'):
             validate_board(dict(b,board='other/alpha',manufacturer='other'))
+
+    def test_decode_invalid_utf8_reports_value_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'usb'
+            p.write_bytes(b'1234:5678\n\xff\xfe\n')
+            with self.assertRaisesRegex(ValueError,'not valid UTF-8'):
+                decode('usb',p,'lab/alpha')

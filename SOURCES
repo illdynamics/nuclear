@@ -40,6 +40,7 @@ docs/PATCH-023.md
 docs/PATCH-024.md
 docs/PATCH-025.md
 docs/PATCH-026.md
+docs/PATCH-027.md
 docs/RECOVERY.md
 docs/ROADMAP.md
 docs/SECURITY.md
@@ -197,6 +198,7 @@ reports/v025/RESULTS.md
 reports/v025/SCORECARD.md
 reports/v025/mutation.json
 reports/v026/REVIEW.md
+reports/v027/README.md
 scripts/certify-native.sh
 scripts/certify.py
 tests/bus_boundary.py

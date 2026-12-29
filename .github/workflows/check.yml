@@ -64,8 +64,8 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       startsWith(github.ref, 'refs/heads/diamond-final/') ||
-      startsWith(github.ref, 'refs/heads/crystalliza/') ||
-      (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release: NUCLEAR v0.2.6 CRYSTALLIZA'))
+      startsWith(github.ref, 'refs/heads/bamalizer/') || startsWith(github.ref, 'refs/heads/crystalliza/') ||
+      (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release: NUCLEAR v0.2.7 BAMALIZER'))
     runs-on: ubuntu-24.04
     timeout-minutes: 260
     steps:
@@ -103,7 +103,7 @@ jobs:
     needs: [verify, certification]
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      startsWith(github.event.head_commit.message, 'release: NUCLEAR v0.2.6 CRYSTALLIZA')
+      startsWith(github.event.head_commit.message, 'release: NUCLEAR v0.2.7 BAMALIZER')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -120,19 +120,19 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          tag=v0.2.6
+          tag=v0.2.7
           test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          jq -e --arg sha "$GITHUB_SHA" '.certified == true and .commit == $sha and .version == "0.2.6" and .mode == "extended"' certification.json
-          sha256sum -c NUCLEAR-v0.2.6.zip.sha256
-          test "$(sha256sum NUCLEAR-v0.2.6.zip | cut -d' ' -f1)" = "$(jq -r .archive_sha256 certification.json)"
-          files=(NUCLEAR-v0.2.6.zip NUCLEAR-v0.2.6.zip.sha256 certification.json certification.md evidence.tar.gz)
+          jq -e --arg sha "$GITHUB_SHA" '.certified == true and .commit == $sha and .version == "0.2.7" and .mode == "extended"' certification.json
+          sha256sum -c NUCLEAR-v0.2.7.zip.sha256
+          test "$(sha256sum NUCLEAR-v0.2.7.zip | cut -d' ' -f1)" = "$(jq -r .archive_sha256 certification.json)"
+          files=(NUCLEAR-v0.2.7.zip NUCLEAR-v0.2.7.zip.sha256 certification.json certification.md evidence.tar.gz)
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Existing release requires inspection" >&2
             exit 1
           fi
           gh api -X POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
-          gh release create "$tag" --verify-tag --draft --title 'NUCLEAR v0.2.6 · CRYSTALLIZA' --notes "Native Linux source release at $GITHUB_SHA. Includes canonical Doctor records, recovery transaction tests, source-bound certification and private D-Bus endurance evidence. Research profiles only. No handset is qualified. Do not flash the lab archive." "${files[@]}"
-          id=$(gh api "repos/$GH_REPO/releases" --jq '.[] | select(.tag_name == "v0.2.6" and .draft) | .id')
+          gh release create "$tag" --verify-tag --draft --title 'NUCLEAR v0.2.7 · BAMALIZER' --notes "Native Linux source release at $GITHUB_SHA. v0.2.7 BAMALIZER. Includes canonical Doctor records, recovery transaction tests, source-bound certification and private D-Bus endurance evidence. Research profiles only. No handset is qualified. Do not flash the lab archive." "${files[@]}"
+          id=$(gh api "repos/$GH_REPO/releases" --jq '.[] | select(.tag_name == "v0.2.7" and .draft) | .id')
           test -n "$id"
           mkdir ../check
           gh api "repos/$GH_REPO/releases/$id/assets" > ../assets.json

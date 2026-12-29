@@ -37,7 +37,11 @@ def decode(kind, path, board):
             values.append(name+'='+('unknown' if value is None else str(value)))
     else:
         entries = {}
-        text = raw.decode('utf-8').replace('\r\n','\n')
+        try:
+            text = raw.decode('utf-8')
+        except UnicodeDecodeError:
+            raise ValueError('record is not valid UTF-8') from None
+        text = text.replace('\r\n','\n')
         for line in text.split('\n'):
             check_text(line)
             require(len(line.encode()) <= 4096 and line.isprintable() or not line,'invalid line')

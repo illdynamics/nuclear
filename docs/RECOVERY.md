@@ -46,7 +46,7 @@ Each port report models a proposed local image. Hardware, vendor firmware and st
 
 Open ../reports/doctor.html for the simulated preview or use python3 -m nuclear preview for text. ui.Screen supplies focus, unavailable states and optional shortcut visibility. Buttons only inspect simulated data. The agent reports UDC counts, which cannot verify USB cable, enumeration, host role or data transfer. The browser preview is separate from the C process. No framebuffer, native key driver or DRM integration is claimed.
 
-## Doctor state records in NUCLEAR v0.2.6
+## Doctor state records in NUCLEAR v0.2.7
 
 Use `nd_state_write` and `nd_state_decode` for storage. Each v1 record contains 256 bytes. Offsets 0–31 hold eight little-endian 32-bit words for magic, version, generation, flags, preferred, trial, remaining attempts and rollback floor. The next 32 bytes hold eight little-endian image-set digest words. Bytes 64–251 must be zero. Offset 252 holds the little-endian FNV-1a checksum over the first 252 bytes. The golden fixture in the state test matches the existing little-endian format. Reject noncanonical records. Reprovision from a trusted source if an older record used a different layout. Never cast persistent bytes to a C struct.
 

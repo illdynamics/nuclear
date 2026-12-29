@@ -7,9 +7,9 @@ from evidence import snapshot
 snapshot()
 
 version = Path('VERSION').read_text().strip()
-if version != '0.2.6' or Path('doctor/VERSION').read_text().strip() != '0.2':
+if version != '0.2.7' or Path('doctor/VERSION').read_text().strip() != '0.2':
     sys.exit('unexpected release version')
-for path in ('README.md','CHANGELOG.md','docs/PATCH-026.md'):
+for path in ('README.md','CHANGELOG.md','docs/PATCH-027.md'):
     if 'v'+version not in ' '.join(Path(path).read_text().splitlines()[:5]):
         sys.exit('missing release header '+path)
 if subprocess.check_output([sys.executable,'-m','nuclear','--version'],text=True).strip()!=version:

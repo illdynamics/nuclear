@@ -34,6 +34,6 @@ unprivileged identity, root-owned non-writable policy and executable, group
 membership, service manager confinement, interactions with other bus rules,
 signal recipients, quotas and provider provenance. Never expose a grant setter.
 
-## v0.2.6 evidence boundaries
+## v0.2.7 evidence boundaries
 
 Run certification from a clean checkout. The verifier checks the declared input set, executable bits, content hashes, revision, completed gates, logs and ZIP. Keep generated output in out/ and dist/. Release jobs have read-only access during compilation and testing. A separate main-only publish job checks the validated artifacts before creating a tag. Use the trusted GitHub run as the provenance anchor. Local hashes alone cannot authenticate a report supplied by another party. See [Doctor storage assumptions](RECOVERY.md).
