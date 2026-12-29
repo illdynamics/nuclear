@@ -2,6 +2,7 @@
 .gitignore
 CHANGELOG.md
 LICENSE
+MISSION-LEDGER.md
 Makefile
 NUCLEAR-V02-CURRENT-STATE.md
 NUCLEAR-V02-IMPLEMENTATION-PLAN.md
@@ -117,6 +118,8 @@ nuclear/safe.py
 nuclear/ui.py
 reports/DEPENDENCIES.md
 reports/STATUS.md
+reports/certify/certification.json
+reports/certify/certification.md
 reports/changes.txt
 reports/doctor.html
 reports/intake.json
@@ -171,6 +174,8 @@ reports/v022/logs/embedded.txt
 reports/v022/logs/host.txt
 reports/v022/logs/matrix.txt
 reports/v023/RESULTS.md
+reports/v023/certification.json
+reports/v023/certification.md
 scripts/certify-native.sh
 tests/bus_boundary.py
 tests/bus_clients.py
