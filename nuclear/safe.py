@@ -4,7 +4,7 @@ import math
 import os
 from pathlib import Path
 import stat
-import tempfile
+import sys
 import unicodedata
 
 LIMIT = 262144
@@ -20,7 +20,7 @@ def check_text(value, prose=False):
         if prose and ch in '\n\t':
             continue
         require(unicodedata.category(ch) not in ('Cc','Cs','Zl','Zp') and
-                (prose or unicodedata.category(ch) != 'Cf'), 'invalid control or separator')
+                unicodedata.category(ch) != 'Cf', 'invalid control or separator')
 
 
 def unique(pairs):
@@ -43,16 +43,10 @@ def _root(path):
     p = Path(path)
     if not p.is_absolute():
         return Path(os.getcwd()), p.parts
-    tmp = Path(tempfile.gettempdir())
-    resolved_tmp = Path(os.path.realpath(tmp))
-    for alias in (tmp, resolved_tmp):
-        for prefix in (alias, *alias.parents):
-            try:
-                rel = p.relative_to(prefix)
-            except ValueError:
-                continue
-            return Path(os.path.realpath(prefix)), rel.parts
-    return Path(os.path.realpath(p.anchor or os.sep)), p.parts[bool(p.anchor):]
+    # TMPDIR is caller-controlled. Only trust fixed OS aliases on Darwin.
+    if sys.platform == 'darwin' and p.parts[1:2] in (('tmp',), ('var',)):
+        return Path('/private'), p.parts[1:]
+    return Path(p.anchor), p.parts[1:]
 
 
 def blob(path, limit=LIMIT):

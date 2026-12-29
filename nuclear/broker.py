@@ -116,7 +116,8 @@ class Broker:
         require(name in self.ps, 'unknown provider')
         self.tick()  # A late heartbeat cannot revive an expired session.
         ok = (valid is True and type(quality) is int and 0 <= quality <= 100 and
-              type(energy) in (float, int) and isfinite(energy) and energy >= 0)
+              ((type(energy) is int and energy.bit_length() <= 64) or
+               (type(energy) is float and isfinite(energy))) and energy >= 0)
         if not ok:
             self.failure(name)
         elif self.clock() >= self.cooldown.get(name, 0):
@@ -187,7 +188,7 @@ class Broker:
 
     def _choices(self, caller, req):
         if (type(req) is not Request or type(req.operation) is not str or
-                type(req.purpose) is not str or len(req.purpose) > 256 or
+                type(req.purpose) is not str or len(req.purpose) > 256 or not req.purpose.isprintable() or
                 type(req.sources) is not tuple or len(req.sources) > 32 or
                 any(type(x) is not str or len(x) > 128 for x in (*req.sources,req.output,req.capability,req.prefer)) or
                 (req.max_energy is not None and (type(req.max_energy) is not int or req.max_energy < 0)) or

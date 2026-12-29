@@ -97,6 +97,7 @@ def expiry(a,b):
         # and call-driven removal are covered deterministically in bus_boundary.
         requests=[]
         def near_expiry():
+            denied(b,"Release","(s)",(handle,))
             requests.append(call(b,'Describe'))
             return False
         GLib.timeout_add(4900,near_expiry)
@@ -105,6 +106,7 @@ def expiry(a,b):
         if signals:
             GLib.source_remove(timeout)
         denied(a,'Release','(s)',(handle,))
+        release(a,acquire(a))
         assert owner(a)==trusted
         ctx=GLib.MainContext.default()
         while ctx.pending():
