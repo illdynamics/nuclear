@@ -53,23 +53,23 @@ inspect() {
     cat linkage
     if grep -Eq 'INTERP|DYNAMIC|NEEDED' linkage; then exit 1; fi
 }
-for part in doctor nuclear verified; do
+for part in doctor nuclear verified state; do
     "$cc" $target -std=c11 -O2 -Wall -Wextra -Werror -ffreestanding -fno-stack-protector -c "$part.c"
     inspect "$part.o" REL
 done
-"$AR" rcsD libnuclear-recovery.a doctor.o nuclear.o verified.o
-printf '%s\n' doctor.o nuclear.o verified.o > members
+"$AR" rcsD libnuclear-recovery.a doctor.o nuclear.o verified.o state.o
+printf '%s\n' doctor.o nuclear.o verified.o state.o > members
 "$AR" t libnuclear-recovery.a > actual
 diff -u members actual
-for part in doctor nuclear verified; do
+for part in doctor nuclear verified state; do
     "$AR" p libnuclear-recovery.a "$part.o" > member.o
     cmp member.o "$part.o"
     inspect member.o REL
 done
-sha256sum doctor.o nuclear.o verified.o libnuclear-recovery.a
+sha256sum doctor.o nuclear.o verified.o state.o libnuclear-recovery.a
 "$NM" -g libnuclear-recovery.a
 "$NM" -g --defined-only libnuclear-recovery.a | awk 'NF==3 {print $3}' | sort > exports
-printf '%s\n' nc_exit nc_recovery nc_verified nd_sample nd_select > expected
+printf '%s\n' nc_exit nc_recovery nc_verified nd_sample nd_select nd_state_decode nd_state_encode nd_state_select nd_state_valid > expected
 diff -u expected exports
 "$NM" -u libnuclear-recovery.a > undefined
 awk 'NF==2 {print $2}' undefined | sort -u > imports

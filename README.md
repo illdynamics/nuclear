@@ -1,6 +1,6 @@
 <p align="center"><img src="nuclear-logo.png" width="245" alt="NUCLEAR logo"></p>
 
-# NUCLEAR v0.2.4
+# NUCLEAR v0.2.5
 
 **Nuxel Unified Compatibility Layer for Extensible Adaptive Reuse**
 
@@ -15,7 +15,7 @@ Linux. For development use `scripts/certify-native.sh --smoke`. Check the
 commit and mode in the accompanying evidence before relying on any result.
 Generated reports go under `out/certification/`. Doctor stays at v0.2.
 
-- [v0.2.4 quick start and verification commands](docs/PATCH-024.md)
+- [v0.2.5 quick start and verification commands](docs/PATCH-025.md)
 - [Earlier inventory release report](reports/v024/RESULTS.md)
 - [Samsung integration checklist](SAMSUNG-SCAVENGAGEDDON-READINESS.md)
 
