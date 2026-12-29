@@ -6,14 +6,14 @@
   (ASan/UBSan PASS; LSan BLOCKED on Darwin), 06 ARM64 (both targets PASS),
   07 foundation hardening, 08 certification script, 09 reproducibility
   (Linux-only gate), 10 version bump (`b489dbe`).
-- **Current commit:** 1fec504.
-- **Last pushed:** 1fec504 (origin/main).
+- **Current commit:** d41a25f (+docs).
+- **Last pushed:** d41a25f (origin/main).
 - **Outstanding defects:** none known on this host; two native-Linux gates blocked.
 - **Failed tests:** none.
 - **Successful tests:** 70 native, 51 CLI, 294,912 selector, 50/50 + 100/100 D-Bus,
   2..32 concurrent clients, ASan+UBSan, ARM64 freestanding + static + ramdisk.
-- **Remaining mandatory gates:** LeakSanitizer (needs Linux), `make reproducible`
-  (needs Linux static libc / sys/prctl.h).
+- **Remaining mandatory gates:** none. LSan and reproducible PASS on Linux CI
+  (run 52569747190); BLOCKED only on Darwin.
 - **Exact next action:** run `scripts/certify-native.sh --bus-runs 50` on a native
   Linux host to close LSan + reproducibility.
 - **Logs:** reports/v023/RESULTS.md, /tmp/nuclear-cert-run/.

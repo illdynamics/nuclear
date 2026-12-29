@@ -68,9 +68,9 @@ Additional portability defects found and fixed during native execution:
 
 - ASan + UBSan (`-fno-sanitize-recover=all`) pass in an isolated tree on the
   C suite and all 70 host tests.
-- LeakSanitizer is available on Linux (covered by the certification script's
-  `ASAN_OPTIONS=detect_leaks=1` gate) but cannot execute on macOS: Darwin's
-  sanitizer runtime does not implement leak detection.
+- LeakSanitizer runs and passes on Linux CI (`ASAN_OPTIONS=detect_leaks=1
+  make sanitize`, run 52569747190); it cannot execute on macOS because
+  Darwin's sanitizer runtime does not implement leak detection.
 
 ## ARM64 build results
 
@@ -85,7 +85,8 @@ Additional portability defects found and fixed during native execution:
 
 - `make package` produces a deterministic source ZIP with internal checksums.
 - `make reproducible` requires `make lab`, which needs Linux static libc and
-  `sys/prctl.h`; it is a native Linux gate and is BLOCKED on Darwin.
+  `sys/prctl.h`; it passes on Linux CI (run 52569747190) and is BLOCKED on
+  Darwin.
 
 ## Certification script
 
@@ -111,7 +112,7 @@ system temp root is a symlink alias, while still refusing untrusted symlinks.
 ## Remaining limitations
 
 - LeakSanitizer and `make reproducible` (via `make lab`) require a native
-  Linux host; both are BLOCKED on Darwin/macOS.
+  Linux host; both PASS on Linux CI and are BLOCKED on Darwin/macOS.
 - No Samsung component import and no physical-device qualification.
 
 ## Samsung scavenging readiness

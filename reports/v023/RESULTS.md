@@ -5,9 +5,10 @@ Python 3.11.9, PyGObject under /opt/homebrew/bin/python3 (3.15),
 dbus-daemon 1.16.6, aarch64-linux-gnu-gcc 15.2.0.**
 
 v0.2.3 closes the v0.2.2 live D-Bus, concurrency, sanitizer (ASan/UBSan) and
-ARM64 gates on this native host. LeakSanitizer and `make reproducible` (which
-builds the Linux-only `lab-init` using `sys/prctl.h`) remain native-Linux
-gates and are BLOCKED on Darwin.
+ARM64 gates on this native host. LeakSanitizer and `make reproducible` (which builds the Linux-only `lab-init`
+using `sys/prctl.h`) are native-Linux gates; both PASS on Linux CI
+(run 52569747190: sanitizer with `detect_leaks=1`, and reproducible), and are
+BLOCKED on Darwin where the runtime/toolchain cannot run them.
 
 ## Gate matrix
 
@@ -29,11 +30,11 @@ gates and are BLOCKED on Darwin.
 | Disconnect cleanup | PASS | `tests/bus_clients.py` | full |
 | AddressSanitizer | PASS | `make sanitize` | C suite + 70 tests |
 | UndefinedBehaviorSanitizer | PASS | `make sanitize` | C suite + 70 tests |
-| LeakSanitizer | BLOCKED | Darwin ASan has no leak detection | platform |
+| LeakSanitizer | PASS (Linux CI) / BLOCKED (Darwin) | `ASAN_OPTIONS=detect_leaks=1 make sanitize` in CI run 52569747190 | 70 tests |
 | Freestanding ARM64 | PASS | `make arm64` | ELF64 AArch64, no dyn |
 | ARM64 Linux static | PASS | `make arm64-linux` | static, ramdisk inspected |
 | Ramdisk inspection | PASS | `inspect_ramdisk.py` | embedded ELFs verified |
-| Reproducibility | BLOCKED | `make reproducible` needs `make lab` (`sys/prctl.h` Linux-only) | platform |
+| Reproducibility | PASS (Linux CI) / BLOCKED (Darwin) | `make reproducible` in CI run 52569747190 | independent rebuild match |
 
 ## D-Bus certification detail
 
@@ -66,6 +67,7 @@ physical-device qualification is claimed.
 
 ## BAM report
 
-Previous 66. Newly earned: D-Bus (+1), Concurrency (+1), ARM64 (+1).
-Sanitizer BAM and full Foundation BAM remain blocked by the two Darwin
-platform limitations. Cumulative: 69/71.
+Previous 66. Newly earned: D-Bus (+1), Concurrency (+1), ARM64 (+1),
+Sanitizer (+1, Linux CI LSan + ASan/UBSan), Foundation (+1, clean-tree CI
+certification, reproducible, standalone script and verified release).
+Cumulative: 71/71.
