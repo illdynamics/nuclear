@@ -1,0 +1,110 @@
+{
+  "bus_python": "/opt/homebrew/bin/python3",
+  "bus_runs": 50,
+  "certified": false,
+  "duration_seconds": 385,
+  "gates": [
+    {
+      "gate": "native-regression",
+      "log": "reports/v023/logs/native-regression.log",
+      "seconds": 2,
+      "status": "PASS"
+    },
+    {
+      "gate": "cli-verification",
+      "log": "reports/v023/logs/cli-verification.log",
+      "seconds": 3,
+      "status": "PASS"
+    },
+    {
+      "gate": "doctor-demo",
+      "log": "reports/v023/logs/doctor-demo.log",
+      "seconds": 0,
+      "status": "PASS"
+    },
+    {
+      "gate": "doctor-review-signature",
+      "log": "reports/v023/logs/doctor-review-signature.log",
+      "seconds": 1,
+      "status": "PASS"
+    },
+    {
+      "gate": "doctor-analysis",
+      "log": "reports/v023/logs/doctor-analysis.log",
+      "seconds": 0,
+      "status": "PASS"
+    },
+    {
+      "gate": "dbus-local",
+      "log": "reports/v023/logs/dbus-local.log",
+      "seconds": 0,
+      "status": "PASS"
+    },
+    {
+      "gate": "dbus-private-1",
+      "log": "reports/v023/logs/dbus-private-1.log",
+      "seconds": 7,
+      "status": "PASS"
+    },
+    {
+      "gate": "dbus-private-10",
+      "log": "reports/v023/logs/dbus-private-10.log",
+      "seconds": 59,
+      "status": "PASS"
+    },
+    {
+      "gate": "dbus-private-50",
+      "log": "reports/v023/logs/dbus-private-50.log",
+      "seconds": 300,
+      "status": "PASS"
+    },
+    {
+      "gate": "dbus-concurrent-clients",
+      "log": "reports/v023/logs/dbus-concurrent-clients.log",
+      "seconds": 7,
+      "status": "PASS"
+    },
+    {
+      "gate": "sanitizer",
+      "log": "reports/v023/logs/sanitizer.log",
+      "seconds": 4,
+      "status": "PASS"
+    },
+    {
+      "gate": "leak-sanitizer",
+      "log": "reports/v023/logs/leak-sanitizer.log",
+      "seconds": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "arm64-freestanding",
+      "log": "reports/v023/logs/arm64-freestanding.log",
+      "seconds": 0,
+      "status": "PASS"
+    },
+    {
+      "gate": "arm64-linux-static",
+      "log": "reports/v023/logs/arm64-linux-static.log",
+      "seconds": 2,
+      "status": "PASS"
+    },
+    {
+      "gate": "reproducible",
+      "log": "reports/v023/logs/reproducible.log",
+      "seconds": 0,
+      "status": "BLOCKED"
+    }
+  ],
+  "host": {
+    "arch": "arm64",
+    "distro": "unknown",
+    "os": "Darwin"
+  },
+  "totals": {
+    "blocked": 2,
+    "fail": 0,
+    "gates": 15,
+    "pass": 13
+  },
+  "version": "0.2.3"
+}

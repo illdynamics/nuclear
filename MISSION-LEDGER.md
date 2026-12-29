@@ -6,8 +6,8 @@
   (ASan/UBSan PASS; LSan BLOCKED on Darwin), 06 ARM64 (both targets PASS),
   07 foundation hardening, 08 certification script, 09 reproducibility
   (Linux-only gate), 10 version bump (`b489dbe`).
-- **Current commit:** b489dbe.
-- **Last pushed:** b489dbe (origin/main).
+- **Current commit:** 1fec504.
+- **Last pushed:** 1fec504 (origin/main).
 - **Outstanding defects:** none known on this host; two native-Linux gates blocked.
 - **Failed tests:** none.
 - **Successful tests:** 70 native, 51 CLI, 294,912 selector, 50/50 + 100/100 D-Bus,
