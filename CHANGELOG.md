@@ -1,3 +1,11 @@
+# NUCLEAR v0.2.6 · CRYSTALLIZA
+
+- Bind certification to the source revision, gate set, log and archive digests. Prevent recursive self-tests.
+- Require successful mutation controls, check the missing Doctor build prerequisite and use the selected Gio interpreter.
+- Retain revocation reasons by removal order and test provider readiness after restart.
+- Encode Doctor state explicitly, validate transitions and cap consecutive agent failures.
+- Gate publication on the complete native Linux and extended private-session run. See [the release guide](docs/PATCH-026.md).
+
 # NUCLEAR v0.2.5 · Absolute Zero
 
 - Add mutation testing (`tools/mutate.py`): 55 killed + 2 equivalent, 0

@@ -8,6 +8,7 @@
 #include <fcntl.h>
 #include <stdio.h>
 #include <errno.h>
+#include "supervisor.h"
 int main(void) {
     if (getpid()!=1) return 1;
     int fd=open("/dev/console",O_RDWR|O_NOCTTY);
@@ -16,6 +17,7 @@ int main(void) {
     if (fd>2) close(fd);
     if (mount("sysfs","/sys","sysfs",MS_RDONLY|MS_NOSUID|MS_NOEXEC|MS_NODEV,NULL))
         puts("sysfs unavailable");
+    unsigned failures=0;
     for (;;) {
         pid_t child=fork();
         if (!child) {
@@ -24,9 +26,15 @@ int main(void) {
             execl("/doctor-agent","doctor-agent",(char *)NULL);
             _exit(126);
         }
+        int status=0;
+        pid_t result=-1;
         if (child>0) {
-            int status;
-            while (waitpid(child,&status,0)<0 && errno==EINTR) {}
+            do { result=waitpid(child,&status,0); } while (result<0 && errno==EINTR);
+        }
+        if (result>0 && WIFEXITED(status) && WEXITSTATUS(status)==0) failures=0;
+        else if (!nd_restart(++failures)) {
+            puts("Diagnostic agent unavailable. Use the verified boot menu.");
+            for (;;) pause();
         }
         sleep(2);
     }

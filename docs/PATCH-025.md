@@ -39,8 +39,7 @@ full 983,040-combination comparison against the unmutated selector shows
 **zero differing routes**, because the later verified/healthy candidate
 check still fails closed.
 
-The critical ones (authorization, capacity, expiry, ownership) were already
-killed — the 44 kills include every security and resource-invariant mutation.
+Correction from the v0.2.6 audit. Missing prerequisites invalidated the original coverage claim. See [the v0.2.6 review](../reports/v026/REVIEW.md).
 
 ## Fixes
 

@@ -255,9 +255,9 @@ class Broker:
         # Bounded map from generation to revocation reason, used by the D-Bus
         # endpoint to explain a signal even when the ring buffer has wrapped.
         self.reasons[lease.generation] = reason
+        # Evict in revocation order. An old generation may have just expired.
         if len(self.reasons) > 256:
-            for old in sorted(self.reasons)[:len(self.reasons) - 128]:
-                self.reasons.pop(old, None)
+            del self.reasons[next(iter(self.reasons))]
 
     @serialized
     def tick(self):

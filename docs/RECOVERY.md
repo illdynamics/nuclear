@@ -45,3 +45,17 @@ For new integrations include verified.h and call nc_verified with an authenticat
 Each port report models a proposed local image. Hardware, vendor firmware and storage remain dependencies. Normal userspace, kernel, ordinary recovery, shared boot components and partition metadata stay unknown until isolated failure tests demonstrate survival. A device without a compatible selector must keep the original entry mechanism. A/B applies only to a compatible Doctor deployment. The Apple track has no inferred slot or partition layout.
 
 Open ../reports/doctor.html for the simulated preview or use python3 -m nuclear preview for text. ui.Screen supplies focus, unavailable states and optional shortcut visibility. Buttons only inspect simulated data. The agent reports UDC counts, which cannot verify USB cable, enumeration, host role or data transfer. The browser preview is separate from the C process. No framebuffer, native key driver or DRM integration is claimed.
+
+## Doctor state records in NUCLEAR v0.2.6
+
+Use `nd_state_write` and `nd_state_decode` for storage. Each v1 record contains 256 bytes. Offsets 0–31 hold eight little-endian 32-bit words for magic, version, generation, flags, preferred, trial, remaining attempts and rollback floor. The next 32 bytes hold eight little-endian image-set digest words. Bytes 64–251 must be zero. Offset 252 holds the little-endian FNV-1a checksum over the first 252 bytes. The golden fixture in the state test matches the existing little-endian format. Reject noncanonical records. Reprovision from a trusted source if an older record used a different layout. Never cast persistent bytes to a C struct.
+
+Start with an authenticated known-good image set, no pending update and no trial. The platform supplies an authenticated snapshot and binds the candidate set, slot, rollback policy, boot nonce and health acknowledgement. `nd_state_step` computes a next record in memory. Persist it to the inactive record, flush, read back and authenticate it, and compare the expected generation inside the platform transaction before honoring the result. A checksum detects accidental damage. Only a separate trusted verifier and protected freshness state can prevent forged records or replay.
+
+1. PREPARE records an intent. A pending selection requires the safe menu.
+2. STAGE requires a verified candidate. It starts two trials of the alternate image while retaining the preferred slot.
+3. SPEND reserves one attempt before handoff. The adapter must commit this decrement durably in the selector's reserve callback.
+4. CONFIRM requires a spent attempt, renewed verification and a trusted success acknowledgement. CANCEL keeps the last known good slot.
+5. Equal generations must have identical canonical bytes. A decreasing rollback floor across valid records triggers fallback. At UINT32_MAX stop updates and require trusted reprovisioning. Do not advance the floor through this helper.
+
+The host simulator interrupts each tested transition at every byte boundary. Device power loss, authenticated storage, hardware watchdogs and independent boot paths require separate qualification.

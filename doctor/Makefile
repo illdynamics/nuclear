@@ -18,7 +18,7 @@ test: all test-policy test-bridge test-verified test-state test-selector
 	python3 tests/protocol.py
 	python3 tests/protocol_v025.py
 clean:
-	rm -f verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy test-state test-selector lab-init lab.cpio.gz
+	rm -f state.o verified.o test-verified libnuclear-recovery.a nuclear.o nuclear-rescue test-bridge doctor.o doctor-agent test-policy test-state test-selector lab-init lab.cpio.gz
 .PHONY: all test clean
 .PHONY: lab
 lab:
@@ -37,7 +37,7 @@ test-bridge: tests/bridge.c libnuclear-recovery.a
 	$(CC) $(CFLAGS) -I. $^ $(LDFLAGS) $(NOPIE) -o $@
 verified.o: verified.c verified.h nuclear.h doctor.h
 	$(CC) $(CFLAGS) -ffreestanding -c verified.c
-test-state: tests/state.c state.c state.h
+test-state: tests/state.c state.c state.h supervisor.h
 	$(CC) $(CFLAGS) -I. tests/state.c state.c $(LDFLAGS) $(NOPIE) -o $@
 test-selector: tests/selector.c doctor.c doctor.h
 	$(CC) $(CFLAGS) -I. tests/selector.c doctor.c $(LDFLAGS) $(NOPIE) -o $@

@@ -11,7 +11,7 @@ Use this package to integrate a recovery decision into a boot manager you contro
 3. Check power, storage visibility and USB state. Record unknowns as unknowns. A charging icon says nothing definitive about data connectivity. If the local panel fails, use a previously qualified console. If USB fails, use the local controls.
 4. Exit through the verified boot manager. If Doctor is unavailable, use the documented OEM recovery route for that exact board. Do not unlock, repartition or wipe to troubleshoot an unverified port.
 
-These are product controls to implement. The lab console accepts `help`, `info`, `usb-status`, `storage-list`, `power-status` and `quit`. Quit ends a session. Lab init starts another after two seconds.
+These are product controls to implement. The lab console accepts `help`, `info`, `usb-status`, `storage-list`, `power-status` and `quit`. Quit ends a session. Lab init starts another after two seconds. Three consecutive launch or abnormal exit failures stop retries. See the [v0.2.6 state contract](../docs/RECOVERY.md) for the canonical record and transition API.
 
 ## Build and verification
 

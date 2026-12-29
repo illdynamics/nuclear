@@ -26,3 +26,17 @@ class Harness(unittest.TestCase):
             with child([sys.executable,'-c','import time;time.sleep(30)']) as p:
                 raise AssertionError('deliberate')
         self.assertIsNotNone(p.poll())
+
+
+class Endurance(unittest.TestCase):
+    def test_partial_batch_never_retries(self):
+        import endurance, io, json
+        from contextlib import redirect_stdout, redirect_stderr
+        from unittest.mock import patch
+        stream=io.StringIO()
+        with patch.dict('os.environ',BUS_WORKERS='2'), patch.object(
+                endurance,'attempt',side_effect=[None,ValueError('bad trial')]) as trial:
+            with redirect_stdout(stream), redirect_stderr(stream), self.assertRaises(ValueError):
+                endurance.run(5)
+        row=json.loads(stream.getvalue().splitlines()[-1])
+        self.assertEqual((row['attempted'],row['passed'],row['failed'],trial.call_count),(2,1,1,2))

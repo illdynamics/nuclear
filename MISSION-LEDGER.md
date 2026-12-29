@@ -1,3 +1,7 @@
+# NUCLEAR v0.2.6 · CRYSTALLIZA
+
+The [release guide](docs/PATCH-026.md) defines the current gates. Consult the commit-specific Actions evidence and [engineering review](reports/v026/REVIEW.md) before assigning credit. The older checkpoints below are historical. Publication requires all six verification jobs and the extended release run.
+
 # NUCLEAR v0.2.4 · Mission ledger
 
 Diamond work extends the 71 reported historical BAMs. See the accompanying commit-specific certification report for new awards. The following checkpoint predates Diamond.

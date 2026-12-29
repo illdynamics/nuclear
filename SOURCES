@@ -39,6 +39,7 @@ docs/PATCH-022.md
 docs/PATCH-023.md
 docs/PATCH-024.md
 docs/PATCH-025.md
+docs/PATCH-026.md
 docs/RECOVERY.md
 docs/ROADMAP.md
 docs/SECURITY.md
@@ -61,6 +62,7 @@ doctor/ramdisk.py
 doctor/rescue.c
 doctor/state.c
 doctor/state.h
+doctor/supervisor.h
 doctor/tests/bridge.c
 doctor/tests/policy.c
 doctor/tests/protocol.py
@@ -194,6 +196,7 @@ reports/v025/README.md
 reports/v025/RESULTS.md
 reports/v025/SCORECARD.md
 reports/v025/mutation.json
+reports/v026/REVIEW.md
 scripts/certify-native.sh
 scripts/certify.py
 tests/bus_boundary.py
@@ -212,10 +215,12 @@ tests/test_patch.py
 tests/test_policy.py
 tests/test_v022.py
 tests/test_v025.py
+tests/test_v026.py
 tools/arm64.sh
 tools/bus-test.sh
 tools/certify_selftest.py
 tools/cli_check.py
+tools/evidence.py
 tools/fuzz.py
 tools/inspect_ramdisk.py
 tools/mutate.py
@@ -225,5 +230,6 @@ tools/reports.py
 tools/reproduce.py
 tools/review-test.sh
 tools/sanitize.sh
+tools/validate_run.py
 tools/verify-review.sh
 tools/verify_zip.py

@@ -1,5 +1,8 @@
 # NUCLEAR v0.2.5 · solidness scorecard (this host)
 
+> v0.2.6 review note. Historical v0.2.5 evidence only. The old runner counted command errors as detections and did not verify controls. The 55/2 classification supersedes the earlier 57 killed wording. See the [reconciliation](../v026/REVIEW.md).
+
+
 Scores are scope-limited; every 100 names its acceptance scope.
 
 ## NUCLEAR core

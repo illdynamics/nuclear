@@ -3,7 +3,7 @@
 
 /* Generic, bounded recovery-state records. Two redundant fixed-size slots
  * carry duplicate records so a torn or corrupted write leaves a valid copy.
- * The record is authenticated only by a checksum: this detects corruption,
+ * The checksum detects corruption,
  * not a hostile writer.  Authenticity requires the platform verifier
  * (verified.h), which is a separate trust interface. */
 #include <stdbool.h>
@@ -15,8 +15,7 @@
 #define ND_STATE_BYTES   256u         /* one record, including checksum */
 #define ND_SLOTS         2u
 
-/* Wire image of one committed or pending recovery-state record. Every field
- * is fixed-width so the layout is stable across compilers and targets. */
+/* Host representation. Never use native object bytes for persistence. */
 struct nd_state {
     uint32_t magic;            /* ND_STATE_MAGIC */
     uint32_t version;          /* ND_STATE_VERSION */
@@ -42,7 +41,14 @@ enum nd_state_result {
     ND_STATE_CORRUPT          /* no slot holds a complete valid record */
 };
 
-/* Encode a record with its checksum. The caller supplies the bytes to write. */
+/* Pure transitions on authenticated state. expected is the current generation.
+ * verified and confirmed come only from the platform trust adapter. */
+enum nd_action { ND_PREPARE, ND_STAGE, ND_SPEND, ND_CONFIRM, ND_CANCEL };
+bool nd_state_step(const struct nd_state *,enum nd_action,uint32_t expected,
+                   bool verified,bool confirmed,struct nd_state *out);
+/* Canonical little-endian v1 image. The output must be separate. */
+bool nd_state_write(const struct nd_state *,uint8_t *,size_t);
+/* Legacy in-memory normalization. */
 void nd_state_encode(struct nd_state *record);
 
 /* Decode one record image. Returns true only when the bytes are exactly

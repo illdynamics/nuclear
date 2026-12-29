@@ -12,6 +12,13 @@ import subprocess
 import sys
 import tempfile
 import time
+import secrets
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from evidence import snapshot, passed, digest, atomic, exit_code, validate
+if os.getenv('NUCLEAR_CERT_ACTIVE'):
+    sys.exit('recursive certification refused')
+os.environ['NUCLEAR_CERT_ACTIVE']='1'
+
 
 parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group()
@@ -23,6 +30,8 @@ parser.add_argument('--report-dir', type=Path, default=Path('out/certification')
 parser.add_argument('--bus-runs', type=int, default=50, help='optional extra stage, 50..1000')
 parser.add_argument('--extended', action='store_true', help='include extended endurance/stress gates')
 args = parser.parse_args()
+if args.smoke and args.extended:
+    parser.error('extended requires full mode')
 if not 50 <= args.bus_runs <= 1000:
     parser.error('expected 50..1000')
 if args.bus_runs > 500 and not args.extended:
@@ -86,6 +95,14 @@ if args.check_deps:
 
 out = args.report_dir.resolve()
 out.mkdir(parents=True,exist_ok=True)
+if out==Path.cwd() or (Path.cwd() in out.parents and out.relative_to(Path.cwd()).parts[0]!='out'):
+    sys.exit('use out/ or an external directory')
+run_id=os.environ.get('NUCLEAR_RUN_ID') or secrets.token_hex(16)
+atomic(out/'run-id', (run_id+'\n').encode())
+for item in ('certification.json','certification.md','mutation.json'):
+    (out/item).unlink(missing_ok=True)
+os.environ['NUCLEAR_RESULTS']=str(out)
+before=snapshot()
 rows = []
 start = time.monotonic()
 
@@ -95,7 +112,8 @@ def gate(name, command, reason='', *, extended=False, timeout=240):
     log = out/(name+'.log')
     status = 'NOT RUN' if extended and args.smoke else 'BLOCKED' if reason else 'FAIL'
     code = None
-    with log.open('w') as stream:
+    log.unlink(missing_ok=True)
+    with log.open('x') as stream:
         print('$ '+command,file=stream,flush=True)
         if status == 'FAIL':
             try:
@@ -117,7 +135,7 @@ def gate(name, command, reason='', *, extended=False, timeout=240):
     if name=='lsan' and 'LeakSanitizer has encountered a fatal error' in detail and 'ERROR: ' not in detail:
         status = 'BLOCKED'
     rows.append(dict(gate=name,command=command,status=status,exit=code,log=log.name,
-                     seconds=round(time.monotonic()-t,3),detail=detail[-900:]))
+                     sha256=digest(log.read_bytes()), seconds=round(time.monotonic()-t,3),detail=detail[-900:]))
     if name.startswith('live-'):
         for entry in detail.splitlines():
             if entry.startswith('{"requested"'):
@@ -141,13 +159,16 @@ with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
         gate(cls.lower(),'env PYTHONPATH=tests:. python3 -m unittest -v test_diamond.'+cls)
     gate('harness','python3 -m unittest discover -s tests -p test_harness.py')
     gate('parser-fuzz','python3 tools/fuzz.py 10000',native)
-    gate('mutation','python3 tools/mutate.py',native,timeout=1800)
+    gate('mutation','python3 tools/mutate.py',native or local,extended=True,timeout=1800)
     gate('certify-selftest','python3 tools/certify_selftest.py',native,timeout=1200)
     gate('local','make bus-local',local)
+    if args.extended:
+        os.environ['BUS_EXTENDED']='1'
     for n in sorted({1,10,50,100,500,args.bus_runs}):
         gate('live-'+str(n),f'env BUS_RUNS={n} make bus-test',live,extended=n>1,timeout=50*n+60)
-    if args.extended:
+    if args.extended and args.bus_runs!=1000:
         gate('live-1000','env BUS_EXTENDED=1 BUS_RUNS=1000 make bus-test',live,timeout=50*1000+120)
+    os.environ.pop('BUS_EXTENDED',None)
     for target in ('clients','faults','policy'):
         gate(target,'make bus-'+target,live,extended=True)
     if args.extended:
@@ -160,28 +181,39 @@ with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
     gate('package','make package')
     gate('clean-archive','python3 tools/verify_zip.py',linux or native,extended=True,timeout=480)
     gate('reproducible','make reproducible',linux or native,extended=True,timeout=600)
-counts = Counter(r['status'] for r in rows)
-complete = not args.smoke and counts['PASS']==len(rows)
-commit = None
-if Path('.git').exists() and shutil.which('git'):
-    commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-    if subprocess.check_output(['git','status','--porcelain','--untracked-files=no']):
-        commit += ' (modified)'
-import hashlib as _h
-_sources = Path('SOURCES').read_text().splitlines()
-_inv = _h.sha256(''.join(_h.sha256(Path(p).read_bytes()).hexdigest()+'  '+p+'\n'
-                          for p in _sources if Path(p).is_file()).encode()).hexdigest()
-report = dict(commit=commit,version=Path('VERSION').read_text().strip(),
-              source_inventory_hash=_inv, host=distro, machine=platform.machine(),
-              compiler=cc, bus_python=bus, mode='smoke' if args.smoke else 'full',
-              certified=complete, totals={k:counts[k] for k in ('PASS','FAIL','BLOCKED','NOT RUN')},
-              seconds=round(time.monotonic()-start,3), gates=rows)
-(out/'certification.json').write_text(json.dumps(report,indent=2)+'\n')
-lines = [f"# NUCLEAR {report['version']} · {report['mode']}",'',distro,'',
-         f'Commit {commit or "archive, see SHA256SUMS"}',
-         f"Source inventory {report['source_inventory_hash']}",'',
-         f"Certified **{complete}** · {dict(counts)}",'','|Gate|Result|Command|','|---|---|---|']
+mode='smoke' if args.smoke else 'extended' if args.extended else 'full'
+try:
+    after=snapshot()
+    stable=(before==after and not after['dirty'])
+    message=str(after)
+except (ValueError,OSError,subprocess.SubprocessError) as exc:
+    stable=False
+    message=str(exc)
+data=('$ compare-source\n'+message+'\n').encode()
+atomic(out/'identity.log',data)
+rows.append(dict(gate='identity',command='compare-source',status='PASS' if stable else 'FAIL',
+                 exit=0 if stable else 1,log='identity.log',sha256=digest(data),detail=message))
+counts=Counter(r['status'] for r in rows)
+complete=passed(mode,rows,args.bus_runs)
+archive=Path('dist','NUCLEAR-v'+before['version']+'.zip')
+mutation=out/'mutation.json'
+report=dict(**before,run_id=run_id,host=distro,machine=platform.machine(),
+            compiler=rows[0]['detail'],bus_python=bus,mode=mode,extra=args.bus_runs,
+            workers=int(os.getenv('BUS_WORKERS','1')),
+            archive_sha256=digest(archive.read_bytes()) if archive.exists() else None,
+            mutation_sha256=digest(mutation.read_bytes()) if mutation.exists() else None,
+            certified=complete,totals={k:counts[k] for k in ('PASS','FAIL','BLOCKED','NOT RUN')},
+            seconds=round(time.monotonic()-start,3),gates=rows)
+if complete:
+    validate(report,before,out,run_id)
+lines=[f"# NUCLEAR {report['version']} · {mode}",'',distro,'',
+       f"Commit {before['commit'] or 'archive'} · run {run_id}",
+       f"Source inventory {before['source_inventory_hash']}",
+       f"Archive SHA-256 {report['archive_sha256']}",
+       f"Certified **{complete}** · {dict(counts)}",'',
+       '|Gate|Result|Command|','|---|---|---|']
 lines += [f"|[{r['gate']}]({r['log']})|{r['status']}|`{r['command']}`|" for r in rows]
-(out/'certification.md').write_text('\n'.join(lines)+'\n')
+atomic(out/'certification.md',('\n'.join(lines)+'\n').encode())
+atomic(out/'certification.json',(json.dumps(report,indent=2)+'\n').encode())
 print(report['totals'], 'certified',complete)
-sys.exit(int(bool(counts['FAIL'] or counts['BLOCKED'])))
+sys.exit(exit_code(rows) or int(not args.smoke and not complete))

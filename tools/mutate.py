@@ -2,8 +2,8 @@
 
 Each mutation is a (file, old, new) substitution applied to a fresh temporary
 copy of the sources listed in SOURCES.  The dependent test command runs there.
-A mutation is KILLED when the test command exits non-zero; SURVIVED when it
-passes, meaning the suite cannot detect that defect.
+Each test must pass on clean sources. Only an observed test failure counts.
+Timeouts and broken test commands are invalid experiments.
 """
 import sys
 import shlex
@@ -34,7 +34,7 @@ MUTATIONS = [
     ('auth-endpoint-sender', 'D-Bus/endpoint', 'nuclear/bus.py',
      "if (conn != self.bus or not sender or not Gio.dbus_is_unique_name(sender)",
      "if (conn != self.bus",
-     'env PYTHONPATH=tests:. /opt/homebrew/bin/python3.14 tests/bus_boundary.py', 'accept non-unique sender'),
+     'env PYTHONPATH=tests:. /usr/bin/python3 tests/bus_boundary.py', 'accept non-unique sender'),
     ('auth-generation', 'D-Bus/generation', 'nuclear/broker.py',
      "if not l or l.caller != caller or (generation is not None and (type(generation) is not int or generation != l.generation)):",
      "if not l or l.caller != caller or (generation is not None and type(generation) is not int):",
@@ -58,7 +58,7 @@ MUTATIONS = [
      'python3 -m unittest discover -s tests -p "test_*.py"', 'treat expiry boundary as live'),
     ('tick-ignored', 'broker/expiry', 'nuclear/broker.py',
      '    def tick(self):\n        for lease in list(self.leases.values()):',
-     '    def tick(self):\n        if False: for lease in list(self.leases.values()):',
+     '    def tick(self):\n        for lease in list(self.leases.values())[:0]:',
      'python3 -m unittest discover -s tests -p "test_*.py"', 'no expiry on tick'),
     ('max-energy-bound', 'broker/budget', 'nuclear/broker.py',
      'if req.max_energy is not None and energy > req.max_energy:',
@@ -79,7 +79,7 @@ MUTATIONS = [
     ('disconnect-reconcile', 'D-Bus/endpoint', 'nuclear/bus.py',
      "            self.b.grant(peer, None)\n            self.reconcile(previous, (peer,))",
      "            pass",
-     'env PYTHONPATH=tests:. /opt/homebrew/bin/python3.14 tests/bus_boundary.py', 'NameOwnerChanged ignored'),
+     'env PYTHONPATH=tests:. /usr/bin/python3 tests/bus_boundary.py', 'NameOwnerChanged ignored'),
     # --- provider lifecycle ---
     ('provider-loss-quarantine', 'broker/provider', 'nuclear/broker.py',
      'self.observations.pop(name, None)\n        self.cooldown[name] = self.clock() + (2, 4, 30)[count-1]',
@@ -209,7 +209,7 @@ MUTATIONS = [
      'make -C doctor test', 'boot without armed watchdog'),
     ('doctor-verified-oem', 'doctor/verified', 'doctor/verified.c',
      'if (oem || !(event.menu || event.shortcut || event.one_shot ||',
-     'if (!(event.menu || event.shortcut || event.one_shot ||',
+     'if (!oem && !(event.menu || event.shortcut || event.one_shot ||',
      'make -C doctor test', 'ignore OEM recovery route'),
     ('doctor-gesture-max', 'doctor/gesture', 'doctor/doctor.c',
      'if ((held && dt > 600) || (g->phase == 2 && dt > 500)) {',
@@ -233,79 +233,112 @@ MUTATIONS = [
      'sh -c "make -C doctor all >/dev/null && cd doctor && python3 tests/protocol.py && python3 tests/protocol_v025.py"', 'unbounded request count'),
     # --- certification / release integrity ---
     ('release-version-check', 'release/inventory', 'tools/release_check.py',
-     "if version != '0.2.5' or Path('doctor/VERSION').read_text().strip() != '0.2':",
+     "if version != '0.2.6' or Path('doctor/VERSION').read_text().strip() != '0.2':",
      "if False:",
-     'python3 tools/release_check.py', 'skip release metadata check'),
-    ('package-traversal', 'release/archive', 'tools/package.py',
-     "'..' not in Path(path).parts and '\\\\' not in path, 'unsafe source')",
-     "'..' not in Path(path).parts, 'unsafe source')",
-     'python3 -m unittest discover -s tests -p "test_*.py"', 'accept backslash in archive name'),
-    ('certify-fail-exit', 'certification', 'scripts/certify.py',
-     "sys.exit(int(bool(counts['FAIL'] or counts['BLOCKED'])))",
-     "sys.exit(int(bool(counts['FAIL'])))",
-     'python3 -m unittest discover -s tests -p "test_*.py"', 'blocked gate yields zero exit'),
-    ('certify-smoke-certified', 'certification', 'scripts/certify.py',
-     "complete = not args.smoke and counts['PASS']==len(rows)",
-     "complete = counts['PASS']==len(rows)",
-     'python3 -m unittest discover -s tests -p "test_*.py"', 'smoke run claims certified'),
-    ('certify-source-binding', 'certification', 'scripts/certify.py',
-     "version=Path('VERSION').read_text().strip(),\n              source_inventory_hash=_inv, host=distro, machine=platform.machine(),",
-     "version='0.0.0',\n              source_inventory_hash=_inv, host=distro, machine=platform.machine(),",
-     'python3 tools/certify_selftest.py', 'report not bound to source version'),
+     'python3 tools/certify_selftest.py', 'skip release metadata check'),
+    ('package-traversal', 'release/archive', 'tools/evidence.py',
+     "'..' not in p.parts", "True",
+     'python3 tools/certify_selftest.py', 'allow traversal into a parent directory'),
+    ('certify-fail-exit', 'certification', 'tools/evidence.py',
+     "r['status'] in ('FAIL','BLOCKED')", "r['status']=='FAIL'",
+     'python3 tools/certify_selftest.py', 'blocked gate yields zero exit'),
+    ('certify-smoke-certified', 'certification', 'tools/evidence.py',
+     "mode in ('full','extended')", "True",
+     'python3 tools/certify_selftest.py', 'smoke run claims certified'),
+    ('certify-source-binding', 'certification', 'tools/evidence.py',
+     "all(report[k]==v for k,v in identity.items())", "True",
+     'python3 tools/certify_selftest.py', 'accept an unrelated source digest'),
+    ('recursive-certifier', 'certification', 'scripts/certify.py',
+     "if os.getenv('NUCLEAR_CERT_ACTIVE'):", "if False:",
+     'python3 tools/certify_selftest.py', 'permit nested verification'),
+    ('missing-file', 'certification', 'tools/evidence.py',
+     "contents = blob(root/p, 16*1024*1024)", "if not (root/p).exists(): continue\n        contents = blob(root/p, 16*1024*1024)",
+     'python3 tools/certify_selftest.py', 'skip a missing file'),
+    ('doctor-wire', 'doctor/state', 'doctor/state.c','put32(out+8, s->generation);',
+     'put32(out+8, s->generation+1);','make -C doctor test','change canonical generation'),
+    ('doctor-wrap','doctor/state','doctor/state.c','s->generation == UINT32_MAX','false',
+     'make -C doctor test','wrap monotonic generation'),
+    ('doctor-conflict','doctor/state','doctor/state.c','!equal_bytes(slot_a,slot_b,ND_STATE_BYTES)',
+     '!equal_bytes(slot_a,slot_b,8)','make -C doctor test','ignore digest conflict'),
+    ('doctor-promotion','doctor/state','doctor/state.c','!verified || !confirmed','((void)confirmed, !verified)',
+     'make -C doctor test','commit without confirmation'),
+    ('doctor-restarts','doctor/supervisor','doctor/supervisor.h','failures < 3u','failures < 4u',
+     'make -C doctor test','exceed restart budget'),
 ]
 
 
+
 def run_mutation(work, command):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+    for key in ('MAKEFLAGS','MFLAGS','MAKELEVEL','PYTHONPATH'):
+        env.pop(key, None)
+    args = shlex.split(command)
+    if '/usr/bin/python3' in args:
+        args[args.index('/usr/bin/python3')] = os.getenv('BUS_PYTHON','/usr/bin/python3')
     try:
-        p = subprocess.run(shlex.split(command), cwd=work, capture_output=True, text=True,
-                           timeout=300, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
-        return p.returncode, (p.stdout + p.stderr)[-400:]
-    except subprocess.TimeoutExpired:
-        return 'timeout', 'timeout'
+        p = subprocess.run(args, cwd=work, capture_output=True, text=True,
+                           timeout=180, env=env)
+        return p.returncode, p.stdout + p.stderr
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        return None, str(exc)
 
 
-def main():
-    only = sys.argv[1:] or None
-    source = (ROOT / 'SOURCES').read_text().splitlines()
-    results = []
-    for mid, sub, rel, old, new, cmd, intent in MUTATIONS:
-        if only and mid not in only:
-            continue
-        with tempfile.TemporaryDirectory(prefix='nuclear-mut-') as tmp:
-            work = Path(tmp) / 'src'
-            for path in source:
-                if path == 'SOURCES':
-                    continue
-                target = work / path
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / path, target)
-            target = work / rel
-            original = target.read_text()
-            if original.count(old) != 1:
-                results.append(dict(id=mid, subsystem=sub, intent=intent, status='INVALID',
-                                    detail=f'pattern count {original.count(old)}'))
-                print('INVALID', mid, 'pattern count', original.count(old))
-                continue
-            target.write_text(original.replace(old, new, 1))
-            code, out = run_mutation(work, cmd)
+def experiment(mutation):
+    mid, sub, rel, old, new, cmd, intent = mutation
+    if mid=='safe-path-traversal':
+        cmd='python3 -m unittest discover -s tests -p test_v026.py'
+    result = dict(id=mid, subsystem=sub, intent=intent, command=cmd, status='INVALID')
+    with tempfile.TemporaryDirectory(prefix='nuclear-mut-') as tmp:
+        work = Path(tmp) / 'src'
+        for path in (ROOT / 'SOURCES').read_text().splitlines():
+            target = work / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / path, target)
+        target = work / rel
+        original = target.read_text()
+        if original.count(old) != 1:
+            return dict(result, output=f'pattern count {original.count(old)}')
+        if cmd.startswith('python3 -m unittest'):
+            subprocess.run(['make','-s','doctor'],cwd=work,check=True,timeout=60)
+        if cmd not in controls:
+            code, out = run_mutation(work,cmd)
             if code != 0:
-                status = 'KILLED'
-            elif intent.startswith('equivalent'):
-                status = 'EQUIVALENT'
-            else:
-                status = 'SURVIVED'
-            results.append(dict(id=mid, subsystem=sub, intent=intent, status=status,
-                                exit=code, output=out))
-            print(f'{status:8} {mid:28} {sub}  ({intent})')
-    out = ROOT / 'reports' / 'v025'
+                return dict(result, output='baseline: '+out[-700:])
+            controls.add(cmd)
+            if rel.startswith('doctor/'):
+                subprocess.run(['make','-C','doctor','clean'],cwd=work,check=True,stdout=subprocess.DEVNULL)
+        target.write_text(original.replace(old, new, 1))
+        code, out = run_mutation(work, cmd)
+        if code == 0:
+            status = 'EQUIVALENT' if intent.startswith('equivalent:') else 'SURVIVED'
+        elif code in (1,2) and any(t in out for t in
+                ('AssertionError', 'FAILED (failures=', 'Assertion ', 'Assertion failed:', 'FAILED (errors=')) and not any(
+                t in out for t in ('SyntaxError:', 'ImportError:', 'ModuleNotFoundError:', 'FileNotFoundError:', 'error: unused')):
+            status = 'KILLED'
+        else:
+            status = 'INVALID'
+        return dict(result, status=status, exit=code, output=out[-700:])
+
+
+controls = set()
+def main():
+    only = set(sys.argv[1:])
+    if only - {m[0] for m in MUTATIONS}:
+        raise ValueError('unknown mutation')
+    results = []
+    for m in MUTATIONS:
+        if only and m[0] not in only:
+            continue
+        r = experiment(m)
+        print(r['status'], r['id'], flush=True)
+        results.append(r)
+    out = Path(os.getenv('NUCLEAR_RESULTS', ROOT / 'out'))
     out.mkdir(parents=True, exist_ok=True)
     (out / 'mutation.json').write_text(json.dumps(results, indent=2) + '\n')
-    killed = sum(r['status'] == 'KILLED' for r in results)
-    equiv = sum(r['status'] == 'EQUIVALENT' for r in results)
-    survived = [r['id'] for r in results if r['status'] == 'SURVIVED']
-    invalid = [r['id'] for r in results if r['status'] == 'INVALID']
-    print(f'\n{killed} killed, {equiv} equivalent, {len(results)} total; survived={survived}; invalid={invalid}')
-    return 0 if not survived and not invalid else 1
+    from collections import Counter
+    counts = Counter(r['status'] for r in results)
+    print(dict(counts))
+    return int(bool(counts['SURVIVED'] or counts['INVALID']))
 
 
 if __name__ == '__main__':

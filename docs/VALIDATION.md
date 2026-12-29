@@ -29,7 +29,7 @@ Keep emergency calling separate and unverified outside approved carrier or lab p
 
 Track elapsed port hours by discovery, kernel, profile, service, recovery and testing. Record changed lines separately for app, provider and driver work. Count missing critical operations, unresolved regressions and time to retest dependent profiles after a shared change. Keep raw logs, firmware, secrets and personal identifiers outside the repository.
 
-For v0.2.5 run `scripts/certify-native.sh --full` from the extracted release.
-Keep per-run logs outside SOURCES. See [Diamond gates](PATCH-024.md) for mode
+For v0.2.6 run `scripts/certify-native.sh --full` from the extracted release.
+Keep per-run logs outside SOURCES. See [Crystalliza gates](PATCH-026.md) for mode
 semantics, prior evidence and limits. The per-board release denial remains in
 effect independently of generic host certification.

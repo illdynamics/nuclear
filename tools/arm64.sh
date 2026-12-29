@@ -69,7 +69,7 @@ done
 sha256sum doctor.o nuclear.o verified.o state.o libnuclear-recovery.a
 "$NM" -g libnuclear-recovery.a
 "$NM" -g --defined-only libnuclear-recovery.a | awk 'NF==3 {print $3}' | sort > exports
-printf '%s\n' nc_exit nc_recovery nc_verified nd_sample nd_select nd_state_decode nd_state_encode nd_state_select nd_state_valid > expected
+printf '%s\n' nc_exit nc_recovery nc_verified nd_sample nd_select nd_state_decode nd_state_encode nd_state_select nd_state_step nd_state_valid nd_state_write > expected
 diff -u expected exports
 "$NM" -u libnuclear-recovery.a > undefined
 awk 'NF==2 {print $2}' undefined | sort -u > imports

@@ -1,5 +1,6 @@
 /* Generic recovery-state integrity and power-loss interruption simulation. */
 #include "state.h"
+#include "supervisor.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -19,7 +20,20 @@ static void fill(struct nd_state *s, uint32_t gen, uint32_t pref,
 
 static void ser(struct nd_state *s, uint8_t out[ND_STATE_BYTES]) {
     nd_state_encode(s);
-    memcpy(out, s, ND_STATE_BYTES);
+    if (nd_state_valid(s)) {
+        assert(nd_state_write(s,out,ND_STATE_BYTES));
+    } else {
+        /* Invalid logical states cannot be serialized by the public writer. */
+        assert(!nd_state_write(s,out,ND_STATE_BYTES));
+        /* Still test the reader against a correctly checksummed invalid image. */
+        const uint32_t fields[]={s->magic,s->version,s->generation,s->flags,s->preferred,
+            s->trial,s->tries,s->rollback_floor};
+        memset(out,0,ND_STATE_BYTES);
+        for (unsigned i=0;i<32;i++) out[i]=(uint8_t)(fields[i/4]>>(8*(i%4)));
+        uint32_t sum=2166136261u;
+        for (unsigned i=0;i<252;i++) sum=(sum^out[i])*16777619u;
+        for (unsigned i=0;i<4;i++) out[252+i]=(uint8_t)(sum>>(8*i));
+    }
 }
 
 static void expect_select(const uint8_t *a, const uint8_t *b,
@@ -31,12 +45,75 @@ static void expect_select(const uint8_t *a, const uint8_t *b,
     }
 }
 
+/* Independent Python struct.pack fixture, with the reserved range zeroed. */
+static const uint8_t golden[ND_STATE_BYTES] = {
+    [0]=84, [1]=83, [2]=68, [3]=78, [4]=1, [8]=7, [20]=2, [24]=2, [28]=7, [32]=217, [36]=218, [40]=219, [44]=220, [48]=221, [52]=222, [56]=223, [60]=224, [252]=95, [253]=57, [254]=122, [255]=244
+};
+
+/* Interrupt every prefix of every write to the inactive copy. */
+static void transition(struct nd_state *s,enum nd_action op) {
+    struct nd_state next,got;
+    uint8_t old[256],newer[256],partial[256];
+    assert(nd_state_step(s,op,s->generation,true,true,&next));
+    assert(next.generation==s->generation+1);
+    assert(nd_state_write(s,old,256) && nd_state_write(&next,newer,256));
+    for (size_t n=0;n<=256;n++) {
+        memset(partial,0xa5,sizeof partial);
+        memcpy(partial,newer,n);
+        enum nd_state_result r=nd_state_select(old,256,partial,256,&got);
+        assert(r==ND_STATE_OK || r==ND_STATE_UPDATE_PENDING);
+        assert((r==ND_STATE_UPDATE_PENDING)==(got.flags==1));
+        assert(got.generation==(n==256 ? next.generation:s->generation));
+        assert(got.preferred==(n==256 ? next.preferred:s->preferred));
+    }
+    *s=next;
+}
+
+static void transactions(void) {
+    struct nd_state s,d;
+    fill(&s,4,0,0,0);
+    assert(!nd_state_step(&s,ND_CONFIRM,4,true,true,&d));
+    assert(!nd_state_step(&s,ND_PREPARE,3,true,true,&d));
+    transition(&s,ND_PREPARE);
+    assert(!nd_state_step(&s,ND_STAGE,5,false,true,&d));
+    transition(&s,ND_CANCEL);
+    transition(&s,ND_PREPARE);
+    transition(&s,ND_STAGE);
+    assert(!nd_state_step(&s,ND_CONFIRM,s.generation,true,true,&d));
+    transition(&s,ND_SPEND);
+    assert(!nd_state_step(&s,ND_CONFIRM,s.generation,true,false,&d));
+    assert(!nd_state_step(&s,ND_CONFIRM,s.generation,false,true,&d));
+    transition(&s,ND_CONFIRM);
+    assert(s.preferred==1 && !s.trial && !s.tries);
+    transition(&s,ND_PREPARE);
+    transition(&s,ND_STAGE);
+    transition(&s,ND_SPEND);
+    transition(&s,ND_SPEND);
+    assert(!nd_state_step(&s,ND_SPEND,s.generation,true,false,&d));
+    transition(&s,ND_CANCEL);
+    assert(s.preferred==1);
+    s.generation=UINT32_MAX;
+    assert(!nd_state_step(&s,ND_PREPARE,UINT32_MAX,true,false,&d));
+    assert(nd_restart(1) && nd_restart(2) && !nd_restart(3));
+}
+
 int main(void) {
+    transactions();
     /* Roundtrip and checksum rejection. */
     struct nd_state base, decoded;
     uint8_t raw[ND_STATE_BYTES], other[ND_STATE_BYTES];
     fill(&base, 7, 0, 2, 2);
+    memset(base.reserved,0xaa,sizeof base.reserved);
     ser(&base, raw);
+    assert(!memcmp(raw,golden,256));
+    assert(!nd_state_write(&base,other,255));
+    assert(nd_state_select(raw,SIZE_MAX,NULL,0,&decoded)==ND_STATE_CORRUPT);
+    memcpy(other,raw,256);
+    other[64]=1;
+    uint32_t h=2166136261u;
+    for (unsigned i=0;i<252;i++) h=(h^other[i])*16777619u;
+    for (unsigned i=0;i<4;i++) other[252+i]=(uint8_t)(h>>(8*i));
+    assert(!nd_state_decode(other,256,&decoded));
     assert(nd_state_decode(raw, ND_STATE_BYTES, &decoded));
     assert(decoded.generation == 7 && decoded.preferred == 0 &&
            decoded.trial == 2 && decoded.tries == 2);
@@ -77,6 +154,10 @@ int main(void) {
     expect_select(other, raw, ND_STATE_OK, &decoded);
     assert(decoded.generation == 6);
 
+    struct nd_state downgrade=newer;
+    downgrade.rollback_floor=4;
+    ser(&downgrade,other);
+    expect_select(raw,other,ND_STATE_CORRUPT,&decoded);
     struct nd_state same = older;
     uint8_t sameb[ND_STATE_BYTES];
     ser(&same, sameb);
