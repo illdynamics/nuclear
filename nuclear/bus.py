@@ -96,10 +96,13 @@ def serve():
     timer = GLib.timeout_add(200, endpoint.refresh)
     stop = GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM,
                                 lambda: (loop.quit(), True)[1])
+    interrupt = GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGINT,
+                                     lambda: (loop.quit(), True)[1])
     try:
         loop.run()
     finally:
         GLib.source_remove(stop)
+        GLib.source_remove(interrupt)
         if isinstance(timer, int):
             GLib.source_remove(timer)
         bus.signal_unsubscribe(sub)

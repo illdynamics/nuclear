@@ -4,6 +4,7 @@ import math
 import os
 from pathlib import Path
 import stat
+import tempfile
 import unicodedata
 
 LIMIT = 262144
@@ -30,25 +31,50 @@ def unique(pairs):
     return result
 
 
+def _root(path):
+    """Return (root, rel) used to walk *path* without following symlinks.
+
+    The repository is reached from the working directory; a repository that
+    itself is reached through a symlink is refused.  On hosts whose system temp
+    root is a symlink alias (macOS: /var -> private/var), the fixed system alias
+    is resolved once and every remaining component below it is still opened with
+    O_NOFOLLOW.
+    """
+    p = Path(path)
+    if not p.is_absolute():
+        return Path(os.getcwd()), p.parts
+    tmp = Path(tempfile.gettempdir())
+    resolved_tmp = Path(os.path.realpath(tmp))
+    for alias in (tmp, resolved_tmp):
+        for prefix in (alias, *alias.parents):
+            try:
+                rel = p.relative_to(prefix)
+            except ValueError:
+                continue
+            return Path(os.path.realpath(prefix)), rel.parts
+    return Path(os.path.realpath(p.anchor or os.sep)), p.parts[bool(p.anchor):]
+
+
 def blob(path, limit=LIMIT):
     p = Path(path)
     check_text(str(p))
     require(p.name and '..' not in p.parts, 'unsafe path')
-    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-    parent = os.open(p.anchor or '.', flags)
+    dirflags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    root, rel = _root(p)
+    parent = os.open(root, dirflags)
     try:
-        for part in p.parts[bool(p.anchor):-1]:
-            child = os.open(part, flags, dir_fd=parent)
+        for part in rel[:-1]:
+            child = os.open(part, dirflags, dir_fd=parent)
             os.close(parent)
             parent = child
-        fd = os.open(p.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
-        with os.fdopen(fd, 'rb') as stream:
-            require(stat.S_ISREG(os.fstat(fd).st_mode), 'regular file required')
-            data = stream.read(limit+1)
-            require(len(data) <= limit, 'input limit')
-            return data
+        fd = os.open(rel[-1], os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
     finally:
         os.close(parent)
+    with os.fdopen(fd, 'rb') as stream:
+        require(stat.S_ISREG(os.fstat(fd).st_mode), 'regular file required')
+        data = stream.read(limit+1)
+        require(len(data) <= limit, 'input limit')
+        return data
 
 
 def read(path):

@@ -26,17 +26,24 @@ if [ "$1" = linux ]; then
     sha256sum "$libc"
     "$cc" -dM -E -include features.h - </dev/null | grep -E '^#define __GLIBC(_MINOR)?__ '
 fi
-NM=${ARM_NM:-nm}
-AR=${ARM_AR:-ar}
-if command -v aarch64-linux-gnu-nm >/dev/null; then NM=aarch64-linux-gnu-nm; fi
-if command -v aarch64-linux-gnu-ar >/dev/null; then AR=aarch64-linux-gnu-ar; fi
+# Resolve target-prefixed binutils first (cross toolchains often ship only
+# prefixed versions); fall back to unprefixed host binutils.
+prefix="${cc%% *}"
+prefix="${prefix%-gcc}"
+if [ "$cc" = clang ]; then prefix=""; fi
+NM=${ARM_NM:-${prefix:+${prefix}-}nm}
+AR=${ARM_AR:-${prefix:+${prefix}-}ar}
+READELF=${ARM_READELF:-${prefix:+${prefix}-}readelf}
+if ! command -v "$NM" >/dev/null; then NM=nm; fi
+if ! command -v "$AR" >/dev/null; then AR=ar; fi
+if ! command -v "$READELF" >/dev/null; then READELF=readelf; fi
 inspect() {
-    readelf -h "$1" > header
+    "$READELF" -h "$1" > header
     cat header
     grep -Eq 'Class: +ELF64$' header
     grep -Eq 'Machine: +AArch64$' header
     grep -Eq "Type: +$2 " header
-    readelf -lWd "$1" > linkage
+    "$READELF" -lWd "$1" > linkage
     cat linkage
     if grep -Eq 'INTERP|DYNAMIC|NEEDED' linkage; then exit 1; fi
 }

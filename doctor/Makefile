@@ -1,11 +1,14 @@
 CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Werror -pedantic
+# `-no-pie` exists only on Linux ELF toolchains.  Darwin Clang rejects it.
+uname_s := $(shell uname -s 2>/dev/null || echo Linux)
+NOPIE := $(if $(filter Linux,$(uname_s)),-no-pie,)
 all: libnuclear-recovery.a doctor-agent nuclear-rescue
 doctor.o: doctor.c doctor.h
 	$(CC) $(CFLAGS) -ffreestanding -c doctor.c
 doctor-agent: agent.c
-	$(CC) $(CFLAGS) $< $(LDFLAGS) -o $@
+	$(CC) $(CFLAGS) $< $(LDFLAGS) $(NOPIE) -o $@
 test-policy: tests/policy.c doctor.c doctor.h
-	$(CC) $(CFLAGS) -I. tests/policy.c doctor.c $(LDFLAGS) -o $@
+	$(CC) $(CFLAGS) -I. tests/policy.c doctor.c $(LDFLAGS) $(NOPIE) -o $@
 test: all test-policy test-bridge test-verified
 	./test-verified
 	./test-bridge
@@ -16,18 +19,18 @@ clean:
 .PHONY: all test clean
 .PHONY: lab
 lab:
-	$(CC) $(CFLAGS) -static -no-pie lab-init.c -o lab-init
-	$(CC) $(CFLAGS) -static -no-pie agent.c -o doctor-agent
+	$(CC) $(CFLAGS) -static $(NOPIE) lab-init.c -o lab-init
+	$(CC) $(CFLAGS) -static $(NOPIE) agent.c -o doctor-agent
 	python3 ramdisk.py
 nuclear.o: nuclear.c nuclear.h doctor.h
 	$(CC) $(CFLAGS) -ffreestanding -c nuclear.c
 libnuclear-recovery.a: doctor.o nuclear.o verified.o
 	$(AR) rcs $@ $^
 nuclear-rescue: rescue.c agent.c libnuclear-recovery.a
-	$(CC) $(CFLAGS) -DNUCLEAR_LINKED $^ $(LDFLAGS) -o $@
+	$(CC) $(CFLAGS) -DNUCLEAR_LINKED $^ $(LDFLAGS) $(NOPIE) -o $@
 test-bridge: tests/bridge.c libnuclear-recovery.a
-	$(CC) $(CFLAGS) -I. $^ $(LDFLAGS) -o $@
+	$(CC) $(CFLAGS) -I. $^ $(LDFLAGS) $(NOPIE) -o $@
 verified.o: verified.c verified.h nuclear.h doctor.h
 	$(CC) $(CFLAGS) -ffreestanding -c verified.c
 test-verified: tests/verified.c libnuclear-recovery.a
-	$(CC) $(CFLAGS) -I. $^ $(LDFLAGS) -o $@
+	$(CC) $(CFLAGS) -I. $^ $(LDFLAGS) $(NOPIE) -o $@

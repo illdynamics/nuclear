@@ -17,10 +17,12 @@ lab:
 	$(MAKE) -C doctor lab
 BUS_PYTHON ?= /usr/bin/python3
 BUS_RUNS ?= 10
-.PHONY: bus-local arm64 arm64-linux
+.PHONY: bus-local bus-clients arm64 arm64-linux
 bus-local:
 	PYTHONPATH=. $(BUS_PYTHON) tests/bus_local.py
 	PYTHONPATH=. $(BUS_PYTHON) tests/bus_boundary.py
+bus-clients:
+	PYTHONPATH=. $(BUS_PYTHON) tests/bus_clients.py
 bus-test: bus-local
 	BUS_PYTHON="$(BUS_PYTHON)" BUS_RUNS="$(BUS_RUNS)" sh tools/bus-test.sh
 arm64:

@@ -8,5 +8,9 @@ cd "$tmp"
 export PYTHONDONTWRITEBYTECODE=1
 unset PYTHONPATH
 make -C doctor clean
-make -C doctor test CFLAGS="-std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie" LDFLAGS="-no-pie"
+case "$(uname -s)" in
+  Linux) nopie_cflags="-fno-pie"; nopie_ldflags="-no-pie" ;;
+  *) nopie_cflags=""; nopie_ldflags="" ;;
+esac
+make -C doctor test CFLAGS="-std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer $nopie_cflags" LDFLAGS="$nopie_ldflags"
 "${PYTHON:-python3}" -m unittest discover -s tests -v
