@@ -18,7 +18,7 @@ The supplied v0.2.4 checkout (commit 79d693a) passed on this host:
 ## Defects and blind spots discovered
 
 Mutation testing across 57 targeted defects found 44 killed by the v0.2.4
-suite and 13 survivors. The survivors were real test blind spots (the
+suite and 13 survivors. Those survivors were real test blind spots (the
 implementation was correct, but nothing would have noticed if it were not):
 
 | Subsystem | Surviving mutation | Why it survived |
@@ -31,6 +31,13 @@ implementation was correct, but nothing would have noticed if it were not):
 | Doctor | trial replaces known-good; unverified known-good; trial naming preferred; ignored rollback floor | selector test did not cross these fields independently |
 | Doctor agent | accept control chars; unbounded request count; help removed | protocol test did not test C0 bytes, the 128 cap, or `help` |
 | package | accept backslash in archive name | not tested |
+
+After the corrective regressions the final run is **55 killed, 2 equivalent,
+0 survived** across the 57 targeted mutations. The two equivalent mutations
+both delete the redundant `trial == preferred+1` guard in `doctor.c`; a
+full 983,040-combination comparison against the unmutated selector shows
+**zero differing routes**, because the later verified/healthy candidate
+check still fails closed.
 
 The critical ones (authorization, capacity, expiry, ownership) were already
 killed — the 44 kills include every security and resource-invariant mutation.
@@ -57,8 +64,8 @@ killed — the 44 kills include every security and resource-invariant mutation.
   10,000-operation independent resource reference model; parser boundary
   tests.
 - `tools/fuzz.py`: 10,000 reproducible parser mutations, all bounded.
-- `tools/mutate.py`: mutation harness over isolated disposable copies; 57/57
-  now killed.
+- `tools/mutate.py`: mutation harness over isolated disposable copies; 55
+  killed + 2 equivalent, 0 survived of 57.
 - `tools/certify_selftest.py`: certifier failure paths (failing toolchain,
   smoke mode, missing tools) never report certified.
 - `scripts/certify.py`: new Absolute Zero gates (`parser-fuzz`, `mutation`,

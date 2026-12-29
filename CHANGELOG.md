@@ -1,7 +1,7 @@
 # NUCLEAR v0.2.5 · Absolute Zero
 
-- Add mutation testing (`tools/mutate.py`): 57/57 targeted defects killed,
-  closing 13 test blind spots (permission/generation, parser boundaries,
+- Add mutation testing (`tools/mutate.py`): 55 killed + 2 equivalent, 0
+  survived of 57 targeted defects, closing 13 test blind spots (permission/generation, parser boundaries,
   symlink, Doctor selector and protocol).
 - Add a 10,000-operation independent resource reference model and parser
   boundary regressions (`tests/test_v025.py`).

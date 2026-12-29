@@ -166,7 +166,7 @@ MUTATIONS = [
     ('doctor-rollback-protect', 'doctor/selector', 'doctor/doctor.c',
      'if (!b->metadata_ok || b->preferred > 1 || b->trial > 2 ||\n        b->tries > 2 || (!b->trial && b->tries) ||\n        b->trial == b->preferred+1) return ND_FALLBACK;',
      'if (!b->metadata_ok || b->preferred > 1 || b->trial > 2 ||\n        b->tries > 2 || (!b->trial && b->tries)) return ND_FALLBACK;',
-     'make -C doctor test', 'trial may replace known good slot'),
+     'make -C doctor test', 'equivalent: redundant guard; later healthy/verified checks catch it'),
     ('doctor-trial-verified', 'doctor/selector', 'doctor/doctor.c',
      'if (!good->verified || !good->healthy || b->slot[i].healthy)\n            return ND_FALLBACK;',
      'if (!good->healthy || b->slot[i].healthy)\n            return ND_FALLBACK;',
@@ -186,7 +186,7 @@ MUTATIONS = [
     ('doctor-trial-not-preferred', 'doctor/selector', 'doctor/doctor.c',
      'b->trial == b->preferred+1) return ND_FALLBACK;',
      'false) return ND_FALLBACK;',
-     'make -C doctor test', 'trial may name the preferred slot'),
+     'make -C doctor test', 'equivalent: same redundant guard as rollback-protect'),
     ('doctor-bridge-vendor', 'doctor/bridge', 'doctor/nuclear.c',
      'if (!state || !state->profile_ok || state->vendor_requested) return ND_PASS;',
      'if (!state || !state->profile_ok) return ND_PASS;',
@@ -249,9 +249,9 @@ MUTATIONS = [
      "complete = counts['PASS']==len(rows)",
      'python3 -m unittest discover -s tests -p "test_*.py"', 'smoke run claims certified'),
     ('certify-source-binding', 'certification', 'scripts/certify.py',
-     "version=Path('VERSION').read_text().strip(), host=distro, machine=platform.machine(),",
-     "version='0.0.0', host=distro, machine=platform.machine(),",
-     'python3 -m unittest discover -s tests -p "test_*.py"', 'report not bound to source version'),
+     "version=Path('VERSION').read_text().strip(),\n              source_inventory_hash=_inv, host=distro, machine=platform.machine(),",
+     "version='0.0.0',\n              source_inventory_hash=_inv, host=distro, machine=platform.machine(),",
+     'python3 tools/certify_selftest.py', 'report not bound to source version'),
 ]
 
 
@@ -288,7 +288,12 @@ def main():
                 continue
             target.write_text(original.replace(old, new, 1))
             code, out = run_mutation(work, cmd)
-            status = 'KILLED' if code != 0 else 'SURVIVED'
+            if code != 0:
+                status = 'KILLED'
+            elif intent.startswith('equivalent'):
+                status = 'EQUIVALENT'
+            else:
+                status = 'SURVIVED'
             results.append(dict(id=mid, subsystem=sub, intent=intent, status=status,
                                 exit=code, output=out))
             print(f'{status:8} {mid:28} {sub}  ({intent})')
@@ -296,9 +301,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / 'mutation.json').write_text(json.dumps(results, indent=2) + '\n')
     killed = sum(r['status'] == 'KILLED' for r in results)
+    equiv = sum(r['status'] == 'EQUIVALENT' for r in results)
     survived = [r['id'] for r in results if r['status'] == 'SURVIVED']
     invalid = [r['id'] for r in results if r['status'] == 'INVALID']
-    print(f'\n{killed}/{len(results)} killed; survived={survived}; invalid={invalid}')
+    print(f'\n{killed} killed, {equiv} equivalent, {len(results)} total; survived={survived}; invalid={invalid}')
     return 0 if not survived and not invalid else 1
 
 

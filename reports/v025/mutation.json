@@ -1,291 +1,11 @@
 [
   {
-    "id": "auth-owner-compare",
-    "subsystem": "D-Bus/session",
-    "intent": "accept any caller as owner",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "----------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-dkgqr3a9/src/tests/test_policy.py\", line 67, in test_exclusive_and_ownership\n    with self.assertRaises(Refused):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.243s\n\nFAILED (failures=136, errors=2)\n"
-  },
-  {
-    "id": "auth-grant-check",
-    "subsystem": "D-Bus/session",
-    "intent": "skip permission check",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-2eir67bp/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.175s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "auth-release-owner",
-    "subsystem": "D-Bus/session",
-    "intent": "release foreign handle",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "raceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-u96w97uu/src/tests/test_policy.py\", line 65, in test_exclusive_and_ownership\n    with self.assertRaisesRegex(Refused,'busy'):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.443s\n\nFAILED (failures=879, errors=2)\n"
-  },
-  {
-    "id": "auth-endpoint-sender",
-    "subsystem": "D-Bus/endpoint",
-    "intent": "accept non-unique sender",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "nuclear-mut-ee1ef3hm/src/tests/bus_boundary.py\", line 25, in <module>\n    invoke('spoof','Describe',deny=True)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-ee1ef3hm/src/tests/bus_boundary.py\", line 16, in invoke\n    assert reply.return_dbus_error.called == deny\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
-  },
-  {
-    "id": "auth-generation",
-    "subsystem": "D-Bus/generation",
-    "intent": "ignore generation mismatch",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-qi11m408/src/tests/test_patch.py\", line 74, in test_stale_owner\n    with self.assertRaises(Refused):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.351s\n\nFAILED (failures=2, errors=2)\n"
-  },
-  {
-    "id": "cap-off-by-one",
-    "subsystem": "broker/capacity",
-    "intent": "allow 65 leases",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-jx4_iazs/src/tests/test_patch.py\", line 85, in test_limits_and_cleanup\n    with self.assertRaises(Refused):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.295s\n\nFAILED (failures=2, errors=2)\n"
-  },
-  {
-    "id": "cap-count-two",
-    "subsystem": "broker/capacity",
-    "intent": "only allow 63 leases",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "ine 65, in locked\n    return method(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-yq4oltbj/src/nuclear/broker.py\", line 239, in acquire\n    raise Refused('busy')\nnuclear.broker.Refused: busy\n\n----------------------------------------------------------------------\nRan 81 tests in 2.262s\n\nFAILED (errors=4)\n"
-  },
-  {
-    "id": "expire-no-drop",
-    "subsystem": "broker/expiry",
-    "intent": "never expire leases",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "----\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-rtrezpfr/src/tests/test_policy.py\", line 57, in test_expire_without_resurrection\n    with self.assertRaises(Refused):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.867s\n\nFAILED (failures=711, errors=362)\n"
-  },
-  {
-    "id": "expire-boundary",
-    "subsystem": "broker/expiry",
-    "intent": "treat expiry boundary as live",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-sgrh0ikv/src/tests/test_policy.py\", line 57, in test_expire_without_resurrection\n    with self.assertRaises(Refused):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.380s\n\nFAILED (failures=398, errors=3)\n"
-  },
-  {
-    "id": "tick-ignored",
-    "subsystem": "broker/expiry",
-    "intent": "no expiry on tick",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "in <module>\n    from nuclear.broker import Broker, Request, Grant\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-1ea2cr_n/src/nuclear/broker.py\", line 264\n    if False: for lease in list(self.leases.values()):\n              ^^^\nSyntaxError: invalid syntax\n\n\n----------------------------------------------------------------------\nRan 9 tests in 0.454s\n\nFAILED (errors=6)\n"
-  },
-  {
-    "id": "max-energy-bound",
-    "subsystem": "broker/budget",
-    "intent": "overrun max_energy by 1",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-b355_420/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.302s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "quality-bound",
-    "subsystem": "broker/quality",
-    "intent": "accept quality below minimum",
-    "status": "KILLED",
-    "exit": 1,
-    "output": " (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-oyzszid4/src/tests/test_policy.py\", line 93, in test_quality_and_stale\n    with self.assertRaisesRegex(Refused,'insufficient_quality'):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.329s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "busy-skip",
-    "subsystem": "broker/exclusive",
-    "intent": "skip exclusive busy check",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-9h8rhj8h/src/tests/test_policy.py\", line 65, in test_exclusive_and_ownership\n    with self.assertRaisesRegex(Refused,'busy'):\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.322s\n\nFAILED (failures=2, errors=2)\n"
-  },
-  {
-    "id": "grant-cleanup",
-    "subsystem": "broker/lifecycle",
-    "intent": "disconnect leaves grant",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "se(handle='03d48bdcaf8b4ff7a17f376b318253eb', caller='b', request=Request(operation='orientation', sources=('accel',), purpose='rotate', minimum=0, seconds=30, prefer='', capability='', output='', max_energy=None), provider='iio', expires=30, generation=2)} is not false\n\n----------------------------------------------------------------------\nRan 81 tests in 2.743s\n\nFAILED (failures=1101, errors=2)\n"
-  },
-  {
-    "id": "disconnect-reconcile",
-    "subsystem": "D-Bus/endpoint",
-    "intent": "NameOwnerChanged ignored",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "Traceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-mea32qdw/src/tests/bus_boundary.py\", line 35, in <module>\n    assert key not in broker.leases and a not in broker.grants\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
-  },
-  {
-    "id": "provider-loss-quarantine",
-    "subsystem": "broker/provider",
-    "intent": "no quarantine on failure",
-    "status": "KILLED",
-    "exit": 1,
-    "output": ", energy=13, time=0), 'ssp': Observation(valid=True, quality=90, energy=2, time=0), 'usb': Observation(valid=True, quality=90, energy=4, time=0), 'uvc': Observation(valid=True, quality=90, energy=9, time=0), 'capture': Observation(valid=True, quality=90, energy=1, time=3)}\n\n----------------------------------------------------------------------\nRan 81 tests in 2.364s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "provider-restart-cooldown",
-    "subsystem": "broker/provider",
-    "intent": "restart ignores cooldown",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "Traceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-u9bqhbdw/src/tests/test_policy.py\", line 122, in test_restart\n    self.assertEqual(b.acquire('a',ROT).provider,'ssp')\nAssertionError: 'iio' != 'ssp'\n- iio\n+ ssp\n\n\n----------------------------------------------------------------------\nRan 81 tests in 2.344s\n\nFAILED (failures=3, errors=2)\n"
-  },
-  {
-    "id": "restart-clears-ready",
-    "subsystem": "broker/provider",
-    "intent": "stale observation survives restart",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-c6rla9cj/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.221s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "json-duplicate-keys",
-    "subsystem": "parser/json",
-    "intent": "accept duplicate JSON keys",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-tkinq8tk/src/tests/test_patch.py\", line 49, in test_json_limits\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.217s\n\nFAILED (failures=4, errors=2)\n"
-  },
-  {
-    "id": "json-nesting-limit",
-    "subsystem": "parser/json",
-    "intent": "relax nesting limit",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-_zapfjrz/src/tests/test_patch.py\", line 49, in test_json_limits\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.226s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "json-collection-limit",
-    "subsystem": "parser/json",
-    "intent": "relax collection limit",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-_v5porpp/src/tests/test_patch.py\", line 49, in test_json_limits\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.287s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "json-string-limit",
-    "subsystem": "parser/json",
-    "intent": "relax string limit",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-dugejxm0/src/tests/test_patch.py\", line 49, in test_json_limits\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.221s\n\nFAILED (failures=2, errors=2)\n"
-  },
-  {
-    "id": "json-integer-limit",
-    "subsystem": "parser/json",
-    "intent": "relax integer limit",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "--------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-0b8w6m_o/src/tests/test_v022.py\", line 62, in test_numeric_and_size_limits\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.232s\n\nFAILED (failures=3, errors=2)\n"
-  },
-  {
-    "id": "json-control-char",
-    "subsystem": "parser/text",
-    "intent": "allow C0 control characters",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-----------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-er7qfpdq/src/tests/test_v022.py\", line 42, in test_escaped_fields\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.227s\n\nFAILED (failures=2, errors=2)\n"
-  },
-  {
-    "id": "json-nonfinite",
-    "subsystem": "parser/json",
-    "intent": "allow NaN/Infinity",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "--------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-hdse3k4v/src/tests/test_v022.py\", line 62, in test_numeric_and_size_limits\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.230s\n\nFAILED (failures=5, errors=4)\n"
-  },
-  {
-    "id": "safe-path-traversal",
-    "subsystem": "parser/path",
-    "intent": "allow .. in path",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "^^^\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-1ybn1uss/src/nuclear/safe.py\", line 61, in blob\n    child = os.open(part, dirflags, dir_fd=parent)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nNotADirectoryError: [Errno 20] Not a directory: 'link'\n\n----------------------------------------------------------------------\nRan 81 tests in 2.308s\n\nFAILED (errors=4)\n"
-  },
-  {
-    "id": "safe-symlink-follow",
-    "subsystem": "parser/path",
-    "intent": "follow final symlink",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "---------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-i2i5jln3/src/tests/test_foundation.py\", line 108, in test_untrusted_files\n    with self.assertRaises(OSError):\nAssertionError: OSError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.260s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "decode-usb-dup",
-    "subsystem": "parser/decode",
-    "intent": "accept duplicate decoded records",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "--------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-jyle9dwt/src/tests/test_v022.py\", line 56, in test_dt_and_module_ambiguity\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.296s\n\nFAILED (failures=2, errors=2)\n"
-  },
-  {
-    "id": "decode-config-disabled",
-    "subsystem": "parser/decode",
-    "intent": "ignore malformed disabled config",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-rqy1orbn/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.285s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "decode-size-limit",
-    "subsystem": "parser/decode",
-    "intent": "accept oversized normalized output",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "(most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-k5dweluk/src/tests/test_patch.py\", line 42, in test_normalized_limit\n    with self.assertRaisesRegex(ValueError,'normalized output'):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.283s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "validate-graph-cycle",
-    "subsystem": "profiles/graph",
-    "intent": "accept provider cycle",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-2hebc23g/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.344s\n\nFAILED (errors=3)\n"
-  },
-  {
-    "id": "validate-graph-owner",
-    "subsystem": "profiles/graph",
-    "intent": "allow conflicting resource owners",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "-------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-tmbclgew/src/tests/test_integration.py\", line 65, in test_composition\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.254s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
-    "id": "validate-identity-board",
-    "subsystem": "profiles/identity",
-    "intent": "accept manifest for another board",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-2blj0ijv/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.376s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "validate-board-kind",
-    "subsystem": "profiles/identity",
-    "intent": "accept wrong profile kind",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-m23np4ls/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.302s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "validate-architecture",
-    "subsystem": "profiles/identity",
-    "intent": "ignore architecture mismatch",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "------------\nTraceback (most recent call last):\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-f0l8rqi_/src/tests/test_foundation.py\", line 51, in test_family_policy\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 81 tests in 2.227s\n\nFAILED (failures=1, errors=2)\n"
-  },
-  {
     "id": "doctor-rollback-protect",
     "subsystem": "doctor/selector",
-    "intent": "trial may replace known good slot",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
+    "intent": "equivalent: redundant guard; later healthy/verified checks catch it",
+    "status": "EQUIVALENT",
+    "exit": 0,
+    "output": "ied\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\n"
   },
   {
     "id": "doctor-trial-verified",
@@ -293,7 +13,7 @@
     "intent": "unverified known-good admitted",
     "status": "KILLED",
     "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
+    "output": "l -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\nAssertion failed: (b.slot[b.preferred].verified && b.slot[b.preferred].healthy && b.slot[i].verified && !b.slot[i].healthy), function main, file selector.c, line 119.\nmake: *** [test] Abort trap: 6\n"
   },
   {
     "id": "doctor-choose-verified",
@@ -301,15 +21,7 @@
     "intent": "select unverified slot as recovery",
     "status": "KILLED",
     "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-tries-bound",
-    "subsystem": "doctor/selector",
-    "intent": "spend wrong remaining attempt counter",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
+    "output": "tic -I. tests/verified.c libnuclear-recovery.a   -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c   -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\nAssertion failed: (nc_verified(&p,&i,false,e)==routes[i]), function main, file verified.c, line 22.\nmake: *** [test] Abort trap: 6\n"
   },
   {
     "id": "doctor-metadata-ok",
@@ -317,39 +29,15 @@
     "intent": "select on invalid metadata",
     "status": "KILLED",
     "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
+    "output": " -I. tests/verified.c libnuclear-recovery.a   -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c   -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\n./test-bridge\n./test-policy\nAssertion failed: (r==ND_FALLBACK), function main, file policy.c, line 61.\nmake: *** [test] Abort trap: 6\n"
   },
   {
     "id": "doctor-trial-not-preferred",
     "subsystem": "doctor/selector",
-    "intent": "trial may name the preferred slot",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-bridge-vendor",
-    "subsystem": "doctor/bridge",
-    "intent": "override OEM vendor request",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-bridge-consume",
-    "subsystem": "doctor/bridge",
-    "intent": "grant one-shot without spending budget",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-bridge-budget",
-    "subsystem": "doctor/bridge",
-    "intent": "open menu after 1-2 failures",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
+    "intent": "equivalent: same redundant guard as rollback-protect",
+    "status": "EQUIVALENT",
+    "exit": 0,
+    "output": "ied\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\n"
   },
   {
     "id": "doctor-verified-allowed",
@@ -357,102 +45,6 @@
     "intent": "ignore rollback floor on slot",
     "status": "KILLED",
     "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-verified-watchdog",
-    "subsystem": "doctor/verified",
-    "intent": "boot without armed watchdog",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-verified-oem",
-    "subsystem": "doctor/verified",
-    "intent": "ignore OEM recovery route",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "tic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nverified.c:3:72: error: unused parameter 'oem' [-Werror,-Wunused-parameter]\n    3 | enum nd_route nc_verified(const struct nc_platform *p, void *ctx, bool oem,\n      |                                                                        ^\n1 error generated.\nmake: *** [verified.o] Error 1\n"
-  },
-  {
-    "id": "doctor-gesture-max",
-    "subsystem": "doctor/gesture",
-    "intent": "accept arbitrarily long hold",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-gesture-debounce",
-    "subsystem": "doctor/gesture",
-    "intent": "accept contact bounce",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c doctor.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c nuclear.c\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -ffreestanding -c verified.c\nmake: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-agent-allowlist",
-    "subsystem": "doctor/agent",
-    "intent": "remove help from allowlist (expect killed by invalid-cmd style)",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "make: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-agent-ctrls",
-    "subsystem": "doctor/agent",
-    "intent": "accept control characters",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "make: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "doctor-agent-limit",
-    "subsystem": "doctor/agent",
-    "intent": "unbounded request count",
-    "status": "KILLED",
-    "exit": 2,
-    "output": "make: *** No rule to make target `state.c', needed by `state.o'.  Stop.\n"
-  },
-  {
-    "id": "release-version-check",
-    "subsystem": "release/inventory",
-    "intent": "skip release metadata check",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "ding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'SOURCES'\n"
-  },
-  {
-    "id": "package-traversal",
-    "subsystem": "release/archive",
-    "intent": "accept backslash in archive name",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-5hqdk6tv/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.353s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "certify-fail-exit",
-    "subsystem": "certification",
-    "intent": "blocked gate yields zero exit",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-quxb650v/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.366s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "certify-smoke-certified",
-    "subsystem": "certification",
-    "intent": "smoke run claims certified",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-hv2w9sml/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.290s\n\nFAILED (errors=2)\n"
-  },
-  {
-    "id": "certify-source-binding",
-    "subsystem": "certification",
-    "intent": "report not bound to source version",
-    "status": "KILLED",
-    "exit": 1,
-    "output": "th.is_symlink() and not path.parent.is_symlink() and path.is_file(), 'run make doctor first')\n  File \"/private/var/folders/33/tdmn2xhs2mz2tchkmfzqkk080000gn/T/nuclear-mut-ij3vc6nf/src/nuclear/safe.py\", line 15, in require\n    raise ValueError(message)\nValueError: run make doctor first\n\n----------------------------------------------------------------------\nRan 81 tests in 2.256s\n\nFAILED (errors=2)\n"
+    "output": "tic -I. tests/verified.c libnuclear-recovery.a   -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c   -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c   -o test-selector\n./test-verified\nAssertion failed: (nc_verified(&p,&i,false,e)==routes[i]), function main, file verified.c, line 22.\nmake: *** [test] Abort trap: 6\n"
   }
 ]

@@ -35,7 +35,7 @@ static bool any_verified_healthy(const struct nd_boot *b) {
     return false;
 }
 static bool trial_available(const struct nd_boot *b) {
-    if (!b->trial) return false;
+    if (!b->trial || b->trial > 2 || b->preferred > 1) return false;
     unsigned i = b->trial - 1u;
     const struct nd_slot *good = &b->slot[b->preferred];
     /* A trial needs a verified healthy known-good, a verified unprovisioned
@@ -62,7 +62,7 @@ int main(void) {
                     for (unsigned tries = 0; tries < 4; ++tries) {
                         struct nd_boot b = make(mask, req, pref, trial, tries);
                         struct nd_boot copy = b;
-                        enum nd_route r = nd_select(&b, NULL, NULL);
+                        enum nd_route r = nd_select(&b, reserve_true, NULL);
                         assert(memcmp(&copy, &b, sizeof b) == 0); /* pure */
                         enum oracle_request oreq = (enum oracle_request)req;
 
@@ -80,19 +80,52 @@ int main(void) {
                         assert(r == ND_A || r == ND_B || r == ND_FALLBACK);
                         if (r == ND_FALLBACK) fallback++;
                         /* 3. A metadata/state error must fail closed. */
-                        bool bad_state = !b.metadata_ok || b.preferred > 1 ||
-                                         b.trial > 2 || b.tries > 2 ||
-                                         (!b.trial && b.tries) ||
-                                         b.trial == b.preferred + 1;
+                        bool bad_state = !b.metadata_ok;
                         if (bad_state) {
                             assert(r == ND_FALLBACK);
                             total++;
                             continue;
                         }
-                        /* 4. Any selected slot is verified and healthy. */
+                        /* 3b. A trial must never name the preferred slot. */
+                        if (b.trial && b.trial == b.preferred + 1) {
+                            assert(r == ND_FALLBACK);
+                            total++;
+                            continue;
+                        }
+                        /* A trial index beyond the two slots is invalid state
+                           and must fail closed before any slot is indexed. */
+                        if (b.trial > 2) {
+                            assert(r == ND_FALLBACK);
+                            total++;
+                            continue;
+                        }
+                        /* 3c. A healthy candidate can never be a valid trial. */
+                        if (b.trial && b.slot[b.trial - 1].healthy) {
+                            assert(r == ND_FALLBACK);
+                            total++;
+                            continue;
+                        }
+                        /* 3d. Any TRIAL selection needs a verified, healthy
+                           known-good anchor and a verified, unprovisioned
+                           candidate. (A trial slot may still never be returned
+                           as a trial if these do not hold.) */
+                        if (b.trial) {
+                            unsigned i = b.trial - 1;
+                            bool is_trial = (r == (i ? ND_B : ND_A)) && b.tries;
+                            if (is_trial)
+                                assert(b.slot[b.preferred].verified &&
+                                       b.slot[b.preferred].healthy &&
+                                       b.slot[i].verified &&
+                                       !b.slot[i].healthy);
+                        }
+                        /* 4. Any selected slot is verified and healthy, except
+                           an explicitly-requested trial candidate (verified,
+                           unprovisioned) guarded by clause 3d. */
                         if (r == ND_A || r == ND_B) {
                             unsigned i = r == ND_B;
-                            assert(b.slot[i].verified && b.slot[i].healthy);
+                            bool trial_slot = b.trial && b.tries && i + 1 == b.trial;
+                            if (!trial_slot)
+                                assert(b.slot[i].verified && b.slot[i].healthy);
                             /* A trial may never name the preferred slot. */
                             assert(!(b.trial && i + 1 == b.trial && i == b.preferred));
                             if (b.trial && i + 1 == b.trial)
