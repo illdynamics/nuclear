@@ -1,0 +1,375 @@
+{
+  "commit": "4c2a0be695207496c66b1f4d30e5548512be5df5",
+  "dirty": false,
+  "version": "0.2.7",
+  "source_inventory_hash": "3f97810a2333b3ec2dbc2c0f50bb857564b7a97fc92f704ee66423b610b7a5b3",
+  "run_id": "local-bamalizer-1798581714",
+  "host": "Fedora Linux 43 (Cloud Edition)",
+  "machine": "aarch64",
+  "compiler": "$ env cc --version\ncc (GCC) 15.3.1 20260722 (Red Hat 15.3.1-1)\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "bus_python": "/usr/bin/python3",
+  "mode": "extended",
+  "extra": 50,
+  "workers": 8,
+  "archive_sha256": "b66a713e6bde141d9fe9a04d65495d152d7ac9a4cc721cbe0687f3feff02c02b",
+  "mutation_sha256": "07eae8dd6f066407b66e90271c34c7a4ce29dc2433dd790c78eaa0a252dc55c8",
+  "certified": true,
+  "totals": {
+    "PASS": 35,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "seconds": 1531.774,
+  "gates": [
+    {
+      "gate": "toolchain",
+      "command": "env cc --version",
+      "status": "PASS",
+      "exit": 0,
+      "log": "toolchain.log",
+      "sha256": "f239bc74c9521b8155cee85d8869ab2664133456d9499db705ba89fd0e5b1c89",
+      "seconds": 0.004,
+      "detail": "$ env cc --version\ncc (GCC) 15.3.1 20260722 (Red Hat 15.3.1-1)\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    {
+      "gate": "native",
+      "command": "make test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "native.log",
+      "sha256": "3d60cfe6fa012b5d0745dcdc7cd991cc1477f2f391749e713b8c17fbdbcd3a3d",
+      "seconds": 3.025,
+      "detail": "wnership.test_ownership_isolation_under_load) ... ok\ntest_model_10k (test_v025.ResourceModel.test_model_10k) ... ok\ntest_config_preserves_malformed_record_errors (test_v026.Boundaries.test_config_preserves_malformed_record_errors) ... ok\ntest_decode_invalid_utf8_reports_value_error (test_v026.Boundaries.test_decode_invalid_utf8_reports_value_error) ... ok\ntest_delayed_drop_survives_history_wrap (test_v026.Boundaries.test_delayed_drop_survives_history_wrap) ... ok\ntest_identity_before_composition (test_v026.Boundaries.test_identity_before_composition) ... ok\ntest_operation_permission_independent_of_provider (test_v026.Boundaries.test_operation_permission_independent_of_provider) ... ok\ntest_restart_requires_new_observation (test_v026.Boundaries.test_restart_requires_new_observation) ... ok\n\n----------------------------------------------------------------------\nRan 107 tests in 2.095s\n\nOK\n"
+    },
+    {
+      "gate": "selector",
+      "command": "make -C doctor test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "selector.log",
+      "sha256": "fdcb9090f069b372f0f12b43e464ac21009e59f2282031367e81e846638ff04b",
+      "seconds": 0.116,
+      "detail": "$ make -C doctor test\nmake: Entering directory '/home/wicked.guest/cert-repo/doctor'\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\nmake: Leaving directory '/home/wicked.guest/cert-repo/doctor'\n"
+    },
+    {
+      "gate": "cli",
+      "command": "make cli-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "cli.log",
+      "sha256": "249b24cb0fe2bd93bbcc4d1dc2f245dd1157b352d7b94a384070a48886a47862",
+      "seconds": 3.116,
+      "detail": " exit 0\ndecode lab/alpha sysfs examples/raw/sysfs.json exit 0\nport lab/alpha --inventory /home/wicked.guest/cert-repo/tmps5q1reve/test.json exit 0\ndecode lab/alpha config examples/raw/kernel.config exit 0\nport lab/alpha --inventory /home/wicked.guest/cert-repo/tmps5q1reve/test.json exit 0\ndecode lab/alpha modules examples/raw/module.txt exit 0\nport lab/alpha --inventory /home/wicked.guest/cert-repo/tmps5q1reve/test.json exit 0\ndecode lab/alpha manifest devices/lab/alpha.json exit 0\nport lab/alpha --inventory /home/wicked.guest/cert-repo/tmps5q1reve/test.json exit 0\nresolve lab/alpha exit 0\ngate lab/alpha --evidence /home/wicked.guest/cert-repo/tmps5q1reve/test.json exit 4\nmigrate /home/wicked.guest/cert-repo/tmps5q1reve/test.json exit 0\nport lab/intake --inventory examples/ports/intake.json exit 0\ngate lab/intake --level phone exit 4\ndiff lab/alpha lab/intake exit 0\n51 CLI checks passed\n"
+    },
+    {
+      "gate": "demo",
+      "command": "make demo",
+      "status": "PASS",
+      "exit": 0,
+      "log": "demo.log",
+      "sha256": "4b8e7c983872bbf441b898beae64d6b1d69f02fc1eaed2f5daf815b70a36574c",
+      "seconds": 0.171,
+      "detail": "$ make demo\nmake -C doctor all\nmake[1]: Entering directory '/home/wicked.guest/cert-repo/doctor'\nmake[1]: Nothing to be done for 'all'.\nmake[1]: Leaving directory '/home/wicked.guest/cert-repo/doctor'\npython3 -m nuclear demo\n{\n  \"board\": \"lab/alpha\",\n  \"first\": \"gnss\",\n  \"mode\": \"selective\",\n  \"next_request\": \"network\",\n  \"poses\": [\n    \"top\",\n    \"bottom\",\n    \"right\",\n    \"left\",\n    \"front\",\n    \"back\"\n  ],\n  \"revoked\": true,\n  \"shared_hub\": \"accel\",\n  \"simulated\": true\n}\npython3 -m nuclear doctor report\n{\n  \"context\": \"host diagnostics via simulated menu\",\n  \"nuclear\": \"0.2.7\",\n  \"protocol\": \"DOCTOR/0.2 READ_ONLY\",\n  \"responses\": [\n    \"version=0.2 mode=read-only trust=unknown\",\n    \"udc_entries=unknown\",\n    \"battery_pct=unknown\",\n    \"block_entries=6\"\n  ],\n  \"usb_data_link\": \"unknown\"\n}\n"
+    },
+    {
+      "gate": "review",
+      "command": "sh tools/review-test.sh",
+      "status": "PASS",
+      "exit": 0,
+      "log": "review.log",
+      "sha256": "1478d48183b9ea9c513e7dcf05ba15ba980af8f62800d698622438f54aa8214d",
+      "seconds": 0.218,
+      "detail": "$ sh tools/review-test.sh\nVerified OK\nLocal review snapshot matched. Deployment remains blocked.\nWrong board refused.\n"
+    },
+    {
+      "gate": "analysis",
+      "command": "make analyze",
+      "status": "PASS",
+      "exit": 0,
+      "log": "analysis.log",
+      "sha256": "7e7efde4d2fc3715c7adcb8c7e772e7fbf647ddf0c480aa81d1e56ba1a6bcaf1",
+      "seconds": 0.423,
+      "detail": "                                                     \u2502\n  \u2018main\u2019: events 6-7\n      |                                                                     \u2502\n      |\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n   16 |\u2502    for (int i=0;i<3;i++) if (dup2(fd,i)<0) for (;;) pause();\n      |\u2502                              ^~~~~~~~~~\n      |\u2502                              |\n      |\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500>(6) ...to here\n      |                               (7) opened here\n  \u2018main\u2019: event 8\n   16 |     for (int i=0;i<3;i++) if (dup2(fd,i)<0) for (;;) pause();\n      |                              ^\n      |                              |\n      |                              (8) \u26a0\ufe0f  \u2018dup2(fd,  i)\u2019 leaks here; was opened at (7)\npython3 -c 'import pathlib; [compile(p.read_bytes(), str(p), \"exec\") for d in (\"nuclear\",\"tools\",\"tests\") for p in pathlib.Path(d).glob(\"*.py\")]'\n"
+    },
+    {
+      "gate": "host-ramdisk",
+      "command": "make lab",
+      "status": "PASS",
+      "exit": 0,
+      "log": "host-ramdisk.log",
+      "sha256": "793fd070b5c911003657063cc34273e24c0ee3c6572d6b17bf0fe06ca4ce2863",
+      "seconds": 0.583,
+      "detail": "$ make lab\nmake -C doctor lab\nmake[1]: Entering directory '/home/wicked.guest/cert-repo/doctor'\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie lab-init.c -o lab-init\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -static -no-pie agent.c -o doctor-agent\npython3 ramdisk.py\nmake[1]: Leaving directory '/home/wicked.guest/cert-repo/doctor'\n"
+    },
+    {
+      "gate": "host-inspection",
+      "command": "python3 tests/ramdisk.py",
+      "status": "PASS",
+      "exit": 0,
+      "log": "host-inspection.log",
+      "sha256": "e2c8718162c55fb6a4db072fa2f55cfe7944fd5941b6610c9d386d00378825dd",
+      "seconds": 0.067,
+      "detail": "$ python3 tests/ramdisk.py\nLab archive verified\n"
+    },
+    {
+      "gate": "inputs",
+      "command": "env PYTHONPATH=tests:. python3 -m unittest -v test_diamond.Inputs",
+      "status": "PASS",
+      "exit": 0,
+      "log": "inputs.log",
+      "sha256": "7bfca4fa411526a805152f09a553378601977f96048071a4c9a78a05fdc40e22",
+      "seconds": 0.12,
+      "detail": "$ env PYTHONPATH=tests:. python3 -m unittest -v test_diamond.Inputs\ntest_bad_json (test_diamond.Inputs.test_bad_json) ... ok\ntest_manifest (test_diamond.Inputs.test_manifest) ... ok\ntest_roundtrip_mutations (test_diamond.Inputs.test_roundtrip_mutations) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "gate": "invariants",
+      "command": "env PYTHONPATH=tests:. python3 -m unittest -v test_diamond.Invariants",
+      "status": "PASS",
+      "exit": 0,
+      "log": "invariants.log",
+      "sha256": "c69b48e7b05582d20fd0e6850608c30942d3ddce4673f4735292a093a4b0966b",
+      "seconds": 0.219,
+      "detail": "$ env PYTHONPATH=tests:. python3 -m unittest -v test_diamond.Invariants\ntest_invalid_observation (test_diamond.Invariants.test_invalid_observation) ... ok\ntest_model (test_diamond.Invariants.test_model) ... ok\ntest_provider_lifecycle (test_diamond.Invariants.test_provider_lifecycle) ... ok\ntest_saturated_expiry_race (test_diamond.Invariants.test_saturated_expiry_race) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.154s\n\nOK\n"
+    },
+    {
+      "gate": "harness",
+      "command": "python3 -m unittest discover -s tests -p test_harness.py",
+      "status": "PASS",
+      "exit": 0,
+      "log": "harness.log",
+      "sha256": "26ffe247f29b76646c32952e8876b37f58d473f76caab24bdee7d7c958b9e184",
+      "seconds": 0.484,
+      "detail": "$ python3 -m unittest discover -s tests -p test_harness.py\n....\n----------------------------------------------------------------------\nRan 4 tests in 0.440s\n\nOK\n"
+    },
+    {
+      "gate": "parser-fuzz",
+      "command": "python3 tools/fuzz.py 10000",
+      "status": "PASS",
+      "exit": 0,
+      "log": "parser-fuzz.log",
+      "sha256": "cbe3ac98b4775d89df7a6a6a312aa69a6c6b438d9aa7000c9d82e8d940fb10e5",
+      "seconds": 0.433,
+      "detail": "$ python3 tools/fuzz.py 10000\nfuzz: 10000 parser mutations survived bounds (accepted=12, rejected=9988, seed=250025)\n"
+    },
+    {
+      "gate": "mutation",
+      "command": "python3 tools/mutate.py",
+      "status": "PASS",
+      "exit": 0,
+      "log": "mutation.log",
+      "sha256": "7b3e527b9d4000d8f5c7a825df9ad5d448321c6caf9ec6d52fe1c04ccdbfd1c1",
+      "seconds": 93.05,
+      "detail": "ate-identity-board\nKILLED validate-board-kind\nKILLED validate-architecture\nEQUIVALENT doctor-rollback-protect\nKILLED doctor-trial-verified\nKILLED doctor-choose-verified\nKILLED doctor-tries-bound\nKILLED doctor-metadata-ok\nEQUIVALENT doctor-trial-not-preferred\nKILLED doctor-bridge-vendor\nKILLED doctor-bridge-consume\nKILLED doctor-bridge-budget\nKILLED doctor-verified-allowed\nKILLED doctor-verified-watchdog\nKILLED doctor-verified-oem\nKILLED doctor-gesture-max\nKILLED doctor-gesture-debounce\nKILLED doctor-agent-allowlist\nKILLED doctor-agent-ctrls\nKILLED doctor-agent-limit\nKILLED release-version-check\nKILLED package-traversal\nKILLED certify-fail-exit\nKILLED certify-smoke-certified\nKILLED certify-source-binding\nKILLED recursive-certifier\nKILLED missing-file\nKILLED doctor-wire\nKILLED doctor-wrap\nKILLED doctor-conflict\nKILLED doctor-promotion\nKILLED doctor-restarts\n{'KILLED': 62, 'EQUIVALENT': 2}\n"
+    },
+    {
+      "gate": "certify-selftest",
+      "command": "python3 tools/certify_selftest.py",
+      "status": "PASS",
+      "exit": 0,
+      "log": "certify-selftest.log",
+      "sha256": "142a41232b90ec4b38919df36403518e2a171e4ab24cd6df7116ffddbe32037e",
+      "seconds": 0.176,
+      "detail": "$ python3 tools/certify_selftest.py\n...................\n----------------------------------------------------------------------\nRan 19 tests in 0.080s\n\nOK\n"
+    },
+    {
+      "gate": "local",
+      "command": "make bus-local",
+      "status": "PASS",
+      "exit": 0,
+      "log": "local.log",
+      "sha256": "40bf398507890d5b456a2c188edb85baf412098bf06d40ec185f14c8759bfaa9",
+      "seconds": 0.273,
+      "detail": "$ make bus-local\nPYTHONPATH=. /usr/bin/python3 tests/bus_local.py\nGio in-process dispatch passed\nPYTHONPATH=. /usr/bin/python3 tests/bus_boundary.py\nGio boundary checks passed, no transport claim\nFixed-clock saturation, disconnect and timer expiry passed\n"
+    },
+    {
+      "gate": "live-1",
+      "command": "env BUS_RUNS=1 make bus-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "live-1.log",
+      "sha256": "2063d35e39c2c2f0c50a11d2cb51a5c79214824acb376892588ba9fd1b94c391",
+      "seconds": 6.265,
+      "detail": "ython3\" BUS_RUNS=\"1\" sh tools/bus-test.sh\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n1/1 passed and cleaned up\n{\"requested\": 1, \"attempted\": 1, \"passed\": 1, \"failed\": 0, \"consecutive\": 1, \"failure\": null, \"cleaned_sessions\": 1, \"reaped_groups\": 1, \"workers\": 8, \"seconds\": 5.902781672999481}\n"
+    },
+    {
+      "gate": "live-10",
+      "command": "env BUS_RUNS=10 make bus-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "live-10.log",
+      "sha256": "25542356c063bdec09bae1a3fb6c4da48b0a605d836cfc5c12a0b9989def3654",
+      "seconds": 13.149,
+      "detail": "cationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n10/10 passed and cleaned up\n{\"requested\": 10, \"attempted\": 10, \"passed\": 10, \"failed\": 0, \"consecutive\": 10, \"failure\": null, \"cleaned_sessions\": 10, \"reaped_groups\": 10, \"workers\": 8, \"seconds\": 12.75490095799978}\n"
+    },
+    {
+      "gate": "live-50",
+      "command": "env BUS_RUNS=50 make bus-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "live-50.log",
+      "sha256": "7e76db167149b9eab845cbd751204a45b9060b1ac1a5d2b33d18d11edaf9fb9f",
+      "seconds": 44.857,
+      "detail": "ationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n50/50 passed and cleaned up\n{\"requested\": 50, \"attempted\": 50, \"passed\": 50, \"failed\": 0, \"consecutive\": 50, \"failure\": null, \"cleaned_sessions\": 50, \"reaped_groups\": 50, \"workers\": 8, \"seconds\": 44.491229515999294}\n"
+    },
+    {
+      "gate": "live-100",
+      "command": "env BUS_RUNS=100 make bus-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "live-100.log",
+      "sha256": "e33836613cbd73008fee6375cc2adc99ca5d771d3a4346d7a080f2dad004d043",
+      "seconds": 83.764,
+      "detail": " DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n100/100 passed and cleaned up\n{\"requested\": 100, \"attempted\": 100, \"passed\": 100, \"failed\": 0, \"consecutive\": 100, \"failure\": null, \"cleaned_sessions\": 100, \"reaped_groups\": 100, \"workers\": 8, \"seconds\": 83.38686284399955}\n"
+    },
+    {
+      "gate": "live-500",
+      "command": "env BUS_RUNS=500 make bus-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "live-500.log",
+      "sha256": "2d3c42131f9950a329357ca38e9e5d2b16aba7fee50f5b800366a6cd6c2d305d",
+      "seconds": 410.696,
+      "detail": "DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n500/500 passed and cleaned up\n{\"requested\": 500, \"attempted\": 500, \"passed\": 500, \"failed\": 0, \"consecutive\": 500, \"failure\": null, \"cleaned_sessions\": 500, \"reaped_groups\": 500, \"workers\": 8, \"seconds\": 410.29451875999985}\n"
+    },
+    {
+      "gate": "live-1000",
+      "command": "env BUS_EXTENDED=1 BUS_RUNS=1000 make bus-test",
+      "status": "PASS",
+      "exit": 0,
+      "log": "live-1000.log",
+      "sha256": "2eaa23c56d9bbf093e46a0017716e87b089cb704769259bc941f59de87cb8d3b",
+      "seconds": 812.664,
+      "detail": " concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\nPrivate Gio trial passed including restart, disconnect, concurrency and unicast expiry\n1000/1000 passed and cleaned up\n{\"requested\": 1000, \"attempted\": 1000, \"passed\": 1000, \"failed\": 0, \"consecutive\": 1000, \"failure\": null, \"cleaned_sessions\": 1000, \"reaped_groups\": 1000, \"workers\": 8, \"seconds\": 812.2656762370007}\n"
+    },
+    {
+      "gate": "clients",
+      "command": "make bus-clients",
+      "status": "PASS",
+      "exit": 0,
+      "log": "clients.log",
+      "sha256": "e37cc669ebc13058441f8b996978a4fda23cca4cfc9875b567e4556b27b9c79a",
+      "seconds": 11.464,
+      "detail": "$ make bus-clients\nPYTHONPATH=. /usr/bin/python3 tests/bus_clients.py\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n2 concurrent independent clients: distinct ownership OK\n4 concurrent independent clients: distinct ownership OK\n8 concurrent independent clients: distinct ownership OK\n16 concurrent independent clients: distinct ownership OK\n32 concurrent independent clients: distinct ownership OK\n64 concurrent independent clients: distinct ownership OK\n64-peer mixed expiry and capacity recovery passed\ncapacity exhaustion/recovery and disconnect cleanup OK\nservice health after stress OK\nconcurrent-client isolation passed\n"
+    },
+    {
+      "gate": "faults",
+      "command": "make bus-faults",
+      "status": "PASS",
+      "exit": 0,
+      "log": "faults.log",
+      "sha256": "8e82fb0267958554b5109f1286a2b71ffb6bc629872d92f86a103d784beb5bca",
+      "seconds": 1.075,
+      "detail": "$ make bus-faults\nPYTHONPATH=. /usr/bin/python3 tests/bus_faults.py faults\ndbus[93411]: Failed to start message bus: Element <invalid> not allowed inside <busconfig> in configuration file\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n"
+    },
+    {
+      "gate": "policy",
+      "command": "make bus-policy",
+      "status": "PASS",
+      "exit": 0,
+      "log": "policy.log",
+      "sha256": "c0e2acbf72087fa6e8407aead4942010b8d44675a248b2358cd6d45fb825c2bb",
+      "seconds": 0.378,
+      "detail": "sender=\":1.2\" (uid=501 pid=93460 comm=\"/usr/bin/python3 tests/bus_faults.py policy\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\") interface=\"org.nuxel.Hardware1\" member=\"Observe\" error name=\"(unset)\" requested_reply=\"0\" destination=\"org.nuxel.Hardware1\" (uid=501 pid=93474 comm=\"/usr/bin/python3 -m nuclear.bus\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[93473]: [session uid=501 pid=93473 pidfd=4] Rejected send message, 2 matched rules; type=\"method_call\", sender=\":1.2\" (uid=501 pid=93460 comm=\"/usr/bin/python3 tests/bus_faults.py policy\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\") interface=\"org.nuxel.Hardware1\" member=\"Restart\" error name=\"(unset)\" requested_reply=\"0\" destination=\"org.nuxel.Hardware1\" (uid=501 pid=93474 comm=\"/usr/bin/python3 -m nuclear.bus\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n"
+    },
+    {
+      "gate": "clients-extended",
+      "command": "env BUS_EXTENDED=1 make bus-clients",
+      "status": "PASS",
+      "exit": 0,
+      "log": "clients-extended.log",
+      "sha256": "4b5274516e101b3b8f012a5f13fed111cfe91c2a78af9bf1f8e202a89b8a6e37",
+      "seconds": 21.956,
+      "detail": "-clients\nPYTHONPATH=. /usr/bin/python3 tests/bus_clients.py\n/home/wicked.guest/cert-repo/nuclear/bus.py:97: DeprecationWarning: Gio.DBusConnection.register_object is deprecated\n  obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)\n2 concurrent independent clients: distinct ownership OK\n4 concurrent independent clients: distinct ownership OK\n8 concurrent independent clients: distinct ownership OK\n16 concurrent independent clients: distinct ownership OK\n32 concurrent independent clients: distinct ownership OK\n64 concurrent independent clients: distinct ownership OK\n96 concurrent independent clients: 64-lease capacity enforced OK\n128 concurrent independent clients: 64-lease capacity enforced OK\n64-peer mixed expiry and capacity recovery passed\ncapacity exhaustion/recovery and disconnect cleanup OK\nservice health after stress OK\nconcurrent-client isolation passed (extended)\n"
+    },
+    {
+      "gate": "asan-ubsan",
+      "command": "env ASAN_OPTIONS=detect_leaks=0 make sanitize",
+      "status": "PASS",
+      "exit": 0,
+      "log": "asan-ubsan.log",
+      "sha256": "262bf6d784e18d36fdf668e0aad121c0e5fa084f46776d04411c3c2f459cc5ec",
+      "seconds": 3.447,
+      "detail": "wnership.test_ownership_isolation_under_load) ... ok\ntest_model_10k (test_v025.ResourceModel.test_model_10k) ... ok\ntest_config_preserves_malformed_record_errors (test_v026.Boundaries.test_config_preserves_malformed_record_errors) ... ok\ntest_decode_invalid_utf8_reports_value_error (test_v026.Boundaries.test_decode_invalid_utf8_reports_value_error) ... ok\ntest_delayed_drop_survives_history_wrap (test_v026.Boundaries.test_delayed_drop_survives_history_wrap) ... ok\ntest_identity_before_composition (test_v026.Boundaries.test_identity_before_composition) ... ok\ntest_operation_permission_independent_of_provider (test_v026.Boundaries.test_operation_permission_independent_of_provider) ... ok\ntest_restart_requires_new_observation (test_v026.Boundaries.test_restart_requires_new_observation) ... ok\n\n----------------------------------------------------------------------\nRan 107 tests in 1.855s\n\nOK\n"
+    },
+    {
+      "gate": "lsan",
+      "command": "env ASAN_OPTIONS=detect_leaks=1 make sanitize",
+      "status": "PASS",
+      "exit": 0,
+      "log": "lsan.log",
+      "sha256": "6e9f96f13641fed2da5c33de4dbb812c41cb703f0badde732518216306e00803",
+      "seconds": 3.478,
+      "detail": "wnership.test_ownership_isolation_under_load) ... ok\ntest_model_10k (test_v025.ResourceModel.test_model_10k) ... ok\ntest_config_preserves_malformed_record_errors (test_v026.Boundaries.test_config_preserves_malformed_record_errors) ... ok\ntest_decode_invalid_utf8_reports_value_error (test_v026.Boundaries.test_decode_invalid_utf8_reports_value_error) ... ok\ntest_delayed_drop_survives_history_wrap (test_v026.Boundaries.test_delayed_drop_survives_history_wrap) ... ok\ntest_identity_before_composition (test_v026.Boundaries.test_identity_before_composition) ... ok\ntest_operation_permission_independent_of_provider (test_v026.Boundaries.test_operation_permission_independent_of_provider) ... ok\ntest_restart_requires_new_observation (test_v026.Boundaries.test_restart_requires_new_observation) ... ok\n\n----------------------------------------------------------------------\nRan 107 tests in 1.902s\n\nOK\n"
+    },
+    {
+      "gate": "arm64-core",
+      "command": "make arm64",
+      "status": "PASS",
+      "exit": 0,
+      "log": "arm64-core.log",
+      "sha256": "db10daeaaf0fb700821fb77daa977d4f74b4fb3e752a89e4b185c18fcee4aea9",
+      "seconds": 0.372,
+      "detail": "s file.\n\nThere is no dynamic section in this file.\nbb6274f3999095a22997fdf9e2fd0fa64b9ac5910d939515ca114c85cae112cc  doctor.o\n7cfacdd0e83f6263f96b81a8e47cb98db5e3a394afe502dcda9b134e1fcb9c97  nuclear.o\n8380c1986570b0703d82efb64d35d1c687a18cb76d358a53104ce9aa019c3a4a  verified.o\n58db62695c011d926067056166666e1b641f8946b7ab49a944a43f1a247b64df  state.o\n437d2fb1415a40555cb065f300c88795498a3509220cae2af89a2983d338b727  libnuclear-recovery.a\n\ndoctor.o:\n0000000000000000 T nd_sample\n0000000000000100 T nd_select\n\nnuclear.o:\n0000000000000000 T nc_recovery\n                 U nd_select\n\nverified.o:\n0000000000000180 T nc_exit\n                 U nc_recovery\n0000000000000000 T nc_verified\n\nstate.o:\n00000000000002a0 T nd_state_decode\n0000000000000200 T nd_state_encode\n0000000000000580 T nd_state_select\n0000000000000740 T nd_state_step\n00000000000000e0 T nd_state_valid\n0000000000000150 T nd_state_write\n"
+    },
+    {
+      "gate": "arm64-static-and-embedded",
+      "command": "make arm64-linux",
+      "status": "PASS",
+      "exit": 0,
+      "log": "arm64-static-and-embedded.log",
+      "sha256": "52e3fa1a32aae15e47b5bb3a2d1fde9c9bf48e191829ef609c0e28b8080e0919",
+      "seconds": 0.938,
+      "detail": " 0x0000000000000000 0x000000 0x000000 RW  0x10\n  GNU_RELRO      0x08c140 0x000000000049c140 0x000000000049c140 0x003ec0 0x003ec0 R   0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     .note.gnu.property .note.gnu.build-id .rela.plt .init .plt .text .fini .rodata .stapsdt.base .eh_frame .gcc_except_table .note.ABI-tag \n   01     .tdata .init_array .fini_array .data.rel.ro .got .got.plt .data .bss \n   02     .note.gnu.property \n   03     .note.gnu.build-id \n   04     .note.ABI-tag \n   05     .tdata .tbss \n   06     .note.gnu.property \n   07     \n   08     .tdata .init_array .fini_array .data.rel.ro .got \n\nThere is no dynamic section in this file.\nced2f6ff36c57dd6a437417076c3b0f3b518dc36b5262428470ead1561af7574  lab-init\nc55e62c99e7d2e02dc5445f30feb4068a8feb243ed65a5913396947f3a59e20b  doctor-agent\na66d7ba8fb01fa369d3516bd71841a1d1e98de986a275c4f7cbc972f21116610  lab.cpio.gz\n"
+    },
+    {
+      "gate": "version-and-inventory",
+      "command": "python3 tools/release_check.py",
+      "status": "PASS",
+      "exit": 0,
+      "log": "version-and-inventory.log",
+      "sha256": "56fd934bec12ce79b8e46594d9a0f6d4045bcf605907b549b009806a172e6e5c",
+      "seconds": 0.115,
+      "detail": "$ python3 tools/release_check.py\nverified 0.2.7 239 source entries\n"
+    },
+    {
+      "gate": "package",
+      "command": "make package",
+      "status": "PASS",
+      "exit": 0,
+      "log": "package.log",
+      "sha256": "064db51d35c5c7c1fef187fdd438357217708996faa2dd14da87010099410cf3",
+      "seconds": 0.595,
+      "detail": "$ make package\nPYTHONPATH=. python3 tools/reports.py\npython3 tools/package.py\nb66a713e6bde141d9fe9a04d65495d152d7ac9a4cc721cbe0687f3feff02c02b  NUCLEAR-v0.2.7.zip\n"
+    },
+    {
+      "gate": "clean-archive",
+      "command": "python3 tools/verify_zip.py",
+      "status": "PASS",
+      "exit": 0,
+      "log": "clean-archive.log",
+      "sha256": "a3b383f4ae5b5f2075046e96279b7adb108d4c65e574bd766b6c8f9d88b32c0f",
+      "seconds": 6.477,
+      "detail": "/nc-cert-_utauaaf/tmp7ivatbrp/NUCLEAR-v0.2.7/tmpcc81kad4/test.json exit 0\ndecode lab/alpha modules examples/raw/module.txt exit 0\nport lab/alpha --inventory /tmp/nc-cert-_utauaaf/tmp7ivatbrp/NUCLEAR-v0.2.7/tmpcc81kad4/test.json exit 0\ndecode lab/alpha manifest devices/lab/alpha.json exit 0\nport lab/alpha --inventory /tmp/nc-cert-_utauaaf/tmp7ivatbrp/NUCLEAR-v0.2.7/tmpcc81kad4/test.json exit 0\nresolve lab/alpha exit 0\ngate lab/alpha --evidence /tmp/nc-cert-_utauaaf/tmp7ivatbrp/NUCLEAR-v0.2.7/tmpcc81kad4/test.json exit 4\nmigrate /tmp/nc-cert-_utauaaf/tmp7ivatbrp/NUCLEAR-v0.2.7/tmpcc81kad4/test.json exit 0\nport lab/intake --inventory examples/ports/intake.json exit 0\ngate lab/intake --level phone exit 4\ndiff lab/alpha lab/intake exit 0\n51 CLI checks passed\nverified 0.2.7 239 source entries\ndist/NUCLEAR-v0.2.7.zip 239 verified b66a713e6bde141d9fe9a04d65495d152d7ac9a4cc721cbe0687f3feff02c02b\n"
+    },
+    {
+      "gate": "reproducible",
+      "command": "make reproducible",
+      "status": "PASS",
+      "exit": 0,
+      "log": "reproducible.log",
+      "sha256": "619d1df8f67307428dfa86207661f13491571cf3bd3b55e89a5c436aba11e31b",
+      "seconds": 7.55,
+      "detail": "ntory '/tmp/nc-cert-_utauaaf/tmp6nzvptdy/independent checkout with spaces/tmpcfvtm3a4/test.json' exit 0\ndecode lab/alpha manifest devices/lab/alpha.json exit 0\nport lab/alpha --inventory '/tmp/nc-cert-_utauaaf/tmp6nzvptdy/independent checkout with spaces/tmpcfvtm3a4/test.json' exit 0\nresolve lab/alpha exit 0\ngate lab/alpha --evidence '/tmp/nc-cert-_utauaaf/tmp6nzvptdy/independent checkout with spaces/tmpcfvtm3a4/test.json' exit 4\nmigrate '/tmp/nc-cert-_utauaaf/tmp6nzvptdy/independent checkout with spaces/tmpcfvtm3a4/test.json' exit 0\nport lab/intake --inventory examples/ports/intake.json exit 0\ngate lab/intake --level phone exit 4\ndiff lab/alpha lab/intake exit 0\n51 CLI checks passed\nindependent checkout with spaces {'NUCLEAR-v0.2.7.zip': 'b66a713e6bde141d9fe9a04d65495d152d7ac9a4cc721cbe0687f3feff02c02b', 'lab.cpio.gz': 'ed505c1a84c253c422e0adbac678e9fb5cb413bb3eaa1fc323c87e136be8d61b'}\n"
+    },
+    {
+      "gate": "identity",
+      "command": "compare-source",
+      "status": "PASS",
+      "exit": 0,
+      "log": "identity.log",
+      "sha256": "2931268dd06685b0070b38d24a1d814062e572af432581d078175842de6b48bf",
+      "detail": "{'commit': '4c2a0be695207496c66b1f4d30e5548512be5df5', 'dirty': False, 'version': '0.2.7', 'source_inventory_hash': '3f97810a2333b3ec2dbc2c0f50bb857564b7a97fc92f704ee66423b610b7a5b3'}"
+    }
+  ]
+}
