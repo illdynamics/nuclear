@@ -1,0 +1,28 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "onboard",
+  "version": 1,
+  "operation": "location",
+  "source": "gnss",
+  "axes": [
+    "E3",
+    "C1",
+    "R3"
+  ],
+  "requires": [
+    "receiver",
+    "firmware"
+  ],
+  "any_of": [],
+  "permissions": [
+    "location",
+    "gnss"
+  ],
+  "resource": "hub",
+  "owner": "sensors",
+  "network": false,
+  "high_load": false,
+  "inputs": [],
+  "output": "location.v1",
+  "priority": 2
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "motion",
+  "version": 1,
+  "operation": "motion.estimate",
+  "source": "estimated",
+  "axes": [
+    "E1",
+    "C3",
+    "R1"
+  ],
+  "requires": [
+    "accel"
+  ],
+  "any_of": [],
+  "permissions": [
+    "motion"
+  ],
+  "resource": "hub",
+  "owner": "sensors",
+  "network": false,
+  "high_load": false,
+  "inputs": [],
+  "output": "motion.estimate.v1",
+  "priority": 13
+}

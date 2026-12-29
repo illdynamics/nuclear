@@ -1,0 +1,26 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "capture",
+  "version": 1,
+  "operation": "camera.raw",
+  "source": "rear",
+  "axes": [
+    "E2",
+    "C1",
+    "R2"
+  ],
+  "requires": [
+    "sensor"
+  ],
+  "any_of": [],
+  "permissions": [
+    "camera"
+  ],
+  "resource": "rear",
+  "owner": "camera",
+  "network": false,
+  "high_load": false,
+  "inputs": [],
+  "output": "raw10.640x480.monotonic.dmabuf",
+  "priority": 5
+}

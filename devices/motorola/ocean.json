@@ -1,0 +1,30 @@
+{
+  "schema": "nuclear.board/v1",
+  "board": "motorola/ocean",
+  "family": "sdm632",
+  "kind": "source",
+  "match": {
+    "compatible": [
+      "motorola,ocean",
+      "qcom,sdm632"
+    ],
+    "sku": null,
+    "revision": null
+  },
+  "kernel": null,
+  "components": [
+    "ili2117"
+  ],
+  "usb": "peripheral",
+  "host_verified": false,
+  "providers": [
+    "iio"
+  ],
+  "mount": null,
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "X inversion lead. Check touch corners and independent restore."
+  ]
+}

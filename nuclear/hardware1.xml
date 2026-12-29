@@ -1,0 +1,14 @@
+<node>
+  <interface name="org.nuxel.Hardware1">
+    <method name="Describe">
+      <arg type="s" name="synthetic_capabilities_json" direction="out"/>
+    </method>
+    <method name="Acquire">
+      <arg type="s" name="operation" direction="in"/>
+      <arg type="s" name="purpose" direction="in"/>
+      <arg type="s" name="handle" direction="out"/>
+    </method>
+    <method name="Release"><arg type="s" name="handle" direction="in"/></method>
+    <signal name="Revoked"><arg type="s" name="handle"/><arg type="s" name="reason"/></signal>
+  </interface>
+</node>

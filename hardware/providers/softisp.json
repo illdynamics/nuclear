@@ -1,0 +1,34 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "softisp",
+  "version": 1,
+  "operation": "camera.preview",
+  "source": "rear",
+  "axes": [
+    "E1",
+    "C3",
+    "R1"
+  ],
+  "requires": [
+    "tuning"
+  ],
+  "any_of": [
+    "cpu",
+    "gpu"
+  ],
+  "permissions": [
+    "camera"
+  ],
+  "resource": "compute",
+  "owner": "compute",
+  "network": false,
+  "high_load": true,
+  "inputs": [
+    {
+      "provider": "capture",
+      "format": "raw10.640x480.monotonic.dmabuf"
+    }
+  ],
+  "output": "camera.preview.v1",
+  "priority": 6
+}

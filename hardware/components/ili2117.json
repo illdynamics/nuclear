@@ -1,0 +1,7 @@
+{
+  "schema": "nuclear.component/v1",
+  "id": "ili2117",
+  "revision": 1,
+  "compatible": "ilitek,ili2117",
+  "candidate": "ili210x"
+}

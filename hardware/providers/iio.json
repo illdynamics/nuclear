@@ -1,0 +1,26 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "iio",
+  "version": 1,
+  "operation": "orientation",
+  "source": "accel",
+  "axes": [
+    "E1",
+    "C1",
+    "R1"
+  ],
+  "requires": [
+    "iio"
+  ],
+  "any_of": [],
+  "permissions": [
+    "motion"
+  ],
+  "resource": "hub",
+  "owner": "sensors",
+  "network": false,
+  "high_load": false,
+  "inputs": [],
+  "output": "orientation.v1",
+  "priority": 0
+}

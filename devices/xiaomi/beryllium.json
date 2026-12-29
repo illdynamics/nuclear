@@ -1,0 +1,25 @@
+{
+  "schema": "nuclear.board/v1",
+  "board": "xiaomi/beryllium",
+  "family": "sdm845",
+  "kind": "source",
+  "match": {
+    "compatible": [],
+    "sku": null,
+    "revision": null
+  },
+  "kernel": null,
+  "components": [],
+  "usb": "unknown",
+  "host_verified": false,
+  "providers": [
+    "iio"
+  ],
+  "mount": null,
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "Confirm panel variant, dependencies and independent restore."
+  ]
+}

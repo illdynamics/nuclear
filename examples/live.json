@@ -1,0 +1,97 @@
+{
+  "schema": "nuclear.observations/v1",
+  "kind": "synthetic",
+  "ready": [
+    "iio",
+    "ssp",
+    "receiver",
+    "firmware",
+    "network",
+    "sensor",
+    "aux_sensor",
+    "tuning",
+    "cpu",
+    "codec",
+    "dsp",
+    "route",
+    "model",
+    "accel"
+  ],
+  "observations": {
+    "iio": {
+      "valid": true,
+      "quality": 90,
+      "energy": 1
+    },
+    "ssp": {
+      "valid": true,
+      "quality": 90,
+      "energy": 2
+    },
+    "onboard": {
+      "valid": true,
+      "quality": 90,
+      "energy": 3
+    },
+    "usb": {
+      "valid": true,
+      "quality": 90,
+      "energy": 4
+    },
+    "network": {
+      "valid": true,
+      "quality": 90,
+      "energy": 5
+    },
+    "capture": {
+      "valid": true,
+      "quality": 90,
+      "energy": 6
+    },
+    "softisp": {
+      "valid": true,
+      "quality": 90,
+      "energy": 7
+    },
+    "aux": {
+      "valid": true,
+      "quality": 90,
+      "energy": 8
+    },
+    "uvc": {
+      "valid": true,
+      "quality": 90,
+      "energy": 9
+    },
+    "codec": {
+      "valid": true,
+      "quality": 90,
+      "energy": 10
+    },
+    "ffmpeg": {
+      "valid": true,
+      "quality": 90,
+      "energy": 11
+    },
+    "dsp": {
+      "valid": true,
+      "quality": 90,
+      "energy": 12
+    },
+    "software-audio": {
+      "valid": true,
+      "quality": 90,
+      "energy": 13
+    },
+    "motion": {
+      "valid": true,
+      "quality": 90,
+      "energy": 14
+    },
+    "inference": {
+      "valid": true,
+      "quality": 90,
+      "energy": 15
+    }
+  }
+}

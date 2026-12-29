@@ -1,0 +1,10 @@
+{
+  "schema": "nuclear.family/v1",
+  "id": "sdm845",
+  "revision": 1,
+  "leads": [
+    "alsa-ucm-conf-sdm845",
+    "soc-qcom-modem",
+    "panel-specific kernel dependency"
+  ]
+}

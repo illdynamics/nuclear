@@ -1,0 +1,47 @@
+{
+  "schema": "nuclear.board/v1",
+  "board": "lab/beta",
+  "family": "lab",
+  "kind": "lab",
+  "match": {
+    "compatible": [
+      "lab,beta"
+    ],
+    "sku": "virtual",
+    "revision": "1"
+  },
+  "kernel": "fixture",
+  "components": [
+    "accel"
+  ],
+  "usb": "dual",
+  "host_verified": false,
+  "providers": [
+    "iio",
+    "ssp",
+    "onboard",
+    "usb",
+    "network",
+    "capture",
+    "softisp",
+    "aux",
+    "uvc",
+    "codec",
+    "ffmpeg",
+    "dsp",
+    "software-audio",
+    "motion",
+    "inference"
+  ],
+  "mount": [
+    2,
+    -1,
+    3
+  ],
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "Synthetic values only"
+  ]
+}

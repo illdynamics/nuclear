@@ -1,0 +1,7 @@
+{
+  "schema": "nuclear.component/v1",
+  "id": "accel",
+  "revision": 1,
+  "compatible": "lab,accelerometer",
+  "candidate": "replay"
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "nuclear.component/v1",
+  "id": "hx83112b",
+  "revision": 1,
+  "compatible": "himax,hx83112b",
+  "candidate": "himax_hx83112b"
+}

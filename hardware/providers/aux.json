@@ -1,0 +1,26 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "aux",
+  "version": 1,
+  "operation": "camera.preview",
+  "source": "aux",
+  "axes": [
+    "E2",
+    "C2",
+    "R3"
+  ],
+  "requires": [
+    "aux_sensor"
+  ],
+  "any_of": [],
+  "permissions": [
+    "camera"
+  ],
+  "resource": "front",
+  "owner": "camera",
+  "network": false,
+  "high_load": true,
+  "inputs": [],
+  "output": "camera.preview.v1",
+  "priority": 7
+}

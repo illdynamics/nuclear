@@ -1,0 +1,9 @@
+{
+  "schema": "nuclear.family/v1",
+  "id": "sdm632",
+  "revision": 1,
+  "leads": [
+    "sdm632.dtsi",
+    "pm8953.dtsi"
+  ]
+}

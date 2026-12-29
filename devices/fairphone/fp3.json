@@ -1,0 +1,31 @@
+{
+  "schema": "nuclear.board/v1",
+  "board": "fairphone/fp3",
+  "family": "sdm632",
+  "kind": "source",
+  "match": {
+    "compatible": [
+      "fairphone,fp3",
+      "qcom,sdm632"
+    ],
+    "sku": null,
+    "revision": null
+  },
+  "kernel": null,
+  "components": [
+    "hx83112b"
+  ],
+  "usb": "dual",
+  "host_verified": false,
+  "providers": [
+    "iio",
+    "usb"
+  ],
+  "mount": null,
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "Confirm host negotiation, peripheral power and hot unplug."
+  ]
+}

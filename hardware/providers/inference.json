@@ -1,0 +1,29 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "inference",
+  "version": 1,
+  "operation": "inference.local",
+  "source": "local",
+  "axes": [
+    "E1",
+    "C3",
+    "R1"
+  ],
+  "requires": [
+    "model"
+  ],
+  "any_of": [
+    "cpu",
+    "gpu"
+  ],
+  "permissions": [
+    "inference"
+  ],
+  "resource": "compute",
+  "owner": "compute",
+  "network": false,
+  "high_load": true,
+  "inputs": [],
+  "output": "inference.local.v1",
+  "priority": 14
+}

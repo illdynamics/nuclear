@@ -1,0 +1,27 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "software-audio",
+  "version": 1,
+  "operation": "audio.process",
+  "source": "private",
+  "axes": [
+    "E1",
+    "C3",
+    "R1"
+  ],
+  "requires": [
+    "cpu",
+    "route"
+  ],
+  "any_of": [],
+  "permissions": [
+    "microphone"
+  ],
+  "resource": "audio",
+  "owner": "audio",
+  "network": false,
+  "high_load": true,
+  "inputs": [],
+  "output": "audio.process.v1",
+  "priority": 12
+}

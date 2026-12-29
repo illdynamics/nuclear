@@ -1,0 +1,28 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "usb",
+  "version": 1,
+  "operation": "location",
+  "source": "usb",
+  "axes": [
+    "E1",
+    "C4",
+    "R1"
+  ],
+  "requires": [
+    "usb_host"
+  ],
+  "any_of": [],
+  "permissions": [
+    "location",
+    "gnss",
+    "usb"
+  ],
+  "resource": "usb",
+  "owner": "external",
+  "network": false,
+  "high_load": false,
+  "inputs": [],
+  "output": "location.v1",
+  "priority": 3
+}

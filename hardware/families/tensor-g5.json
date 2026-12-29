@@ -1,0 +1,8 @@
+{
+  "schema": "nuclear.family/v1",
+  "id": "tensor-g5",
+  "revision": 1,
+  "leads": [
+    "boot acceptance audit"
+  ]
+}

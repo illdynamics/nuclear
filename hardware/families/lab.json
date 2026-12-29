@@ -1,0 +1,8 @@
+{
+  "schema": "nuclear.family/v1",
+  "id": "lab",
+  "revision": 1,
+  "leads": [
+    "synthetic replay only"
+  ]
+}

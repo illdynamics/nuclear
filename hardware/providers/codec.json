@@ -1,0 +1,26 @@
+{
+  "schema": "nuclear.provider/v1",
+  "id": "codec",
+  "version": 1,
+  "operation": "video.decode",
+  "source": "local",
+  "axes": [
+    "E2",
+    "C1",
+    "R2"
+  ],
+  "requires": [
+    "codec"
+  ],
+  "any_of": [],
+  "permissions": [
+    "media"
+  ],
+  "resource": "decoder",
+  "owner": "media",
+  "network": false,
+  "high_load": true,
+  "inputs": [],
+  "output": "video.decode.v1",
+  "priority": 9
+}

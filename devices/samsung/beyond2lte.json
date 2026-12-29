@@ -1,0 +1,30 @@
+{
+  "schema": "nuclear.board/v1",
+  "board": "samsung/beyond2lte",
+  "family": "exynos9820",
+  "kind": "source",
+  "match": {
+    "compatible": [],
+    "sku": null,
+    "revision": null
+  },
+  "kernel": null,
+  "components": [],
+  "usb": "unknown",
+  "host_verified": false,
+  "providers": [
+    "ssp",
+    "iio",
+    "onboard",
+    "capture",
+    "softisp",
+    "aux"
+  ],
+  "mount": null,
+  "firmware": null,
+  "boot": null,
+  "recovery": null,
+  "notes": [
+    "S10+ reference. Verify variant, SSP orientation, GNSS and camera modules."
+  ]
+}
