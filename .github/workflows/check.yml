@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 tools/release_check.py
           make check
+          python3 tools/fuzz.py 10000
           make demo
           make cli-test
           sh tools/review-test.sh
@@ -32,6 +33,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
+          make bus-local
           make bus-clients
           make -k bus-policy bus-faults
       - if: matrix.suite == 'arm64'
