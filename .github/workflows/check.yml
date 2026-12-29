@@ -1,71 +1,102 @@
-name: Linux host
-on: [push, pull_request, workflow_dispatch]
+name: Private Linux comparison
+on:
+  push:
+    branches: [ci/crystalliza-baseline-026]
 permissions:
   contents: read
 jobs:
-  verify:
+  compare:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [native, bus, isolation, arm64, sanitizer, reproducible]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: 7dd49ca432314ac08e3ca1d74a52655308890388
+          path: before
           persist-credentials: false
-      - if: matrix.suite == 'native'
-        run: |
-          python3 tools/release_check.py
-          make check
-          python3 tools/fuzz.py 10000
-          make demo
-          make cli-test
-          sh tools/review-test.sh
-          make analyze
-      - if: matrix.suite == 'bus'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
-          BUS_RUNS=1 make bus-test
-          BUS_RUNS=10 make bus-test
-          BUS_RUNS=50 make bus-test
-      - if: matrix.suite == 'isolation'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
-          make bus-local
-          make bus-clients
-          make -k bus-policy bus-faults
-      - if: matrix.suite == 'arm64'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu
-          make arm64
-          make arm64-linux
-      - if: matrix.suite == 'sanitizer'
-        run: |
-          make sanitize
-          ASAN_OPTIONS=detect_leaks=1 make sanitize
-      - if: matrix.suite == 'reproducible'
-        run: |
-          make reproducible
-          python3 tools/verify_zip.py
-  diamond:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/diamond-final/')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    steps:
       - uses: actions/checkout@v6
         with:
+          ref: a52187efc4dc00ed6952849a3dc9973a51b4d767
+          path: after
           persist-credentials: false
       - run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0 gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu
-          scripts/certify-native.sh --check-deps
-          scripts/certify-native.sh --full
+          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
+      - name: Alternate same-host samples with isolated private daemons
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > sample.py <<'PY'
+          import json, os, sys, time, subprocess, statistics as stats
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from bus_clients import connect, call, acquire, release, NAME
+          from private_bus import daemon, child
+
+          now=time.perf_counter
+          def roundtrip(c):
+              for _ in range(40):
+                  release(c,acquire(c))
+          def ticks(pid):
+              fields=Path(f'/proc/{pid}/stat').read_text().split()
+              return int(fields[13])+int(fields[14])
+          def rss(pid):
+              return int(Path(f'/proc/{pid}/statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')//1024
+          results={}
+          with daemon() as (address,_):
+              start=now()
+              with child([sys.executable,'-m','nuclear.bus'],env=dict(os.environ, DBUS_SESSION_BUS_ADDRESS=address)) as proc:
+                  subprocess.run(['gdbus','wait','--address',address,'--timeout','8',NAME],check=True,timeout=10)
+                  results['startup_ms']=(now()-start)*1000
+                  clients=[connect(address) for _ in range(8)]
+                  try:
+                      for _ in range(10):
+                          call(clients[0],'Describe')
+                      times=[]
+                      for _ in range(200):
+                          t=now()
+                          call(clients[0],'Describe')
+                          times.append((now()-t)*1e6)
+                      results['describe_us']=stats.median(times)
+                      results['p95_us']=sorted(times)[189]
+                      results['warm_kib']=rss(proc.pid)
+                      with ThreadPoolExecutor(8) as pool:
+                          t=now()
+                          list(pool.map(roundtrip,clients))
+                          results['lease_pairs_s']=320/(now()-t)
+                      results['post_kib']=rss(proc.pid)
+                      tc=ticks(proc.pid)
+                      time.sleep(2)
+                      results['idle_cpu_ms_per_2s']=(ticks(proc.pid)-tc)*1000/os.sysconf('SC_CLK_TCK')
+                  finally:
+                      for c in clients:
+                          c.close_sync(None)
+              assert proc.returncode==0
+          for key,cmd in [('parser_ms',['tools/fuzz.py','10000']),('model_ms',['-m','unittest','test_v025.ResourceModel'])]:
+              t=now()
+              subprocess.run([sys.executable,*cmd],stdout=subprocess.DEVNULL,check=True,timeout=60)
+              results[key]=(now()-t)*1000
+          results['sha']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          print(json.dumps(results))
+          PY
+          for side in before after after before before after after before before after after before; do
+            (cd "$side" && PYTHONPATH=tests:. /usr/bin/python3 ../sample.py) | tee -a "$side.jsonl"
+          done
+          python3 - <<'PY' | tee comparison.json
+          import json,statistics
+          summary={}
+          for side in ('before','after'):
+              rows=[json.loads(line) for line in open(side+'.jsonl')]
+              assert len(rows)==6 and len({r['sha'] for r in rows})==1
+              summary[side]={k:round(statistics.median(r[k] for r in rows),3) for k in rows[0] if k!='sha'}
+              summary[side]['sha']=rows[0]['sha']
+          print(json.dumps(summary,indent=2))
+          PY
+          cat comparison.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
-        if: always()
         with:
-          name: certification-${{ github.sha }}
-          path: out/certification/
-          if-no-files-found: error
+          name: linux-comparison
+          path: |
+            *.jsonl
+            comparison.json
+            sample.py
