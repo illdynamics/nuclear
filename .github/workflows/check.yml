@@ -10,7 +10,7 @@ jobs:
       matrix:
         suite: [native, bus, isolation, arm64, sanitizer, reproducible]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - if: matrix.suite == 'native'
@@ -47,12 +47,13 @@ jobs:
       - if: matrix.suite == 'reproducible'
         run: |
           make reproducible
+          python3 tools/verify_zip.py
   diamond:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/diamond-final/')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: |
@@ -60,7 +61,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0 gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu
           scripts/certify-native.sh --check-deps
           scripts/certify-native.sh --full
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: certification-${{ github.sha }}

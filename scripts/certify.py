@@ -120,6 +120,7 @@ def gate(name, command, reason='', *, extended=False, timeout=240):
 
 with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
     os.environ['TMPDIR'] = str(Path(work).resolve())
+    gate('toolchain','env '+cc+' --version',native)
     gate('native','make test',native)
     gate('selector','make -C doctor test',native)
     gate('cli','make cli-test',native)
@@ -142,6 +143,7 @@ with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
     gate('arm64-static-and-embedded','make arm64-linux',static,extended=True)
     gate('version-and-inventory','python3 tools/release_check.py')
     gate('package','make package')
+    gate('clean-archive','python3 tools/verify_zip.py',linux or native,extended=True,timeout=480)
     gate('reproducible','make reproducible',linux or native,extended=True,timeout=600)
 counts = Counter(r['status'] for r in rows)
 complete = not args.smoke and counts['PASS']==len(rows)

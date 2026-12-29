@@ -210,3 +210,4 @@ tools/reproduce.py
 tools/review-test.sh
 tools/sanitize.sh
 tools/verify-review.sh
+tools/verify_zip.py

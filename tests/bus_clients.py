@@ -174,6 +174,67 @@ def phase_capacity(address, holders=64):
     return holders
 
 
+def phase_mixed(address, seed):
+    """Mix operations after the simultaneous 64-owner barrier.
+
+    Independent peers all start with a lease. Make a deterministic subset
+    disconnect, expire the others and measure full capacity twice.
+    """
+    rng = random.Random(seed)
+    trace = []
+    try:
+        with ExitStack() as stack:
+            peers = []
+            for _ in range(64):
+                c = connect(address)
+                stack.callback(lambda c=c: None if c.is_closed() else c.close_sync(None))
+                peers.append(c)
+            rng.shuffle(peers)
+            start = time.monotonic()
+            handles = [acquire(c) for c in peers]
+            assert len(set(handles)) == 64
+            probe = peers[-1]
+            for i, c in enumerate(peers[:-1]):
+                action = rng.choice(('disconnect','replace','hold','conflict'))
+                trace.append((i, action))
+                assert denied(probe, 'Release', '(s)', (handles[i],))
+                if action == 'disconnect':
+                    c.close_sync(None)
+                elif action == 'replace':
+                    release(c,handles[i])
+                    previous = handles[i]
+                    handles[i] = acquire(c)
+                    assert handles[i] != previous
+                    assert denied(c,'Release','(s)',(previous,))
+                elif action == 'conflict':
+                    assert denied(c,'Acquire','(ss)',('location','maps'))
+            vacancies = sum(c.is_closed() for c in peers)
+            replacements = [acquire(probe) for _ in range(vacancies)]
+            assert len(set(handles+replacements)) == 64+vacancies
+            assert denied(probe,'Acquire','(ss)',('orientation','motion'))
+            assert time.monotonic()-start < 5
+            # Poll the service for returned capacity. No sleeps as proof of expiry.
+            recovered = []
+            while len(recovered)<64:
+                if time.monotonic()-start >= 9:
+                    raise TimeoutError('expiry recovery')
+                try:
+                    recovered.append(acquire(probe))
+                except GLib.Error as exc:
+                    assert Gio.DBusError.get_remote_error(exc) == NAME+'.Error.Refused'
+                    time.sleep(.04)
+            assert time.monotonic()-start >= 5
+            assert len(set(recovered)) == 64 and not set(handles+replacements).intersection(recovered)
+            for c,h in zip(peers,handles):
+                if not c.is_closed():
+                    assert denied(c,'Release','(s)',(h,))
+            for h in recovered:
+                release(probe,h)
+    except BaseException:
+        print('mixed seed',seed,'history',trace,file=sys.stderr)
+        raise
+
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == '--worker':
         worker(sys.argv[2])
@@ -185,6 +246,8 @@ def main():
         for n in levels:
             count, names = phase_concurrent(address, n, int(os.getenv('BUS_SEED','2404'))+n)
             print(f'{count} concurrent independent clients: distinct ownership OK')
+        phase_mixed(address,int(os.getenv('BUS_SEED','2404')))
+        print('64-peer mixed expiry and capacity recovery passed')
         phase_capacity(address)
         print('capacity exhaustion/recovery and disconnect cleanup OK')
         # Service must still be alive and healthy.
