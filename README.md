@@ -1,6 +1,6 @@
 <p align="center"><img src="nuclear-logo.png" width="245" alt="NUCLEAR logo"></p>
 
-# NUCLEAR v0.2.3
+# NUCLEAR v0.2.4
 
 **Nuxel Unified Compatibility Layer for Extensible Adaptive Reuse**
 
@@ -10,14 +10,14 @@ One native Linux service layer, reusable hardware profiles, and an integrated **
 
 ## Start here
 
-- [v0.2.3 quick start and verification commands](docs/PATCH-023.md)
-- [Current verification report](reports/v023/RESULTS.md)
+- [v0.2.4 quick start and verification commands](docs/PATCH-024.md)
+- [Current verification report](reports/v024/RESULTS.md)
 - [Samsung integration checklist](SAMSUNG-SCAVENGAGEDDON-READINESS.md)
 
 - Read the [v0.2 engineering guide](docs/FOUNDATION.md) and [migration notes](CHANGELOG.md).
 - Open [Nuxel Doctor](reports/doctor.html) in a browser for a simulated keyboard preview.
 - Inspect [2027 targets](docs/ROADMAP.md), [port reports](reports/ports.json) and [reuse comparisons](reports/reuse.json).
-- Review [test results](reports/v023/RESULTS.md) and [security findings](docs/SECURITY.md) before extending the system.
+- Review [test results](reports/v024/RESULTS.md) and [security findings](docs/SECURITY.md) before extending the system.
 
 ```sh
 python3 -m nuclear port samsung/beyond2lte
@@ -27,7 +27,7 @@ python3 -m nuclear preview
 
 ## First run
 
-From the extracted `NUCLEAR-v0.2.3/` directory on Linux, use Python 3.10+, GNU Make, a C11 compiler, libc development files and binutils. The lab archive also needs static libc. No root privileges are needed.
+From the extracted `NUCLEAR-v0.2.4/` directory on Linux, use Python 3.10+, GNU Make, a C11 compiler, libc development files and binutils. The lab archive also needs static libc. No root privileges are needed.
 
 ```sh
 make test
@@ -48,7 +48,7 @@ The source ZIP has one project root and no Git history. Remove the generated SHA
 git init -b main
 git add .
 git status --short
-git commit -m "NUCLEAR v0.2.3 with integrated Nuxel Doctor v0.2"
+git commit -m "NUCLEAR v0.2.4 with integrated Nuxel Doctor v0.2"
 ```
 
 Keep device dumps, enrollment data, keys and calibration outside the repository. Review the staged paths before publishing. The badge and Doctor concept are included locally. No remote is configured.
@@ -78,7 +78,7 @@ For the optional session bus, install the distribution's Python 3 GI bindings, G
 
 ## Architecture
 
-| Approach from the plan | Included in v0.2.3 | Work for a device port |
+| Approach from the plan | Included in v0.2.4 | Work for a device port |
 |---|---|---|
 | Mainline Linux | Standard IIO sample reader, inventory, device-independent contracts | Pin kernel, DT, ABI, modules and firmware together |
 | Component and SoC reuse | R1 component records, R2 family leads and R3 board profiles | Confirm each revision, panel, bus and mount |

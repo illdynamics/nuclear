@@ -113,3 +113,11 @@ class Intake(unittest.TestCase):
         self.assertEqual(set(b.observations),{'motion','iio'})
         with self.assertRaises(ValueError):
             b.observe('unregistered',True,90,1)
+
+
+class SourceInventory(unittest.TestCase):
+    def test_manifest_paths_exist(self):
+        from nuclear.safe import blob
+        paths = blob(ROOT / 'SOURCES').decode().splitlines()
+        missing = [path for path in paths if path != 'SOURCES' and not (ROOT / path).is_file()]
+        self.assertEqual(missing, [])

@@ -15,6 +15,8 @@ name = 'NUCLEAR-v'+version
 output = Path('dist',name+'.zip')
 paths = blob('SOURCES').decode().splitlines()
 require(paths == sorted(set(paths)) and 'SOURCES' in paths, 'bad source inventory')
+missing = [path for path in paths if path != 'SOURCES' and not Path(path).is_file()]
+require(not missing, 'source inventory contains missing paths: ' + ', '.join(missing))
 stream = BytesIO()
 sums = []
 with zipfile.ZipFile(stream, 'w') as archive:

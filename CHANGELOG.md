@@ -1,3 +1,10 @@
+# NUCLEAR v0.2.4 · source inventory hardening
+
+- `tools/package.py` now fails before ZIP construction when a listed source path is missing, with the missing paths in the error message.
+- Add a native regression that validates every `SOURCES` entry, preventing a stale source manifest from reaching packaging or release again.
+- `make package` and `make reproducible` now fail deterministically for an incomplete source inventory.
+- No public contract, Hardware1 XML, profile schema, evidence gate or CLI change.
+
 # NUCLEAR v0.2.3 · native D-Bus and foundation certification
 
 - Certify real private D-Bus operation: 1/1, 10/10 and 50/50 consecutive live trials passed, plus a 100/100 bonus endurance run, all on an isolated private `dbus-daemon`.

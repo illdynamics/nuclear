@@ -32,10 +32,12 @@ devices/samsung/beyond2lte.json
 devices/xiaomi/beryllium.json
 docs/ARCHITECTURE.md
 docs/BAM-023.md
+docs/BAM-024.md
 docs/FOUNDATION.md
 docs/PATCH-021.md
 docs/PATCH-022.md
 docs/PATCH-023.md
+docs/PATCH-024.md
 docs/RECOVERY.md
 docs/ROADMAP.md
 docs/SECURITY.md
@@ -176,6 +178,9 @@ reports/v022/logs/matrix.txt
 reports/v023/RESULTS.md
 reports/v023/certification.json
 reports/v023/certification.md
+reports/v024/RESULTS.md
+reports/v024/certification.json
+reports/v024/certification.md
 scripts/certify-native.sh
 tests/bus_boundary.py
 tests/bus_clients.py
