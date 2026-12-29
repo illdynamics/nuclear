@@ -118,6 +118,7 @@ nuclear/qualification.py
 nuclear/recovery.py
 nuclear/safe.py
 nuclear/ui.py
+packaging/org.nuxel.Hardware1.conf
 reports/DEPENDENCIES.md
 reports/STATUS.md
 reports/certify/certification.json
@@ -184,10 +185,14 @@ reports/v024/certification.md
 scripts/certify-native.sh
 tests/bus_boundary.py
 tests/bus_clients.py
+tests/bus_faults.py
 tests/bus_live.py
 tests/bus_local.py
+tests/endurance.py
+tests/private_bus.py
 tests/ramdisk.py
 tests/test_foundation.py
+tests/test_harness.py
 tests/test_integration.py
 tests/test_patch.py
 tests/test_policy.py

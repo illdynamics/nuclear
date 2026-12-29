@@ -7,13 +7,13 @@ service, then runs several phases with explicit readiness handshakes (no
 timing-based synchronisation): capacity exhaustion/recovery, concurrent
 acquisition, cross-client isolation, ownership confinement, and cleanup.
 """
-from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+import random
+from private_bus import child, daemon, line
+from contextlib import contextmanager, ExitStack
 import json
 import os
 import subprocess
 import sys
-import tempfile
 import time
 from nuclear.bus import Gio, GLib, NAME, PATH
 
@@ -48,155 +48,88 @@ def denied(c, method, sig, args):
     return False
 
 
-def worker(address, ready_fd, go_fd, result_fd):
-    """One independent client process.
-
-    The driver sends one command line and reads one JSON result line; the
-    worker then performs the matching release on the second go signal.
-    """
+def worker(address):
     c = connect(address)
     try:
-        os.write(ready_fd, c.get_unique_name().encode() + b'\n')
-        command = os.read(go_fd, 64).decode().strip()
-        if command == 'acquire':
-            h = acquire(c)
-            os.write(result_fd, json.dumps({'name': c.get_unique_name(), 'handle': h}).encode() + b'\n')
-            os.read(go_fd, 64)
-            release(c, h)
-        elif command == 'describe':
-            view = json.loads(call(c, 'Describe')[0])
-            os.write(result_fd, json.dumps({'name': c.get_unique_name(), 'view': view}).encode() + b'\n')
-            os.read(go_fd, 64)
-        else:
-            os.write(result_fd, b'unknown\n')
-    except Exception as exc:  # report to driver, never hang silently
-        os.write(result_fd, ('error:' + str(exc)).encode() + b'\n')
+        print(c.get_unique_name(), flush=True)
+        if input() != 'acquire':
+            raise ValueError('bad acquire command')
+        handle = acquire(c)
+        print(handle, flush=True)
+        if input() != 'release':
+            raise ValueError('bad release command')
+        release(c, handle)
+        assert denied(c, 'Release', '(s)', (handle,))
+        print('released', flush=True)
     finally:
-        if not c.is_closed():
-            c.close_sync(None)
+        c.close_sync(None)
 
 
 @contextmanager
-def private_bus():
-    tmp = tempfile.mkdtemp(prefix='nuclear-clients-')
-    sock = os.path.join(tmp, 'bus.sock')
-    address = f'unix:path={sock}'
-    log = open(os.path.join(tmp, 'daemon.log'), 'wb')
-    daemon = subprocess.Popen(['dbus-daemon', '--session', '--nofork', '--nopidfile',
-                               '--print-address=1', '--address', address],
-                              stdout=subprocess.PIPE, stderr=log, start_new_session=True)
-    address = daemon.stdout.readline().decode().strip()
-    service = subprocess.Popen([sys.executable, '-m', 'nuclear.bus'],
-                               env=dict(os.environ, DBUS_SESSION_BUS_ADDRESS=address),
-                               start_new_session=True)
-    try:
+def service(address):
+    env = dict(os.environ, DBUS_SESSION_BUS_ADDRESS=address)
+    with child([sys.executable, '-m', 'nuclear.bus'], env=env) as proc:
         subprocess.run(['gdbus', 'wait', '--address', address, '--timeout', '6', NAME],
                        check=True, timeout=8)
-        yield address, service
-    finally:
-        service.terminate()
-        try:
-            code = service.wait(timeout=4)
-            assert code == 0, f'service exit {code}'
-        except subprocess.TimeoutExpired:
-            os.killpg(service.pid, 9)
-            service.wait()
-            raise
-        if daemon.poll() is None:
-            os.killpg(daemon.pid, 15)
-            try:
-                daemon.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                os.killpg(daemon.pid, 9)
-                daemon.wait()
-        log.close()
-        # Remove only our own isolated temp dir.
-        for entry in os.listdir(tmp):
-            os.unlink(os.path.join(tmp, entry))
-        os.rmdir(tmp)
+        assert proc.poll() is None
+        yield proc
+    assert proc.returncode == 0, proc.returncode
 
 
-def spawn(address, count):
-    """Start *count* independent client processes and wait for readiness."""
-    clients = []
-    for _ in range(count):
-        ready_r, ready_w = os.pipe()
-        go_r, go_w = os.pipe()
-        result_r, result_w = os.pipe()
-        p = subprocess.Popen([sys.executable, __file__, '--worker', address,
-                              str(ready_w), str(go_r), str(result_w)],
-                             pass_fds=(ready_w, go_r, result_w), start_new_session=True)
-        for fd in (ready_w, go_r, result_w):
-            os.close(fd)
-        name = os.read(ready_r, 128).decode().strip()
-        os.close(ready_r)
-        assert name.startswith(':'), name
-        clients.append({'proc': p, 'go': go_w, 'result': result_r, 'name': name})
-    return clients
+def send(p, command):
+    p.stdin.write(command.encode()+b'\n')
+    p.stdin.flush()
 
 
-def finish(clients):
-    for c in clients:
-        try:
-            os.write(c['go'], b'go\n')
-        except BrokenPipeError:
-            pass
-        os.close(c['go'])
-        try:
-            c['proc'].wait(timeout=8)
-        except subprocess.TimeoutExpired:
-            os.killpg(c['proc'].pid, 9)
-            c['proc'].wait()
-            raise AssertionError('client did not finish')
-        try:
-            os.close(c['result'])
-        except OSError:
-            pass
-
-
-def phase_concurrent(address, count):
-    clients = spawn(address, count)
+def phase_concurrent(address, count, seed):
+    history = []
+    rng = random.Random(seed)
     try:
-        for c in clients:
-            os.write(c['go'], b'acquire\n')
-        results = []
-        for c in clients:
-            line = os.read(c['result'], 512).decode().strip()
-            results.append(json.loads(line))
-            os.write(c['go'], b'go\n')
-        names = {r['name'] for r in results}
-        handles = {r['handle'] for r in results}
-        assert len(names) == count, names
-        assert len(handles) == count, handles
-        # Independent client cannot release another client's handle.
-        probe = connect(address)
-        try:
-            for r in results:
-                assert denied(probe, 'Release', '(s)', (r['handle'],)), 'foreign release allowed'
-            # while it can acquire and release its own.
+        with ExitStack() as stack:
+            clients = [stack.enter_context(child(
+                [sys.executable, __file__, '--worker', address],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)) for _ in range(count)]
+            deadline = time.monotonic()+30
+            names = [line(p, deadline, 'ready') for p in clients]
+            assert len(set(names)) == count and all(Gio.dbus_is_unique_name(n) for n in names)
+            probe = connect(address)
+            stack.callback(probe.close_sync, None)
+            rng.shuffle(clients)
+            start = time.monotonic()
+            for p in clients:
+                send(p, 'acquire')
+                history.append(('acquire', p.pid))
+            held = [(p, line(p, start+5, 'held')) for p in clients]
+            handles = {h for _, h in held}
+            assert len(handles) == count and all(len(h)==32 for h in handles)
+            rng.shuffle(held)
+            for p, h in held:
+                history.append(('foreign', p.pid, h))
+                assert denied(probe, 'Release', '(s)', (h,))
+            # Prove every slot is still accounted for before allowing any release.
+            extra = [acquire(probe) for _ in range(64-count)]
+            assert len(handles.union(extra)) == 64
+            assert denied(probe, 'Acquire', '(ss)', ('orientation','rotation'))
+            assert time.monotonic()-start < 5
+            for p, _ in held:
+                send(p, 'release')
+                history.append(('release', p.pid))
+            for h in extra:
+                release(probe, h)
+            for p, _ in held:
+                assert line(p, start+9, 'release') == 'released'
+                assert p.wait(timeout=4) == 0
             own = acquire(probe)
             assert own not in handles
             release(probe, own)
-        finally:
-            probe.close_sync(None)
-    finally:
-        finish(clients)
-    return count, sorted(names)
+            return count, sorted(names)
+    except BaseException:
+        print('seed', seed, 'count', count, 'history', history, file=sys.stderr)
+        raise
 
 
 def phase_capacity(address, holders=64):
-    # One client holds all 64 leases; others must be refused until released.
-    clients = spawn(address, 2)
-    try:
-        for c in clients:
-            os.write(c['go'], b'acquire\n')
-        line_a = json.loads(os.read(clients[0]['result'], 512))
-        line_b = json.loads(os.read(clients[1]['result'], 512))
-        assert line_a['handle'] != line_b['handle']
-        for c in clients:
-            os.write(c['go'], b'go\n')
-    finally:
-        finish(clients)
+    phase_concurrent(address, 2, 24)
     # Capacity: acquire 64 on a single connection, 65th refused, release one,
     # acquire succeeds.  Then disconnect the holder and capacity recovers.
     c = connect(address)
@@ -210,6 +143,7 @@ def phase_capacity(address, holders=64):
             release(c, h)
         release(c, new)
         # Fill again then drop the connection entirely.
+        dropped = time.monotonic()
         abandoned = [acquire(c) for _ in range(64)]
         c.close_sync(None)
     finally:
@@ -218,7 +152,7 @@ def phase_capacity(address, holders=64):
     # Upstream disconnect must release all leases promptly.
     probe = connect(address)
     try:
-        deadline = time.monotonic() + 5
+        deadline = dropped + 5
         got = None
         while time.monotonic() < deadline:
             try:
@@ -231,7 +165,10 @@ def phase_capacity(address, holders=64):
         assert 'orientation' in view['operations'], view
         # The disconnected client's handle is no longer usable.
         assert denied(probe, 'Release', '(s)', (abandoned[0],))
-        release(probe, got)
+        recovered = [got]+[acquire(probe) for _ in range(63)]
+        assert len(set(recovered)) == 64 and time.monotonic()<deadline
+        for h in recovered:
+            release(probe, h)
     finally:
         probe.close_sync(None)
     return holders
@@ -239,12 +176,14 @@ def phase_capacity(address, holders=64):
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == '--worker':
-        worker(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
+        worker(sys.argv[2])
         return
-    levels = [2, 4, 8, 16, 32]
-    with private_bus() as (address, _):
+    if not __debug__:
+        raise RuntimeError('assertions required')
+    levels = [2, 4, 8, 16, 32, 64]
+    with daemon() as (address, _), service(address):
         for n in levels:
-            count, names = phase_concurrent(address, n)
+            count, names = phase_concurrent(address, n, int(os.getenv('BUS_SEED','2404'))+n)
             print(f'{count} concurrent independent clients: distinct ownership OK')
         phase_capacity(address)
         print('capacity exhaustion/recovery and disconnect cleanup OK')

@@ -83,8 +83,10 @@ class Endpoint:
 
 def serve():
     bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    bus.set_exit_on_close(False)
     endpoint = Endpoint(bus, fixture())
     loop = GLib.MainLoop()
+    bus.connect("closed", lambda *_: loop.quit())
     xml = (ROOT / 'nuclear/hardware1.xml').read_text()
     info = Gio.DBusNodeInfo.new_for_xml(xml).interfaces[0]
     obj = bus.register_object(PATH, info, endpoint.dispatch, None, None)

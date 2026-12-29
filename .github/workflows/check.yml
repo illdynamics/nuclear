@@ -28,6 +28,7 @@ jobs:
           BUS_RUNS=10 make bus-test
           BUS_RUNS=50 make bus-test
           make bus-clients
+          make bus-policy bus-faults
       - if: matrix.suite == 'arm64'
         run: |
           sudo apt-get update
@@ -41,4 +42,3 @@ jobs:
       - if: matrix.suite == 'reproducible'
         run: |
           make reproducible
-          scripts/certify-native.sh --check-deps

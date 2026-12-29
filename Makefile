@@ -21,6 +21,11 @@ BUS_RUNS ?= 10
 bus-local:
 	PYTHONPATH=. $(BUS_PYTHON) tests/bus_local.py
 	PYTHONPATH=. $(BUS_PYTHON) tests/bus_boundary.py
+.PHONY: bus-policy bus-faults
+bus-policy:
+	PYTHONPATH=. $(BUS_PYTHON) tests/bus_faults.py policy
+bus-faults:
+	PYTHONPATH=. $(BUS_PYTHON) tests/bus_faults.py faults
 bus-clients:
 	PYTHONPATH=. $(BUS_PYTHON) tests/bus_clients.py
 bus-test: bus-local
