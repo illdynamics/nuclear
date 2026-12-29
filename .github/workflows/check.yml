@@ -1,5 +1,5 @@
 name: Linux host
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -8,13 +8,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [native, bus, arm64, sanitizer, reproducible]
+        suite: [native, bus, isolation, arm64, sanitizer, reproducible]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - if: matrix.suite == 'native'
         run: |
+          python3 tools/release_check.py
           make check
           make demo
           make cli-test
@@ -27,6 +28,10 @@ jobs:
           BUS_RUNS=1 make bus-test
           BUS_RUNS=10 make bus-test
           BUS_RUNS=50 make bus-test
+      - if: matrix.suite == 'isolation'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0
           make bus-clients
           make bus-policy bus-faults
       - if: matrix.suite == 'arm64'
@@ -42,3 +47,22 @@ jobs:
       - if: matrix.suite == 'reproducible'
         run: |
           make reproducible
+  diamond:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/diamond-final/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dbus-daemon libglib2.0-bin python3-gi gir1.2-glib-2.0 gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu
+          scripts/certify-native.sh --check-deps
+          scripts/certify-native.sh --full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certification-${{ github.sha }}
+          path: out/certification/
+          if-no-files-found: error

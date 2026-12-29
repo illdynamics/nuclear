@@ -183,6 +183,7 @@ reports/v024/RESULTS.md
 reports/v024/certification.json
 reports/v024/certification.md
 scripts/certify-native.sh
+scripts/certify.py
 tests/bus_boundary.py
 tests/bus_clients.py
 tests/bus_faults.py
@@ -203,6 +204,7 @@ tools/bus-test.sh
 tools/cli_check.py
 tools/inspect_ramdisk.py
 tools/package.py
+tools/release_check.py
 tools/reports.py
 tools/reproduce.py
 tools/review-test.sh
