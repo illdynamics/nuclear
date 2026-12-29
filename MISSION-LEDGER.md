@@ -17,3 +17,12 @@
 - **Exact next action:** run `scripts/certify-native.sh --bus-runs 50` on a native
   Linux host to close LSan + reproducibility.
 - **Logs:** reports/v024/RESULTS.md, /tmp/nuclear-cert-run/.
+
+## v0.2.4 verification checkpoint
+
+- **Current commit:** 3dabeda.
+- **Remote main:** 3dabeda (pushed).
+- **CI run:** 52575842743 — all five Linux host matrix jobs PASS.
+- **Native tests:** 71 PASS; CLI 51 checks PASS; `make sanitize` PASS.
+- **Package:** `dist/NUCLEAR-v0.2.4.zip` built and checksum verified.
+- **Exact next action:** create annotated `v0.2.4` tag, publish GitHub release assets, and verify remote state.
