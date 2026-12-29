@@ -115,11 +115,16 @@ def gate(name, command, reason='', *, extended=False, timeout=240):
         status = 'BLOCKED'
     rows.append(dict(gate=name,command=command,status=status,exit=code,log=log.name,
                      seconds=round(time.monotonic()-t,3),detail=detail[-900:]))
+    if name.startswith('live-'):
+        for entry in detail.splitlines():
+            if entry.startswith('{"requested"'):
+                print(entry,flush=True)
     print(status,name,flush=True)
 
 
 with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
     os.environ['TMPDIR'] = str(Path(work).resolve())
+    # The host compiler, probes and each mandatory runtime have separate evidence.
     gate('toolchain','env '+cc+' --version',native)
     gate('native','make test',native)
     gate('selector','make -C doctor test',native)
@@ -147,12 +152,17 @@ with tempfile.TemporaryDirectory(prefix='nc-cert-') as work:
     gate('reproducible','make reproducible',linux or native,extended=True,timeout=600)
 counts = Counter(r['status'] for r in rows)
 complete = not args.smoke and counts['PASS']==len(rows)
-report = dict(version=Path('VERSION').read_text().strip(), host=distro, machine=platform.machine(),
+commit = None
+if Path('.git').exists() and shutil.which('git'):
+    commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    if subprocess.check_output(['git','status','--porcelain','--untracked-files=no']):
+        commit += ' (modified)'
+report = dict(commit=commit,version=Path('VERSION').read_text().strip(), host=distro, machine=platform.machine(),
               compiler=cc, bus_python=bus, mode='smoke' if args.smoke else 'full',
               certified=complete, totals={k:counts[k] for k in ('PASS','FAIL','BLOCKED','NOT RUN')},
               seconds=round(time.monotonic()-start,3), gates=rows)
 (out/'certification.json').write_text(json.dumps(report,indent=2)+'\n')
-lines = [f"# NUCLEAR {report['version']} · {report['mode']}",'',distro,'',
+lines = [f"# NUCLEAR {report['version']} · {report['mode']}",'',distro,'',f'Commit {commit or "archive, see SHA256SUMS"}','',
          f"Certified **{complete}** · {dict(counts)}",'','|Gate|Result|Command|','|---|---|---|']
 lines += [f"|[{r['gate']}]({r['log']})|{r['status']}|`{r['command']}`|" for r in rows]
 (out/'certification.md').write_text('\n'.join(lines)+'\n')

@@ -1,6 +1,6 @@
 # Samsung integration handoff · v0.3
 
-**Ready for offline intake planning.** No driver, firmware, device dump or code was harvested. No automatic import, deployment authority or physical clearance is present. Resolve the private bus and ARM64 verification gaps before treating this as a certified base.
+**Ready for offline intake planning.** No driver, firmware, device dump or code was harvested. No automatic import, deployment authority or physical clearance is present. Check the [Diamond gates](docs/PATCH-024.md) and require a passing full run for this revision before scavenging. Historic platform restrictions apply only to the hosts that reported them.
 
 ## Intake contract
 
@@ -50,4 +50,4 @@ python3 -m nuclear gate lab/intake --level phone
 
 Follow the ten steps in tests/test_v022.py, class Intake. The R1 record hardware/components/lab-motion.json depends on accel. R2 hardware/families/lab.json suggests iio. R3 devices/lab/intake.json retains iio and adds motion. Both parts, an explicit synthetic kernel ABI and a matching board identity appear in examples/ports/intake.json. The test substitutes the decoder's recorded compatible list, checks the exact assembly order and provider candidates, compares reuse against lab/alpha and tests the independent grant and observation path. The estimate is explicitly synthetic. Removing the base part blocks assembly. A firmware mismatch excludes the affected provider. The checklist and release denial survive a successful request. Inspect reports/intake.json for the complete comparison.
 
-For future Exynos implementations keep downstream Linux 4.14 adapters and mainline equivalents in separate reviewed provider records. Use the same versioned semantics only after verifying units, timestamp domain, calibration and output compatibility. Keep private calibration and firmware bytes out of the source tree. No synthetic evidence or authorization migrates into either Samsung board. Repeat qualification for each exact device and build. Review reports/v022/RESULTS.md before assuming the foundation has passed all gates.
+For future Exynos implementations keep downstream Linux 4.14 adapters and mainline equivalents in separate reviewed provider records. Use the same versioned semantics only after verifying units, timestamp domain, calibration and output compatibility. Keep private calibration and firmware bytes out of the source tree. No synthetic evidence or authorization migrates into either Samsung board. Repeat qualification for each exact device and build. Use the current full certification report for generic readiness. The v0.2.2 reports are historical.

@@ -1,133 +1,101 @@
-# NUCLEAR v0.2.4 · source inventory hardening
+# NUCLEAR v0.2.4 · Diamond Foundation
 
-This release hardens source packaging after the v0.2.3 release validation caught
-a missing source-manifest entry. The native D-Bus, sanitizer and ARM64 foundation
-from v0.2.3 is unchanged. The public Hardware1 XML, profile schemas, evidence gates
-and CLI contracts are unchanged. Doctor stays at 0.2.
+## Verify this checkout
 
-## Mission objective
-
-Validate and package the complete NUCLEAR source tree without a missing-path
-regression, preserve the certified v0.2.3 behavior, and publish a clean v0.2.4
-release from the verified main branch.
-
-## v0.2.4 changes
-
-- `tools/package.py` validates every `SOURCES` entry before opening the ZIP and
-  reports the exact missing path set.
-- `tests/test_v022.py` adds a native regression for source-manifest completeness.
-- The source-manifest guard runs before packaging and reproducibility, so a
-  deleted or misplaced file cannot turn into a late `FileNotFoundError` or a
-  release artifact with a silent gap.
-- The v0.2.3 native D-Bus, sanitizer and ARM64 certification remains the basis
-  for this release; no runtime behavior was weakened.
-
-## Previous certification blockers and root causes
-
-v0.2.2 reported 11 of 18 gates. The blockers were:
-
-| Blocker | Root cause found |
-|---|---|
-| 50 private sessions | Host denied AF_UNIX; also `dbus-run-session` requires a desktop session bus on macOS |
-| Caller and resource isolation | No independent-process client harness existed |
-| D-Bus lifecycle and concurrency | Same, plus no concurrent client stress test |
-| Freestanding ARM64 | `tools/arm64.sh` called unprefixed `readelf`, failing on cross toolchains that ship only target-prefixed binutils |
-| ARM64 Linux static build | Same binutils resolution; `doctor/ramdisk.py` also assumed unprefixed `readelf` |
-| Target ELF and ramdisk inspection | Same; no target artifact was produced |
-| LeakSanitizer | Darwin ASan reports `detect_leaks is not supported on this platform` |
-
-Additional portability defects found and fixed during native execution:
-
-- `nuclear/safe.py` walked `/var` through macOS's `/var -> private/var`
-  symlink and refused it (`NotADirectoryError`), failing 7 of 70 tests on
-  hosts whose system temp root is a symlink alias. The fixed system prefix is
-  now resolved once, while every component below it is still opened with
-  `O_NOFOLLOW`.
-- `doctor/Makefile` and `tools/sanitize.sh` passed `-no-pie` unconditionally;
-  Darwin Clang rejects it. The flag is now applied only on Linux ELF hosts.
-- The private D-Bus harness only used `dbus-run-session`; on hosts whose
-  launcher requires a desktop session bus it now starts an isolated
-  `dbus-daemon` on a private unix socket instead.
-
-## D-Bus implementation corrections
-
-- `nuclear/bus.py` handles `SIGINT` and `SIGTERM` with identical cleanup
-  (remove sources, unsubscribe, unregister object, unown name, revoke grants).
-- No change to interface names, object paths, method signatures, signal
-  signatures, error names or introspection XML.
-- Caller identity is always the bus-assigned unique name (`Gio.dbus_is_unique_name`);
-  ownership material supplied in request data is never trusted.
-
-## Concurrency and lifecycle certification
-
-- `tests/bus_clients.py` runs 2, 4, 8, 16 and 32 independent client processes,
-  each with its own D-Bus connection, over a genuine private bus.
-- Verifies distinct ownership, cross-client release refusal, capacity
-  exhaustion at 64 leases, capacity recovery after release, full cleanup after
-  provider/client disconnect, and service health after stress.
-- Uses explicit readiness handshakes (pipes) instead of sleeps.
-
-## Security corrections
-
-- Safe-path walker no longer trusts symlinked system prefixes on Linux either;
-  it resolves only the fixed system prefix and never follows symlinks below it.
-- `tests/test_patch.py::test_ancestor_symlink` continues to prove an untrusted
-  ancestor symlink is refused.
-
-## Sanitizer results
-
-- ASan + UBSan (`-fno-sanitize-recover=all`) pass in an isolated tree on the
-  C suite and all 71 host tests.
-- LeakSanitizer runs and passes on Linux CI (`ASAN_OPTIONS=detect_leaks=1
-  make sanitize`, v0.2.3 run 52569747190); the v0.2.4 native suite revalidates
-  the same sanitizer gate on macOS/APIs without Darwin leak detection.
-
-## ARM64 build results
-
-- `make arm64` (freestanding): AArch64 ELF64 objects, expected archive members
-  and exports; no dynamic linkage.
-- `make arm64-linux`: static AArch64 Linux `lab-init` and `doctor-agent`,
-  inspected from the actual newc ramdisk; embedded binaries match the
-  standalone executables.
-- No ARM64 execution or physical-device qualification is claimed.
-
-## Reproducibility results
-
-- `make package` produces a deterministic source ZIP with internal checksums.
-- `make reproducible` requires `make lab`, which needs Linux static libc and
-  `sys/prctl.h`; it passes on Linux CI (v0.2.3 run 52569747190) and is BLOCKED
-  on Darwin. The v0.2.4 package guard is exercised on the native host.
-
-## Certification script
-
-Run `scripts/certify-native.sh`:
+Use a native Linux host, GNU Make, Python 3.10+, GCC, static libc, binutils,
+OpenSSL, PyGObject, Gio, gdbus and dbus-daemon. The two AArch64 gates also
+need cross binutils, GCC and a target sysroot with glibc headers and libc.a.
+On Fedora, use the distribution packages with the optional explicit
+`scripts/certify-native.sh --install-deps --check-deps`. A bare cross compiler
+can build freestanding objects but may lack target libc. Set ARM_CC to an
+installed Linux cross GCC with the correct sysroot in that case. No test
+installs bus policy, opens a phone or executes a target binary.
 
 ```sh
 scripts/certify-native.sh --check-deps
-scripts/certify-native.sh --report-dir reports/certify
+scripts/certify-native.sh --smoke
 scripts/certify-native.sh --full
 ```
 
-The script never touches the desktop or system D-Bus, never reboots, flashes
-or repartitions, and returns nonzero when any mandatory gate fails or is
-blocked. It writes `certification.json` and `certification.md` plus per-gate
-logs under the report directory.
+The default is full. Smoke runs one private trial and marks extended work
+NOT RUN. Only full mode can set certified=true. A failed or blocked attempted
+gate returns nonzero. Read out/certification/certification.md and the JSON
+and logs alongside it. Use --report-dir for separate runs. Keep the checkout
+stable throughout. Full mode takes roughly an hour because every trial waits
+for a real five-second lease. GitHub's Linux host workflow has a separate
+full job for manual dispatch and diamond-final/ branches. Normal push jobs
+exercise stages through 50, isolation, policy, faults, native and cross builds,
+sanitizers and independent packaging. A green short workflow alone is insufficient.
 
-## Compatibility implications
+## Comparison and scope
 
-None for the public Hardware1 XML, profile schemas, evidence gates or CLI. The
-only behavior change is that the safe-path walker now tolerates hosts whose
-system temp root is a symlink alias, while still refusing untrusted symlinks.
+The supplied attachment was a brief. GitHub b79ff1ba supplied the v0.2.3
+baseline (199 files). Main 78929344 already identified as v0.2.4 and added a
+source inventory guard. Both were materialized by Git blob and kept separate.
+See the [earlier inventory checkpoint](../reports/v024/INVENTORY-CHECKPOINT.md)
+and [historical native report](../reports/v024/RESULTS.md). Those describe
+previous code. The current run's external report identifies its tested tree.
+Doctor retains its independent 0.2 protocol. Hardware1 XML is unchanged.
 
-## Remaining limitations
+| Check | v0.2.3 | Inventory checkpoint | Diamond candidate |
+|---|---|---|---|
+| Host regression | 70 | 71 | 81 |
+| CLI and selector | 51 and 294,912 | same | same |
+| Private bus | historical 1+10+50+100 | previous scope | 1+10+50+100+500 required |
+| Independent clients | up to 32 | up to 32 | 64 plus a separate mixed workload |
+| Release | 199 paths | missing-file check | exact Git inventory, modes and extracted tests |
 
-- LeakSanitizer and `make reproducible` (via `make lab`) require a native
-  Linux host; both PASS on Linux CI and are BLOCKED on Darwin/macOS.
-- No Samsung component import and no physical-device qualification.
+## Corrections and regression evidence
 
-## Samsung scavenging readiness
+- The driver used a blocking read inside a timeout loop, let workers go
+  before probing foreign handles, ignored failed exits and could skip daemon
+  cleanup on an exception. Pipe frames now have monotonic deadlines, explicit
+  barriers and bounded lengths. The parent measures saturation before
+  releasing anyone. Every owner must release successfully and reject a replay.
+  Harness tests cover silent and partial writers, EOF and parent failure.
+- Real trials use one explicit private address, one daemon and one supervised
+  trial group. Progress includes attempted, failed, consecutive, reaped and
+  cleaned counts. The first failure ends that stage without retries. Set
+  BUS_SEED to replay client order and mixed actions. A disconnect must restore
+  all 64 slots before natural expiry. Mixed clients also exercise replacement,
+  conflict, disconnect and expiry. Grant withdrawal and provider restart run
+  against the broker and local Gio boundary because neither is exported.
+- Fault tests stop only a private child service, kill a caller after flush,
+  abandon held resources, exercise failed daemon initialization and terminate
+  the test daemon. The service now cleans up on connection closure. A missing
+  listen element in the first restricted bus fixture caused a real CI failure.
+  The corrected fixture passes both allowed and denied calls.
+- Invalid manifest shapes previously reached indexing, regex and string
+  operations unchecked. Disallowed Unicode formatting in notes, control text
+  in purpose fields, an empty relative path at the temp root and integer
+  overflow during energy validation have regression coverage. Only fixed
+  Darwin aliases are recognized. TMPDIR no longer defines trusted ancestors.
+  Provider failure removes affected leases. Test seeds 240471 and 240481 cover
+  1,500 mutations and 1,200 modeled operations respectively.
+- The old certifier could omit blocked rows and certify an incomplete run.
+  Current gates record exact commands, return codes, bounded log excerpts
+  and independent dependency failures. ASan and UBSan run together. LSan
+  separately requires leak detection. ARM64 checks include entry point,
+  little-endian ELF64, static linkage and the actual newc executables.
+- ZIP mode normalization formerly disabled the standalone script. Packaging
+  preserves its executable bit, validates the sidecar and internal manifest
+  and checks extracted binaries and tests. Independent trees vary path,
+  timestamp, modes, insertion order and Python hash seed. An incremental
+  rebuild must also reproduce the lab archive.
 
-The generic foundation, synthetic intake rehearsal and provider selection are
-unchanged and verified. Android/Samsung hardware scavenging can begin.
+## Verification checkpoint and limitations
 
-See the [v0.2.4 verification report](../reports/v024/RESULTS.md).
+Local Debian passed 18 of 29 command groups on the engineering snapshot.
+AF_UNIX returned EPERM, LSan reported a fatal runtime tracing error and
+AArch64 GCC and Clang were absent. All 11 affected groups remain explicitly
+blocked there. On Linux CI [run 52579036411](https://github.com/illdynamics/nuclear/actions/runs/52579036411)
+the 64-client mixed stress, policy and fault job, both ARM builds, sanitizer,
+native and reproducibility jobs passed at 940b147b. Earlier Linux
+[run 52569747190](https://github.com/illdynamics/nuclear/actions/runs/52569747190)
+verified the historic sanitizer and reproducibility jobs at d41a25f8.
+Use the separate final report for the exact release commit, trial counts,
+BAM decisions and final verdict. A missing full report means HOLD.
+
+No device or production identity has been qualified. Continue only offline
+planning pending a complete matching full run. Any subsequent scavenging
+requires separate authorization and device-specific evidence.

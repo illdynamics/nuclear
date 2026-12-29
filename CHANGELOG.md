@@ -1,3 +1,10 @@
+# NUCLEAR v0.2.4 · Diamond Foundation
+
+- Bound private bus supervision, enforce the active ownership barrier, stress 64 clients and add isolated policy and fault tests.
+- Reject invalid manifests, unsafe Unicode, excessive energy values and untrusted temporary path aliases.
+- Verify the executable source archive after extraction. Require 500 consecutive sessions in the full native suite.
+- Retain the Hardware1 schema and Doctor 0.2. See [verification](docs/PATCH-024.md).
+
 # NUCLEAR v0.2.4 · source inventory hardening
 
 - `tools/package.py` now fails before ZIP construction when a listed source path is missing, with the missing paths in the error message.

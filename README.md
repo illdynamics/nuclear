@@ -10,14 +10,19 @@ One native Linux service layer, reusable hardware profiles, and an integrated **
 
 ## Start here
 
+For Diamond certification run `scripts/certify-native.sh --full` on native
+Linux. For development use `scripts/certify-native.sh --smoke`. Check the
+commit and mode in the accompanying evidence before relying on any result.
+Generated reports go under `out/certification/`. Doctor stays at v0.2.
+
 - [v0.2.4 quick start and verification commands](docs/PATCH-024.md)
-- [Current verification report](reports/v024/RESULTS.md)
+- [Earlier inventory release report](reports/v024/RESULTS.md)
 - [Samsung integration checklist](SAMSUNG-SCAVENGAGEDDON-READINESS.md)
 
 - Read the [v0.2 engineering guide](docs/FOUNDATION.md) and [migration notes](CHANGELOG.md).
 - Open [Nuxel Doctor](reports/doctor.html) in a browser for a simulated keyboard preview.
 - Inspect [2027 targets](docs/ROADMAP.md), [port reports](reports/ports.json) and [reuse comparisons](reports/reuse.json).
-- Review [test results](reports/v024/RESULTS.md) and [security findings](docs/SECURITY.md) before extending the system.
+- Review [Diamond verification](docs/PATCH-024.md) and [security findings](docs/SECURITY.md) before extending the system.
 
 ```sh
 python3 -m nuclear port samsung/beyond2lte
@@ -74,7 +79,7 @@ Keep device dumps, enrollment data, keys and calibration outside the repository.
 | Run optional Gio and live D-Bus smoke tests | `make bus-test` |
 | Remove compiled artifacts | `make clean` |
 
-For the optional session bus, install the distribution's Python 3 GI bindings, Gio, gdbus and dbus-run-session. The test uses /usr/bin/python3. Run only the in-process check with `PYTHONPATH=. /usr/bin/python3 tests/bus_local.py`. The session service exposes synthetic motion only.
+For the optional session bus, install the distribution's Python 3 GI bindings, Gio, gdbus and dbus-daemon. The test uses /usr/bin/python3. Run only the in-process check with `PYTHONPATH=. /usr/bin/python3 tests/bus_local.py`. The session service exposes synthetic motion only.
 
 ## Architecture
 
