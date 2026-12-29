@@ -84,6 +84,8 @@ The three runtime plans share a policy implementation. Lean considers one config
 The lab harness accepts `menu`, `shortcut`, `once`, `failures`, `bad-a`, `bad-both` and `vendor`. Vendor priority passes through without opening Doctor. A real port must provide an authorized boot hook, verified image bytes, persistent attempt state and an OEM escape route. The double tap is scoped to the NUCLEAR welcome screen. No Bixby key is required.
 
 - [Architecture and porting guide](docs/ARCHITECTURE.md)
+- [Architecture plan (PDF)](docs/architecture-plan.pdf)
+- [Technical design (PDF)](docs/technical-design.pdf)
 - [Recovery integration and virtual machines](docs/RECOVERY.md)
 - [Doctor component manual](doctor/README.md)
 - [Evidence and testing](docs/VALIDATION.md)
