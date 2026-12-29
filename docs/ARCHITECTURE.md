@@ -60,3 +60,14 @@ The optional org.nuxel.Hardware1 interface uses the bus sender, accepts no calle
 6. Apply exactly one measured mounting transform. A signed axis permutation maps raw axes to device right, top and outward. Flat or unstable observations keep the last display result. A new pose must last at least 150 ms with gaps below the reset threshold. Verify lock, wake, input coordinates and the compositor on each board. Retire the downstream adapter only after every consumer has a tested replacement and restore path.
 
 For the next family, compare the G7 Power peripheral-only source with the Fairphone 3 dual-role declaration. Neither demonstrates USB host power. Compare OnePlus 6, 6T and POCO F1 shared dependencies independently of panel and firmware. Treat Mustang as boot and recovery research first. Device IDs and notes are research labels from the design, not detection rules.
+
+## Hardware1 lifecycle in v0.2.4
+
+The private daemon assigns each sender a unique connection name. Endpoint grants
+only synthetic motion on demand and retains grants only for active callers.
+The serialized broker enforces a global 64-lease ceiling. The sensor hub can
+multiplex compatible readers. A provider restart invalidates its observation,
+and a fresh heartbeat after cooldown is required. A disconnected peer loses
+its grants. Expiry emits a directed Revoked signal to the affected owner.
+The service exits on name loss or bus closure. There is no client method for
+grant mutation, provider control or raw sensor access. See [policy](SECURITY.md).

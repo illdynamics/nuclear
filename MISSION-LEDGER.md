@@ -1,3 +1,7 @@
+# NUCLEAR v0.2.4 · Mission ledger
+
+Diamond work extends the 71 reported historical BAMs. See the accompanying commit-specific certification report for new awards. The following checkpoint predates Diamond.
+
 # NUCLEAR v0.2.4 mission ledger
 
 - **Current phase:** Final certification (Phase 11).
