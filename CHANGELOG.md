@@ -1,3 +1,12 @@
+# NUCLEAR v0.2.7 · BAMALIZER
+
+- Close the generic foundation: 500-trial and 1,000-trial private D-Bus endurance, complete
+  native Linux certification, comparative performance evidence, certifier self-verification
+  (19 fixture tests) and published release integrity.
+- Reject invalid UTF-8 in recorded text exports as a bounded `ValueError` (`nuclear/decode.py`).
+- README: repository view counter and live CI/CD workflow badge beneath the logo.
+- See [the release guide](docs/PATCH-027.md) and `reports/v027/`.
+
 # NUCLEAR v0.2.6 · CRYSTALLIZA
 
 - Bind certification to the source revision, gate set, log and archive digests. Prevent recursive self-tests.

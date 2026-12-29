@@ -1,0 +1,578 @@
+[
+  {
+    "id": "auth-owner-compare",
+    "subsystem": "D-Bus/session",
+    "intent": "accept any caller as owner",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": " test_model_10k\n    with self.assertRaises(Refused):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-6a2jj41d/src/tests/test_v025.py\", line 199, in test_model_10k\n    self.fail(f'seed={seed} step={step} history={history[-4:]}')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: seed=250025 step=3 history=[(0, 'take', 'd'), (1, 'take', 'c'), (2, 'take', 'b'), (3, 'forged', 'a')]\n\n----------------------------------------------------------------------\nRan 107 tests in 1.643s\n\nFAILED (failures=139)\n"
+  },
+  {
+    "id": "auth-grant-check",
+    "subsystem": "D-Bus/session",
+    "intent": "skip permission check",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "............................F.\n======================================================================\nFAIL: test_operation_permission_independent_of_provider (test_v026.Boundaries.test_operation_permission_independent_of_provider)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-7fgfabcr/src/tests/test_v026.py\", line 21, in test_operation_permission_independent_of_provider\n    with self.assertRaises(Refused):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.941s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "auth-release-owner",
+    "subsystem": "D-Bus/session",
+    "intent": "release foreign handle",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "te', minimum=0, seconds=5, prefer='', capability='', output='', max_energy=None), provider='iio', expires=5, generation=3)}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-_cqr0yha/src/tests/test_v025.py\", line 199, in test_model_10k\n    self.fail(f'seed={seed} step={step} history={history[-4:]}')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: seed=250025 step=3 history=[(0, 'take', 'd'), (1, 'take', 'c'), (2, 'take', 'b'), (3, 'forged', 'a')]\n\n----------------------------------------------------------------------\nRan 107 tests in 1.822s\n\nFAILED (failures=881)\n"
+  },
+  {
+    "id": "auth-endpoint-sender",
+    "subsystem": "D-Bus/endpoint",
+    "intent": "accept non-unique sender",
+    "command": "env PYTHONPATH=tests:. /usr/bin/python3 tests/bus_boundary.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-7n0tni3t/src/tests/bus_boundary.py\", line 25, in <module>\n    invoke('spoof','Describe',deny=True)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-7n0tni3t/src/tests/bus_boundary.py\", line 16, in invoke\n    assert reply.return_dbus_error.called == deny\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "id": "auth-generation",
+    "subsystem": "D-Bus/generation",
+    "intent": "ignore generation mismatch",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "d):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n======================================================================\nFAIL: test_generation_mismatch_rejected (test_v025.Authorization.test_generation_mismatch_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-jcfl8q7c/src/tests/test_v025.py\", line 54, in test_generation_mismatch_rejected\n    with self.assertRaises(Refused):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.899s\n\nFAILED (failures=3)\n"
+  },
+  {
+    "id": "cap-off-by-one",
+    "subsystem": "broker/capacity",
+    "intent": "allow 65 leases",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "ith self.assertRaises(Refused):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n======================================================================\nFAIL: test_64_then_65_refused (test_v025.Capacity.test_64_then_65_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-n3uir022/src/tests/test_v025.py\", line 84, in test_64_then_65_refused\n    with self.assertRaises(Refused) as ctx:\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.928s\n\nFAILED (failures=3)\n"
+  },
+  {
+    "id": "cap-count-two",
+    "subsystem": "broker/capacity",
+    "intent": "only allow 63 leases",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "-------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-v1tpok6r/src/tests/test_v025.py\", line 82, in test_64_then_65_refused\n    held = [b.acquire('a', ROT) for _ in range(64)]\n            ~~~~~~~~~^^^^^^^^^^\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-v1tpok6r/src/nuclear/broker.py\", line 65, in locked\n    return method(self, *args, **kwargs)\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-v1tpok6r/src/nuclear/broker.py\", line 239, in acquire\n    raise Refused('busy')\nnuclear.broker.Refused: busy\n\n----------------------------------------------------------------------\nRan 107 tests in 1.935s\n\nFAILED (errors=3)\n"
+  },
+  {
+    "id": "expire-no-drop",
+    "subsystem": "broker/expiry",
+    "intent": "never expire leases",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "'79894fb0eb8549e7a5ae74defddb3fe5': ('a', 8),\n   'efcc46281a9a46c4bbc85000d26e2b15': ('c', 8)}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-z7qhcish/src/tests/test_v025.py\", line 199, in test_model_10k\n    self.fail(f'seed={seed} step={step} history={history[-4:]}')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: seed=250025 step=35 history=[(32, 'disconnect', 'd'), (33, 'forged', 'b'), (34, 'advance', 'a'), (35, 'advance', 'd')]\n\n----------------------------------------------------------------------\nRan 107 tests in 2.058s\n\nFAILED (failures=713, errors=360)\n"
+  },
+  {
+    "id": "expire-boundary",
+    "subsystem": "broker/expiry",
+    "intent": "treat expiry boundary as live",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "                                             ^\n\n-  'e37b620e004b47569b8e1fdb499a8ad8': ('c', 5)}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-ni9sfa3z/src/tests/test_v025.py\", line 199, in test_model_10k\n    self.fail(f'seed={seed} step={step} history={history[-4:]}')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: seed=250025 step=35 history=[(32, 'disconnect', 'd'), (33, 'forged', 'b'), (34, 'advance', 'a'), (35, 'advance', 'd')]\n\n----------------------------------------------------------------------\nRan 107 tests in 1.708s\n\nFAILED (failures=400, errors=1)\n"
+  },
+  {
+    "id": "tick-ignored",
+    "subsystem": "broker/expiry",
+    "intent": "no expiry on tick",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": ",\n   'c12aad824e23402c8ba332a831e67527': ('d', 5),\n   'cde0eca28bc14c5d93a69871906dc756': ('a', 5)}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-u9lwsf92/src/tests/test_v025.py\", line 199, in test_model_10k\n    self.fail(f'seed={seed} step={step} history={history[-4:]}')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: seed=250025 step=18 history=[(15, 'advance', 'b'), (16, 'take', 'b'), (17, 'take', 'a'), (18, 'disconnect', 'b')]\n\n----------------------------------------------------------------------\nRan 107 tests in 1.940s\n\nFAILED (failures=597, errors=594)\n"
+  },
+  {
+    "id": "max-energy-bound",
+    "subsystem": "broker/budget",
+    "intent": "overrun max_energy by 1",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": ".....................................................................F..................\n======================================================================\nFAIL: test_energy_and_quality_bounds (test_v025.Capacity.test_energy_and_quality_bounds)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-3a4jdsrz/src/tests/test_v025.py\", line 113, in test_energy_and_quality_bounds\n    with self.assertRaises(Refused):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.937s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "quality-bound",
+    "subsystem": "broker/quality",
+    "intent": "accept quality below minimum",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Refused not raised\n\n======================================================================\nFAIL: test_energy_and_quality_bounds (test_v025.Capacity.test_energy_and_quality_bounds)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-qukam_ud/src/tests/test_v025.py\", line 120, in test_energy_and_quality_bounds\n    with self.assertRaises(Refused):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.942s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "busy-skip",
+    "subsystem": "broker/exclusive",
+    "intent": "skip exclusive busy check",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "n(wins),1)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nAssertionError: 40 != 1\n\n======================================================================\nFAIL: test_exclusive_and_ownership (test_policy.Policy.test_exclusive_and_ownership)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-buzef3lk/src/tests/test_policy.py\", line 65, in test_exclusive_and_ownership\n    with self.assertRaisesRegex(Refused,'busy'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: Refused not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.878s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "grant-cleanup",
+    "subsystem": "broker/lifecycle",
+    "intent": "disconnect leaves grant",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "': ('b', 6),\n-  'f79c0036ce8b4495b4c24760365dd292': ('b', 5),\n   'ffb0b92f2b8d423cb6d241cfa176a869': ('a', 5)}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-j4ggho1i/src/tests/test_v025.py\", line 199, in test_model_10k\n    self.fail(f'seed={seed} step={step} history={history[-4:]}')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: seed=250025 step=18 history=[(15, 'advance', 'b'), (16, 'take', 'b'), (17, 'take', 'a'), (18, 'disconnect', 'b')]\n\n----------------------------------------------------------------------\nRan 107 tests in 2.159s\n\nFAILED (failures=1102)\n"
+  },
+  {
+    "id": "disconnect-reconcile",
+    "subsystem": "D-Bus/endpoint",
+    "intent": "NameOwnerChanged ignored",
+    "command": "env PYTHONPATH=tests:. /usr/bin/python3 tests/bus_boundary.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-_5jpp5yf/src/tests/bus_boundary.py\", line 35, in <module>\n    assert key not in broker.leases and a not in broker.grants\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "id": "provider-loss-quarantine",
+    "subsystem": "broker/provider",
+    "intent": "no quarantine on failure",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "': Observation(valid=True, quality=90, energy=14, time=0), 'network': Observation(valid=True, quality=90, energy=5, time=0), 'onboard': Observation(valid=True, quality=90, energy=3, time=0), 'softisp': Observation(valid=True, quality=90, energy=7, time=0), 'software-audio': Observation(valid=True, quality=90, energy=13, time=0), 'ssp': Observation(valid=True, quality=90, energy=2, time=0), 'usb': Observation(valid=True, quality=90, energy=4, time=0), 'uvc': Observation(valid=True, quality=90, energy=9, time=0), 'capture': Observation(valid=True, quality=90, energy=1, time=3)}\n\n----------------------------------------------------------------------\nRan 107 tests in 1.884s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "provider-restart-cooldown",
+    "subsystem": "broker/provider",
+    "intent": "restart ignores cooldown",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "ty=90, energy=9, time=0), 'capture': Observation(valid=True, quality=90, energy=1, time=3)}\n\n======================================================================\nFAIL: test_restart (test_policy.Policy.test_restart)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-rxyu4q7t/src/tests/test_policy.py\", line 122, in test_restart\n    self.assertEqual(b.acquire('a',ROT).provider,'ssp')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'iio' != 'ssp'\n- iio\n+ ssp\n\n\n----------------------------------------------------------------------\nRan 107 tests in 1.850s\n\nFAILED (failures=3)\n"
+  },
+  {
+    "id": "restart-clears-ready",
+    "subsystem": "broker/provider",
+    "intent": "stale observation survives restart",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "14, time=11763.508488719), 'network': Observation(valid=True, quality=90, energy=5, time=11763.508490637), 'onboard': Observation(valid=True, quality=90, energy=3, time=11763.508492472), 'softisp': Observation(valid=True, quality=90, energy=7, time=11763.508494306), 'software-audio': Observation(valid=True, quality=90, energy=13, time=11763.508496307), 'ssp': Observation(valid=True, quality=90, energy=2, time=11763.508498267), 'usb': Observation(valid=True, quality=90, energy=4, time=11763.508500143), 'uvc': Observation(valid=True, quality=90, energy=9, time=11763.508501978)}\n\n----------------------------------------------------------------------\nRan 107 tests in 1.851s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "json-duplicate-keys",
+    "subsystem": "parser/json",
+    "intent": "accept duplicate JSON keys",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "ition\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_json_limits (test_patch.Patch.test_json_limits)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-0fx22gad/src/tests/test_patch.py\", line 49, in test_json_limits\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.809s\n\nFAILED (failures=4)\n"
+  },
+  {
+    "id": "json-nesting-limit",
+    "subsystem": "parser/json",
+    "intent": "relax nesting limit",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "rror):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_nesting_limit_boundary (test_v025.ParserLimits.test_nesting_limit_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-6k9wg_10/src/tests/test_v025.py\", line 209, in test_nesting_limit_boundary\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.861s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "json-collection-limit",
+    "subsystem": "parser/json",
+    "intent": "relax collection limit",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_collection_limit_boundary (test_v025.ParserLimits.test_collection_limit_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-3iqjbmvs/src/tests/test_v025.py\", line 215, in test_collection_limit_boundary\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.886s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "json-string-limit",
+    "subsystem": "parser/json",
+    "intent": "relax string limit",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "ueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_string_limit_boundary (test_v025.ParserLimits.test_string_limit_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-nq6b182b/src/tests/test_v025.py\", line 223, in test_string_limit_boundary\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.865s\n\nFAILED (failures=3)\n"
+  },
+  {
+    "id": "json-integer-limit",
+    "subsystem": "parser/json",
+    "intent": "relax integer limit",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "rror):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_integer_limit_boundary (test_v025.ParserLimits.test_integer_limit_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-dejdz7_a/src/tests/test_v025.py\", line 228, in test_integer_limit_boundary\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.862s\n\nFAILED (failures=4)\n"
+  },
+  {
+    "id": "json-control-char",
+    "subsystem": "parser/text",
+    "intent": "allow C0 control characters",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "raised\n\n======================================================================\nFAIL: test_control_characters_rejected (test_v025.ParserLimits.test_control_characters_rejected) (code=127)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-v95p33yi/src/tests/test_v025.py\", line 235, in test_control_characters_rejected\n    with self.subTest(code=code), self.assertRaises(ValueError):\n                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.873s\n\nFAILED (failures=11)\n"
+  },
+  {
+    "id": "json-nonfinite",
+    "subsystem": "parser/json",
+    "intent": "allow NaN/Infinity",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": " ValueError not raised\n\n======================================================================\nFAIL: test_nonfinite_rejected (test_v025.ParserLimits.test_nonfinite_rejected) (raw=b'-1e999')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-714p8mt9/src/tests/test_v025.py\", line 244, in test_nonfinite_rejected\n    with self.subTest(raw=raw), self.assertRaises(ValueError):\n                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.855s\n\nFAILED (failures=10, errors=2)\n"
+  },
+  {
+    "id": "safe-path-traversal",
+    "subsystem": "parser/path",
+    "intent": "allow .. in path",
+    "command": "python3 -m unittest discover -s tests -p test_v026.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "====================================================================\nFAIL: test_config_preserves_malformed_record_errors (test_v026.Boundaries.test_config_preserves_malformed_record_errors)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-ek1rwce7/src/tests/test_v026.py\", line 46, in test_config_preserves_malformed_record_errors\n    with self.assertRaisesRegex(ValueError,'unsafe path'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.044s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "safe-symlink-follow",
+    "subsystem": "parser/path",
+    "intent": "follow final symlink",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": " ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: OSError not raised\n\n======================================================================\nFAIL: test_symlink_final_component_rejected (test_v025.ParserLimits.test_symlink_final_component_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-ik4l1ssk/src/tests/test_v025.py\", line 253, in test_symlink_final_component_rejected\n    with self.assertRaises(OSError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: OSError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.861s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "decode-usb-dup",
+    "subsystem": "parser/decode",
+    "intent": "accept duplicate decoded records",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "^^^^^^^^^^\nAssertionError: (<class 'ValueError'>, <class 'KeyError'>) not raised\n\n======================================================================\nFAIL: test_dt_and_module_ambiguity (test_v022.RecordedInput.test_dt_and_module_ambiguity)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-spkv2yjz/src/tests/test_v022.py\", line 56, in test_dt_and_module_ambiguity\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.831s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "decode-config-disabled",
+    "subsystem": "parser/decode",
+    "intent": "ignore malformed disabled config",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "====================================================\nFAIL: test_config_preserves_malformed_record_errors (test_v026.Boundaries.test_config_preserves_malformed_record_errors)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-5vekhtgh/src/tests/test_v026.py\", line 44, in test_config_preserves_malformed_record_errors\n    with self.assertRaisesRegex(ValueError,'malformed disabled'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.834s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "decode-size-limit",
+    "subsystem": "parser/decode",
+    "intent": "accept oversized normalized output",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "..........F...............................................\n======================================================================\nFAIL: test_normalized_limit (test_patch.Patch.test_normalized_limit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-_p7_423s/src/tests/test_patch.py\", line 42, in test_normalized_limit\n    with self.assertRaisesRegex(ValueError,'normalized output'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.943s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "validate-graph-cycle",
+    "subsystem": "profiles/graph",
+    "intent": "accept provider cycle",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "py\", line 73, in visit\n    visit(dep)\n    ~~~~~^^^^^\n  [Previous line repeated 978 more times]\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-yc8ymwjb/src/nuclear/profiles.py\", line 50, in visit\n    require(strings(p[field]), 'invalid ' + field)\n            ~~~~~~~^^^^^^^^^^\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-yc8ymwjb/src/nuclear/profiles.py\", line 16, in strings\n    return type(xs) is list and all(type(x) is str and x for x in xs) and len(xs) == len(set(xs))\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRecursionError: maximum recursion depth exceeded\n\n----------------------------------------------------------------------\nRan 107 tests in 1.915s\n\nFAILED (errors=1)\n"
+  },
+  {
+    "id": "validate-graph-owner",
+    "subsystem": "profiles/graph",
+    "intent": "allow conflicting resource owners",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "............................................F............................................................\n======================================================================\nFAIL: test_composition (test_integration.Integration.test_composition)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-9nw5f09z/src/tests/test_integration.py\", line 65, in test_composition\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.904s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "validate-identity-board",
+    "subsystem": "profiles/identity",
+    "intent": "accept manifest for another board",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "...............................F..\n======================================================================\nFAIL: test_identity_before_composition (test_v026.Boundaries.test_identity_before_composition)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-m_1v5tws/src/tests/test_v026.py\", line 52, in test_identity_before_composition\n    with self.assertRaisesRegex(ValueError,'wrong board'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.876s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "validate-board-kind",
+    "subsystem": "profiles/identity",
+    "intent": "accept wrong profile kind",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": ".................F..\n======================================================================\nFAIL: test_identity_before_composition (test_v026.Boundaries.test_identity_before_composition)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-e3trbhzg/src/tests/test_v026.py\", line 54, in test_identity_before_composition\n    with self.assertRaisesRegex(ValueError,'wrong profile type'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.883s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "validate-architecture",
+    "subsystem": "profiles/identity",
+    "intent": "ignore architecture mismatch",
+    "command": "python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_profile_validation_edges (test_v025.ParserLimits.test_profile_validation_edges)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-u50cplrw/src/tests/test_v025.py\", line 275, in test_profile_validation_edges\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 107 tests in 1.868s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "doctor-rollback-protect",
+    "subsystem": "doctor/selector",
+    "intent": "equivalent: redundant guard; later healthy/verified checks catch it",
+    "command": "make -C doctor test",
+    "status": "EQUIVALENT",
+    "exit": 0,
+    "output": "rified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-w6cvzlhk/src/doctor'\n"
+  },
+  {
+    "id": "doctor-trial-verified",
+    "subsystem": "doctor/selector",
+    "intent": "unverified known-good admitted",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "antic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-731deyzh/src/doctor'\ntest-selector: tests/selector.c:116: main: Assertion `b.slot[b.preferred].verified && b.slot[b.preferred].healthy && b.slot[i].verified && !b.slot[i].healthy' failed.\nmake: *** [Makefile:16: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-choose-verified",
+    "subsystem": "doctor/selector",
+    "intent": "select unverified slot as recovery",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "o-pie -o test-policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-giijuaj9/src/doctor'\ntest-verified: tests/verified.c:22: main: Assertion `nc_verified(&p,&i,false,e)==routes[i]' failed.\nmake: *** [Makefile:13: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-tries-bound",
+    "subsystem": "doctor/selector",
+    "intent": "spend wrong remaining attempt counter",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "-no-pie -o test-policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-djdhocvs/src/doctor'\ntest-policy: tests/policy.c:7: save: Assertion `i==1 && n==1' failed.\nmake: *** [Makefile:15: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-metadata-ok",
+    "subsystem": "doctor/selector",
+    "intent": "select on invalid metadata",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "-pie -o test-policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-s220_ndz/src/doctor'\ntest-policy: tests/policy.c:61: main: Assertion `r==ND_FALLBACK' failed.\nmake: *** [Makefile:15: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-trial-not-preferred",
+    "subsystem": "doctor/selector",
+    "intent": "equivalent: same redundant guard as rollback-protect",
+    "command": "make -C doctor test",
+    "status": "EQUIVALENT",
+    "exit": 0,
+    "output": "rified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nrecovery state integrity, selection and interruption simulation passed\npython3 tests/protocol.py\nprotocol tests passed\npython3 tests/protocol_v025.py\nv0.2.5 protocol regressions passed\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-0acs3kbq/src/doctor'\n"
+  },
+  {
+    "id": "doctor-bridge-vendor",
+    "subsystem": "doctor/bridge",
+    "intent": "override OEM vendor request",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "1 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-lyo69rp5/src/doctor'\ntest-bridge: tests/bridge.c:22: main: Assertion `nc_recovery(&b,e,spend,NULL,&budget)==ND_PASS && budget==1' failed.\nmake: *** [Makefile:14: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-bridge-consume",
+    "subsystem": "doctor/bridge",
+    "intent": "grant one-shot without spending budget",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-hqenfiyn/src/doctor'\ntest-bridge: tests/bridge.c:27: main: Assertion `nc_recovery(&b,e,NULL,NULL,NULL)==ND_PASS' failed.\nmake: *** [Makefile:14: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-bridge-budget",
+    "subsystem": "doctor/bridge",
+    "intent": "open menu after 1-2 failures",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "1 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-2adlkldg/src/doctor'\ntest-bridge: tests/bridge.c:19: main: Assertion `nc_recovery(&b,e,spend,NULL,&budget)==ND_PASS && budget==1' failed.\nmake: *** [Makefile:14: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-verified-allowed",
+    "subsystem": "doctor/verified",
+    "intent": "ignore rollback floor on slot",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "o-pie -o test-policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-nrd7usov/src/doctor'\ntest-verified: tests/verified.c:22: main: Assertion `nc_verified(&p,&i,false,e)==routes[i]' failed.\nmake: *** [Makefile:13: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-verified-watchdog",
+    "subsystem": "doctor/verified",
+    "intent": "boot without armed watchdog",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "icy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-ztzn1b_w/src/doctor'\ntest-verified: tests/verified.c:33: main: Assertion `nc_verified(&p2,(void*)&(int){2},false,e)==ND_FALLBACK' failed.\nmake: *** [Makefile:13: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-verified-oem",
+    "subsystem": "doctor/verified",
+    "intent": "ignore OEM recovery route",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": " -no-pie -o test-policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-dry9rep8/src/doctor'\ntest-verified: tests/verified.c:21: main: Assertion `nc_verified(&p,&i,true,e)==ND_PASS' failed.\nmake: *** [Makefile:13: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-gesture-max",
+    "subsystem": "doctor/gesture",
+    "intent": "accept arbitrarily long hold",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-juykzvkh/src/doctor'\ntest-policy: tests/policy.c:32: main: Assertion `!gesture(100,610,100,-1,-1)' failed.\nmake: *** [Makefile:15: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-gesture-debounce",
+    "subsystem": "doctor/gesture",
+    "intent": "accept contact bounce",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "-policy\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/bridge.c libnuclear-recovery.a  -no-pie -o test-bridge\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/verified.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-zze3_ubg/src/doctor'\ntest-policy: tests/policy.c:31: main: Assertion `!gesture(100,50,100,-1,-1)' failed.\nmake: *** [Makefile:15: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-agent-allowlist",
+    "subsystem": "doctor/agent",
+    "intent": "remove help from allowlist (expect killed by invalid-cmd style)",
+    "command": "sh -c \"make -C doctor all >/dev/null && cd doctor && python3 tests/protocol.py && python3 tests/protocol_v025.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "protocol tests passed\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-laf2bue7/src/doctor/tests/protocol_v025.py\", line 11, in <module>\n    assert run(b\"help\\n\") == [b\"info usb-status storage-list power-status help quit\", b\".\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "id": "doctor-agent-ctrls",
+    "subsystem": "doctor/agent",
+    "intent": "accept control characters",
+    "command": "sh -c \"make -C doctor all >/dev/null && cd doctor && python3 tests/protocol.py && python3 tests/protocol_v025.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-s5s6oq_8/src/doctor/tests/protocol.py\", line 9, in <module>\n    assert run(bad+b\"\\nquit\\n\")==[b\"ERR invalid\",b\".\",b\"BYE\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "id": "doctor-agent-limit",
+    "subsystem": "doctor/agent",
+    "intent": "unbounded request count",
+    "command": "sh -c \"make -C doctor all >/dev/null && cd doctor && python3 tests/protocol.py && python3 tests/protocol_v025.py\"",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-_141te37/src/doctor/tests/protocol.py\", line 13, in <module>\n    assert run(b\"info\\n\"*256).count(b\".\")==128\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "id": "release-version-check",
+    "subsystem": "release/inventory",
+    "intent": "skip release metadata check",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "...........F..\n======================================================================\nFAIL: test_version_guard (__main__.Certification.test_version_guard)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-5_yl1yz0/src/tools/certify_selftest.py\", line 42, in test_version_guard\n    self.assertIn('unexpected release version',p.stderr)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'unexpected release version' not found in 'missing release header README.md\\n'\n\n----------------------------------------------------------------------\nRan 19 tests in 0.081s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "package-traversal",
+    "subsystem": "release/archive",
+    "intent": "allow traversal into a parent directory",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "===\nFAIL: test_inventory (__main__.Certification.test_inventory)\n----------------------------------------------------------------------\nValueError: unsafe path\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-h8vmu1cp/src/tools/certify_selftest.py\", line 49, in test_inventory\n    with self.assertRaisesRegex(ValueError,'unsafe inventory entry'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"unsafe inventory entry\" does not match \"unsafe path\"\n\n----------------------------------------------------------------------\nRan 19 tests in 0.074s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "certify-fail-exit",
+    "subsystem": "certification",
+    "intent": "blocked gate yields zero exit",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "...F...............\n======================================================================\nFAIL: test_gate_failure (__main__.Certification.test_gate_failure)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-da4edea5/src/tools/certify_selftest.py\", line 83, in test_gate_failure\n    self.assertEqual(exit_code(rows),1)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 19 tests in 0.072s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "certify-smoke-certified",
+    "subsystem": "certification",
+    "intent": "smoke run claims certified",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "lse(passed('smoke',rows))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_invalid_mode (__main__.Certification.test_invalid_mode)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-m53e6qww/src/tools/certify_selftest.py\", line 204, in test_invalid_mode\n    self.assertFalse(passed('bogus', rows))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 19 tests in 0.071s\n\nFAILED (failures=2)\n"
+  },
+  {
+    "id": "certify-source-binding",
+    "subsystem": "certification",
+    "intent": "accept an unrelated source digest",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "f.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_wrong_version (__main__.Certification.test_wrong_version)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-fg1e35li/src/tools/certify_selftest.py\", line 158, in test_wrong_version\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 19 tests in 0.072s\n\nFAILED (failures=3)\n"
+  },
+  {
+    "id": "recursive-certifier",
+    "subsystem": "certification",
+    "intent": "permit nested verification",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": "...........F.......\n======================================================================\nFAIL: test_recursion_guard (__main__.Certification.test_recursion_guard)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-o2cpq9ct/src/tools/certify_selftest.py\", line 29, in test_recursion_guard\n    self.assertNotEqual(result.returncode,0)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 == 0\n\n----------------------------------------------------------------------\nRan 19 tests in 0.080s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "missing-file",
+    "subsystem": "certification",
+    "intent": "skip a missing file",
+    "command": "python3 tools/certify_selftest.py",
+    "status": "KILLED",
+    "exit": 1,
+    "output": ".......F...........\n======================================================================\nFAIL: test_inventory (__main__.Certification.test_inventory)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/nc-cert-_utauaaf/nuclear-mut-gk0l2dtx/src/tools/certify_selftest.py\", line 46, in test_inventory\n    with self.assertRaises((ValueError,OSError)):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (<class 'ValueError'>, <class 'OSError'>) not raised\n\n----------------------------------------------------------------------\nRan 19 tests in 0.071s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "id": "doctor-wire",
+    "subsystem": "doctor/state",
+    "intent": "change canonical generation",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-_seiry0h/src/doctor'\ntest-state: tests/state.c:66: transition: Assertion `got.generation==(n==256 ? next.generation:s->generation)' failed.\nmake: *** [Makefile:17: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-wrap",
+    "subsystem": "doctor/state",
+    "intent": "wrap monotonic generation",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-2joautqp/src/doctor'\ntest-state: tests/state.c:96: transactions: Assertion `!nd_state_step(&s,ND_PREPARE,UINT32_MAX,true,false,&d)' failed.\nmake: *** [Makefile:17: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-conflict",
+    "subsystem": "doctor/state",
+    "intent": "ignore digest conflict",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "d.c libnuclear-recovery.a  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-26vywmdu/src/doctor'\nselect: got 0 want 3\ntest-state: tests/state.c:44: expect_select: Assertion `0' failed.\nmake: *** [Makefile:17: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-promotion",
+    "subsystem": "doctor/state",
+    "intent": "commit without confirmation",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "e -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-ne38qqed/src/doctor'\ntest-state: tests/state.c:84: transactions: Assertion `!nd_state_step(&s,ND_CONFIRM,s.generation,true,false,&d)' failed.\nmake: *** [Makefile:17: test] Aborted (core dumped)\n"
+  },
+  {
+    "id": "doctor-restarts",
+    "subsystem": "doctor/supervisor",
+    "intent": "exceed restart budget",
+    "command": "make -C doctor test",
+    "status": "KILLED",
+    "exit": 2,
+    "output": "  -no-pie -o test-verified\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/state.c state.c  -no-pie -o test-state\ncc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I. tests/selector.c doctor.c  -no-pie -o test-selector\n./test-verified\n./test-bridge\n./test-policy\n294912 selector combinations plus gesture and trial tests passed\n./test-selector\n983040 selector safety-contract combinations checked (2080 selections, 120800 fallbacks)\n./test-state\nmake: Leaving directory '/tmp/nc-cert-_utauaaf/nuclear-mut-0p_z09rz/src/doctor'\ntest-state: tests/state.c:97: transactions: Assertion `nd_restart(1) && nd_restart(2) && !nd_restart(3)' failed.\nmake: *** [Makefile:17: test] Aborted (core dumped)\n"
+  }
+]

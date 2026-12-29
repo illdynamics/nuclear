@@ -233,7 +233,7 @@ MUTATIONS = [
      'sh -c "make -C doctor all >/dev/null && cd doctor && python3 tests/protocol.py && python3 tests/protocol_v025.py"', 'unbounded request count'),
     # --- certification / release integrity ---
     ('release-version-check', 'release/inventory', 'tools/release_check.py',
-     "if version != '0.2.6' or Path('doctor/VERSION').read_text().strip() != '0.2':",
+     "if version != '0.2.7' or Path('doctor/VERSION').read_text().strip() != '0.2':",
      "if False:",
      'python3 tools/certify_selftest.py', 'skip release metadata check'),
     ('package-traversal', 'release/archive', 'tools/evidence.py',

@@ -40,6 +40,7 @@ docs/PATCH-023.md
 docs/PATCH-024.md
 docs/PATCH-025.md
 docs/PATCH-026.md
+docs/PATCH-027.md
 docs/RECOVERY.md
 docs/ROADMAP.md
 docs/SECURITY.md
@@ -197,6 +198,19 @@ reports/v025/RESULTS.md
 reports/v025/SCORECARD.md
 reports/v025/mutation.json
 reports/v026/REVIEW.md
+reports/v027/BAM-027.md
+reports/v027/CERTIFICATION.md
+reports/v027/DOCTOR.md
+reports/v027/MUTATION.md
+reports/v027/PERFORMANCE.md
+reports/v027/README.md
+reports/v027/RELEASE-INTEGRITY.md
+reports/v027/REMAINING-LIMITATIONS.md
+reports/v027/RESULTS.md
+reports/v027/SCORECARD.md
+reports/v027/certification.json
+reports/v027/mutation.json
+reports/v027/performance.json
 scripts/certify-native.sh
 scripts/certify.py
 tests/bus_boundary.py
@@ -217,6 +231,8 @@ tests/test_v022.py
 tests/test_v025.py
 tests/test_v026.py
 tools/arm64.sh
+tools/bench.py
+tools/bench_bus.py
 tools/bus-test.sh
 tools/certify_selftest.py
 tools/cli_check.py

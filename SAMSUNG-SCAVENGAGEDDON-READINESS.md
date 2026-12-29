@@ -1,6 +1,6 @@
 # Samsung integration handoff · v0.3
 
-**Ready for offline intake planning.** No driver, firmware, device dump or code was harvested. No automatic import, deployment authority or physical clearance is present. Check the [Crystalliza gates](docs/PATCH-026.md) and require a passing full run for this revision before scavenging. Historic platform restrictions apply only to the hosts that reported them.
+**Ready for offline intake planning.** No driver, firmware, device dump or code was harvested. No automatic import, deployment authority or physical clearance is present. Check the [BAMALIZER gates](docs/PATCH-027.md) and require a passing full run for this revision before scavenging. Historic platform restrictions apply only to the hosts that reported them.
 
 ## Intake contract
 
