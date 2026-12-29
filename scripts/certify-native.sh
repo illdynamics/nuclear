@@ -251,7 +251,12 @@ else
     echo '[BLOCKED] ARM64: aarch64-linux-gnu-gcc not found' | tee "$LOG_DIR/arm64-freestanding.log"
 fi
 
-run_gate reproducible make reproducible
+if [ "$UNAME_S" = Linux ]; then
+    run_gate reproducible make reproducible
+else
+    printf '%s\tBLOCKED\t0s\t%s\n' "reproducible" "$LOG_DIR/reproducible.log" >> "$RESULTS"
+    echo '[BLOCKED] reproducible: make lab requires Linux static libc and sys/prctl.h' | tee "$LOG_DIR/reproducible.log"
+fi
 
 END_TS=$(date +%s 2>/dev/null || echo 0)
 TOTAL=$(wc -l < "$RESULTS" | tr -d ' ')
