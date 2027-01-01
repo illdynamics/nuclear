@@ -1,0 +1,32 @@
+name: "Hardware offer"
+description: "Offer an unused phone for development"
+title: "[Hardware offer] "
+labels: ["hardware-available"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search for duplicates first. This issue is public. Omit personal details, addresses, IMEIs, serial numbers, credentials and unredacted logs."
+  - type: input
+    id: field0
+    attributes:
+      label: "Manufacturer, device and exact model number"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "Condition, power status and known faults"
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: "Country only and offer type (donation or low-cost offer)"
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: "May we thank you publicly by GitHub handle? Yes or no"
+    validations:
+      required: true
