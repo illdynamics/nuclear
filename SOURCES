@@ -1,6 +1,14 @@
+.github/ISSUE_TEMPLATE/bug.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/device.yml
+.github/ISSUE_TEMPLATE/donation.yml
+.github/ISSUE_TEMPLATE/feature.yml
+.github/ISSUE_TEMPLATE/testing.yml
 .github/workflows/check.yml
 .gitignore
 CHANGELOG.md
+COMPATIBILITY.md
+HARDWARE-DONATIONS.md
 LICENSE
 MISSION-LEDGER.md
 Makefile
