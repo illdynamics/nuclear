@@ -3,3 +3,6 @@ contact_links:
   - name: Nuxel OS bugs
     url: https://github.com/illdynamics/nuxel/issues/new?template=bug.yml
     about: Report phone OS problems in Nuxel
+  - name: Community discussions
+    url: https://github.com/illdynamics/nuclear/discussions
+    about: Ask questions, share ideas and follow project announcements

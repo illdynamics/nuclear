@@ -3,7 +3,7 @@
 
 # NUCLEAR v0.2.7
 
-[Device compatibility](COMPATIBILITY.md) · [Request a device](https://github.com/illdynamics/nuclear/issues/new?template=device.yml) · **[📱 Donate a smartphone](HARDWARE-DONATIONS.md)**
+[Device compatibility](COMPATIBILITY.md) · [Request a device](https://github.com/illdynamics/nuclear/issues/new?template=device.yml) · **[📱 Donate a smartphone](HARDWARE-DONATIONS.md)** · [Discussions](https://github.com/illdynamics/nuclear/discussions)
 
 **Nuxel Unified Compatibility Layer for Extensible Adaptive Reuse**
 
