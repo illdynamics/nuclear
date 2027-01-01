@@ -1,0 +1,32 @@
+name: "Hardware testing report"
+description: "Share results from a specific device and build"
+title: "[Hardware testing report] "
+labels: ["testing"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search for duplicates first. This issue is public. Omit personal details, addresses, IMEIs, serial numbers, credentials and unredacted logs."
+  - type: input
+    id: field0
+    attributes:
+      label: "Manufacturer, device and exact model number"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "Build, kernel and profile"
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: "Test steps and expected behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: "What passed, failed or remains untested?"
+    validations:
+      required: true

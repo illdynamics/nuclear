@@ -1,0 +1,32 @@
+name: "Device support request"
+description: "Suggest one phone variant for research"
+title: "[Device support request] "
+labels: ["device-request"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search for duplicates first. This issue is public. Omit personal details, addresses, IMEIs, serial numbers, credentials and unredacted logs."
+  - type: input
+    id: field0
+    attributes:
+      label: "Manufacturer, device and exact model number"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "SoC and regional variant, if known"
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: "Bootloader unlock availability (unknown is fine)"
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: "Which features matter most and can you test?"
+    validations:
+      required: true

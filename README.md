@@ -3,6 +3,8 @@
 
 # NUCLEAR v0.2.7
 
+[Device compatibility](COMPATIBILITY.md) · [Request a device](https://github.com/illdynamics/nuclear/issues/new?template=device.yml) · **[📱 Donate a smartphone](HARDWARE-DONATIONS.md)**
+
 **Nuxel Unified Compatibility Layer for Extensible Adaptive Reuse**
 
 One native Linux service layer, reusable hardware profiles, and an integrated **Nuxel Doctor v0.2** recovery component. No Android userspace, submodules, downloaded firmware or third-party Python packages are needed for the core demo.
