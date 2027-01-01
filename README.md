@@ -5,6 +5,14 @@
 
 [Device compatibility](COMPATIBILITY.md) · [Request a device](https://github.com/illdynamics/nuclear/issues/new?template=device.yml) · **[📱 Donate a smartphone](HARDWARE-DONATIONS.md)** · [Discussions](https://github.com/illdynamics/nuclear/discussions)
 
+## Donate a smartphone
+
+<a href="HARDWARE-DONATIONS.md"><img src="https://raw.githubusercontent.com/illdynamics/nuxel/main/assets/campaign/nuclear-campaign-social.jpg" width="144" alt="Turn e-waste into freedom — Donate a Smartphone"></a>
+
+**[Watch the campaign video (MP4, 10 seconds)](https://raw.githubusercontent.com/illdynamics/nuxel/main/assets/campaign/nuclear-campaign-social.mp4)** · [How to donate safely](HARDWARE-DONATIONS.md)
+
+---
+
 **Nuxel Unified Compatibility Layer for Extensible Adaptive Reuse**
 
 One native Linux service layer, reusable hardware profiles, and an integrated **Nuxel Doctor v0.2** recovery component. No Android userspace, submodules, downloaded firmware or third-party Python packages are needed for the core demo.
