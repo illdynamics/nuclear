@@ -12,6 +12,56 @@ body:
       label: "Manufacturer, device and exact model number"
     validations:
       required: true
+  - type: input
+    id: device-codename
+    attributes:
+      label: "Device codename"
+      description: "Use the board codename, or enter Unknown."
+      placeholder: "beyond2lte, ocean or microsoft-saimaa"
+    validations:
+      required: true
+  - type: dropdown
+    id: cpu-arch
+    attributes:
+      label: "CPU architecture"
+      options:
+        - "ARM64 (AArch64)"
+        - "ARMv7 (32-bit ARM)"
+        - "x86_64"
+        - "RISC-V 64"
+        - "Other"
+        - "Unknown"
+    validations:
+      required: true
+  - type: input
+    id: linux-base
+    attributes:
+      label: "Linux distribution base"
+      description: "Enter the proposed distribution and release, or Undecided."
+      placeholder: "Fedora 43 aarch64 or Debian 13 armhf"
+    validations:
+      required: true
+  - type: dropdown
+    id: kernel-series
+    attributes:
+      label: "Linux kernel series"
+      description: "Choose the target Linux series. Use Unknown if a target has yet to be selected."
+      options:
+        - "Linux 4.x"
+        - "Linux 5.x"
+        - "Linux 6.x"
+        - "Other"
+        - "Unknown"
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: "Device maintainer"
+      description: "Enter the confirmed maintainer’s GitHub username or Unassigned. This field does not assign the issue."
+      placeholder: "illdynamics or Unassigned"
+    validations:
+      required: true
   - type: textarea
     id: field1
     attributes:
