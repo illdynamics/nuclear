@@ -80,3 +80,19 @@ body:
       label: "What passed, failed or remains untested?"
     validations:
       required: true
+  - type: textarea
+    id: boot-route
+    attributes:
+      label: "Bootloader and boot route (optional)"
+      description: "You can leave this section as supplied. Maintainers can fill it in later. See [device examples](https://github.com/illdynamics/nuclear/blob/main/docs/device-boot-routes.md). Share only public, redacted details."
+      value: |
+        - Board revision, regional SKU and firmware build — unknown
+        - Bootloader name and version, lock state and unlock availability — unknown
+        - Normal boot route (firmware → loaders → kernel → root filesystem → init) — unknown
+        - Kernel source, revision, device tree and required firmware — unknown
+        - Boot image, initramfs or direct root, storage and slot layout — unknown
+        - Temporary boot or diagnostic access — unknown
+        - Recovery entry, independent restore method and last verified result — unverified
+        - Evidence (proposed, documented or observed), build, date and public link — unknown
+    validations:
+      required: false

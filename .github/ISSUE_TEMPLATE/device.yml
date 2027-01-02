@@ -5,11 +5,17 @@ labels: ["device-request"]
 body:
   - type: markdown
     attributes:
-      value: "Search for duplicates first. This issue is public. Omit personal details, addresses, IMEIs, serial numbers, credentials and unredacted logs."
+      value: "Search for duplicates first. Only the device and testing interest are required. Skip any technical details you do not know. This issue is public. Omit personal details, addresses, IMEIs, serial numbers, credentials and unredacted logs."
   - type: input
     id: field0
     attributes:
-      label: "Manufacturer, device and exact model number"
+      label: "Manufacturer and device (exact model number if known)"
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: "Which features matter most and can you test?"
     validations:
       required: true
   - type: input
@@ -19,7 +25,7 @@ body:
       description: "Use the board codename, or enter Unknown."
       placeholder: "beyond2lte, ocean or microsoft-saimaa"
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: cpu-arch
     attributes:
@@ -32,7 +38,7 @@ body:
         - "Other"
         - "Unknown"
     validations:
-      required: true
+      required: false
   - type: input
     id: linux-base
     attributes:
@@ -40,7 +46,7 @@ body:
       description: "Enter the proposed distribution and release, or Undecided."
       placeholder: "Fedora 43 aarch64 or Debian 13 armhf"
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: kernel-series
     attributes:
@@ -53,7 +59,7 @@ body:
         - "Other"
         - "Unknown"
     validations:
-      required: true
+      required: false
   - type: input
     id: maintainer
     attributes:
@@ -61,22 +67,32 @@ body:
       description: "Enter the confirmed maintainer’s GitHub username or Unassigned. This field does not assign the issue."
       placeholder: "illdynamics or Unassigned"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: field1
     attributes:
       label: "SoC and regional variant, if known"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: field2
     attributes:
       label: "Bootloader unlock availability (unknown is fine)"
     validations:
-      required: true
+      required: false
   - type: textarea
-    id: field3
+    id: boot-route
     attributes:
-      label: "Which features matter most and can you test?"
+      label: "Bootloader and boot route (optional)"
+      description: "You can leave this section as supplied. Maintainers can fill it in later. See [device examples](https://github.com/illdynamics/nuclear/blob/main/docs/device-boot-routes.md). Share only public, redacted details."
+      value: |
+        - Board revision, regional SKU and firmware build — unknown
+        - Bootloader name and version, actual lock state — unknown
+        - Normal boot route (firmware → loaders → kernel → root filesystem → init) — unknown
+        - Kernel source, revision, device tree and required firmware — unknown
+        - Boot image, initramfs or direct root, storage and slot layout — unknown
+        - Temporary boot or diagnostic access — unknown
+        - Recovery entry, independent restore method and last verified result — unverified
+        - Evidence (proposed, documented or observed), build, date and public link — unknown
     validations:
-      required: true
+      required: false
