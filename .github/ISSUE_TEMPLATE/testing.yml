@@ -5,21 +5,37 @@ labels: ["testing"]
 body:
   - type: markdown
     attributes:
-      value: "Search for duplicates first. This issue is public. Omit personal details, addresses, IMEIs, serial numbers, credentials and unredacted logs."
+      value: "Only **Brand** and **Model** are required. You can skip everything else. This issue is public. Please leave out personal details, addresses, passwords, device identifiers and private logs."
   - type: input
-    id: field0
+    id: brand
     attributes:
-      label: "Manufacturer, device and exact model number"
+      label: "Brand"
+      placeholder: "Samsung, Motorola or Microsoft"
     validations:
       required: true
+  - type: input
+    id: model
+    attributes:
+      label: "Model"
+      description: "The name on the box is enough. Add the exact model number only if you know it."
+      placeholder: "Galaxy S10+, Moto G7 Power or Lumia 550"
+    validations:
+      required: true
+  - type: textarea
+    id: device-photos
+    attributes:
+      label: "Front and back photos (optional)"
+      description: "Attach one or both photos here. Photos are public. Turn off the screen and cover IMEI numbers, serial numbers, barcodes, QR codes and personal details before taking photos."
+    validations:
+      required: false
   - type: input
     id: device-codename
     attributes:
       label: "Device codename"
-      description: "Use the board codename, or enter Unknown."
+      description: "Leave blank if you do not know the codename."
       placeholder: "beyond2lte, ocean or microsoft-saimaa"
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: cpu-arch
     attributes:
@@ -32,7 +48,7 @@ body:
         - "Other"
         - "Unknown"
     validations:
-      required: true
+      required: false
   - type: input
     id: linux-base
     attributes:
@@ -40,7 +56,7 @@ body:
       description: "Enter the tested distribution, release and userspace architecture."
       placeholder: "Fedora 43 aarch64 or Debian 13 armhf"
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: kernel-series
     attributes:
@@ -53,7 +69,7 @@ body:
         - "Other"
         - "Unknown"
     validations:
-      required: true
+      required: false
   - type: input
     id: maintainer
     attributes:
@@ -61,25 +77,25 @@ body:
       description: "Enter the confirmed maintainer’s GitHub username or Unassigned. This field does not assign the issue."
       placeholder: "illdynamics or Unassigned"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: field1
     attributes:
       label: "Build, kernel and profile"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: field2
     attributes:
       label: "Test steps and expected behavior"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: field3
     attributes:
       label: "What passed, failed or remains untested?"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: boot-route
     attributes:
